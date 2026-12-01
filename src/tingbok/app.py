@@ -2140,13 +2140,25 @@ async def lookup_concept(
     if gpt_path_for_broader and gpt_path_for_broader not in rel_paths:
         rel_paths.append(gpt_path_for_broader)
 
-    # Concept ID: the slug of the best path, preferring the relevant ones; else the label's slug
+    # Concept ID: the slug of the best path, preferring the relevant ones; else the label's slug.
+    # Ids are English, like the vocabulary's: a non-English lookup takes its leaf
+    # from the English label when a source has one, not from the looked-up label
+    # or from a path a source built out of labels in the lookup language.
+    en_label = merged_labels.get("en", "").replace("/", " ").strip() if lang != "en" else ""
+    localised_leaf: str | None = None
     if rel_paths or all_paths:
         id_paths, id_uri_map = (rel_paths, rel_uri_map) if rel_paths else (all_paths, combined_uri_map)
         best_path = _best_vocabulary_anchored_path(id_paths, vocabulary)
-        concept_id = _slug_id(best_path, id_uri_map.get(best_path))
+        id_parts = best_path.split("/")
+        # The path's own leaf, in the lookup language: when the id is
+        # taken from the English label, a parent that repeats this spelling
+        # (Wikidata's …/seil/seil) is still the concept itself.
+        localised_leaf = id_parts[-1]
+        if en_label:
+            id_parts[-1] = en_label
+        concept_id = _slug_id("/".join(id_parts), id_uri_map.get(best_path))
     if concept_id is None:
-        concept_id = lookup_label.lower().replace(" ", "-")
+        concept_id = (en_label or lookup_label).lower().replace(" ", "-")
 
     # The sources say this is a concept the vocabulary has (the label was a
     # spelling the vocabulary lookup missed): answer with the vocabulary's own
@@ -2163,6 +2175,12 @@ async def lookup_concept(
     _self_ids: set[str] = {concept_id} if concept_id else set()
     if _concept_seg:
         _self_ids.add(_concept_seg)
+    # The id may be English while the paths are in the lookup language: the
+    # lookup-language spellings of the concept are self too.
+    if en_label:
+        _self_ids.add(lookup_label)
+        if localised_leaf:
+            _self_ids.add(localised_leaf)
     # Union of OFF's chain and the SKOS paths under an inventory root (same
     # rule as resolve_vocabulary); unfiltered SKOS only when nothing else is left.
     rel_fallback = concept_id if concept_id and concept_id.split("/", 1)[0] in _inventory_roots() else None

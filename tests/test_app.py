@@ -2053,6 +2053,123 @@ async def test_lookup_lang_fallback_for_scandinavian(client) -> None:
     assert data["prefLabel"] == "skrivemaskin"
 
 
+_FERMENTED_OFF_URI = "off:en:fermented-plant-drinks"
+_FERMENTED_LABELS = {"en": "Fermented plant drinks", "de": "Fermentierte Pflanzengetränke"}
+
+
+async def _lookup_mocked(
+    client,
+    skos_concept: dict | None,
+    skos_paths: tuple,
+    labels: dict[str, str],
+    lang: str,
+    off_uri: str = _FERMENTED_OFF_URI,
+) -> dict:
+    """``GET /api/lookup`` of ``labels[lang]`` with every source mocked (no network)."""
+    from unittest.mock import patch
+
+    off_concept = {"uri": off_uri, "prefLabel": labels[lang], "broader": []}
+    with (
+        patch("tingbok.app.skos_service.lookup_concept", return_value=skos_concept),
+        patch("tingbok.app.skos_service.build_hierarchy_paths", return_value=skos_paths),
+        patch("tingbok.app.skos_service.get_labels", return_value=labels),
+        patch("tingbok.app.skos_service.get_alt_labels", return_value={}),
+        patch("tingbok.app.skos_service.get_description", return_value=None),
+        patch("tingbok.app.gpt_service.lookup_concept", return_value=None),
+        patch("tingbok.app._lookup_off", return_value=(off_concept, {})),
+        patch("tingbok.app.off_service.get_labels", return_value=labels),
+        patch("tingbok.app.off_service.get_alt_labels", return_value={}),
+    ):
+        response = await client.get(f"/api/lookup/{labels[lang]}?lang={lang}")
+    assert response.status_code == 200, response.text
+    return response.json()
+
+
+async def _lookup_fermented_de(client, skos_concept: dict | None, skos_paths: tuple) -> dict:
+    """``GET /api/lookup`` of a German label with every source mocked (no network)."""
+    return await _lookup_mocked(client, skos_concept, skos_paths, _FERMENTED_LABELS, "de")
+
+
+def _wikidata_concept(pref_label: str) -> dict:
+    return {"uri": "http://www.wikidata.org/entity/Q99999999", "prefLabel": pref_label, "source": "wikidata"}
+
+
+@pytest.mark.anyio
+async def test_lookup_id_from_english_label_without_paths(client) -> None:
+    """A German lookup with no hierarchy path gets its id from the English label, not the German one."""
+    data = await _lookup_fermented_de(client, None, ([], False, {}))
+    assert data["id"] == "fermented-plant-drinks"
+    assert data["prefLabel"] == "Fermentierte Pflanzengetränke"
+
+
+@pytest.mark.anyio
+async def test_lookup_id_from_english_label_with_localised_path(client) -> None:
+    """A SKOS path built from German labels does not leak its German leaf into the id."""
+    paths = (["food/fermentierte_pflanzengetränke"], True, {})
+    data = await _lookup_fermented_de(client, _wikidata_concept(_FERMENTED_LABELS["de"]), paths)
+    assert data["id"] == "fermented-plant-drinks"
+
+
+@pytest.mark.anyio
+async def test_lookup_english_after_german_gets_english_id(client) -> None:
+    """The reverse label cache must not hand an English lookup an id derived from a German label.
+
+    A German lookup caches its concept under every language's label, the English
+    one included, so a later English lookup is answered from that cache entry.
+    """
+    from unittest.mock import patch
+
+    await _lookup_fermented_de(client, None, ([], False, {}))
+    with patch("tingbok.app.skos_service.lookup_concept", return_value=None):
+        response = await client.get("/api/lookup/Fermented plant drinks?lang=en")
+    assert response.status_code == 200, response.text
+    assert response.json()["id"] == "fermented-plant-drinks"
+
+
+@pytest.mark.anyio
+async def test_lookup_german_label_of_vocabulary_concept(client) -> None:
+    """A German lookup whose English label names a vocabulary concept answers with that concept.
+
+    The localised path ``food/nüsse`` with English label "Nuts" gives the id
+    ``food/nuts``; the German label is added to it as an altLabel.
+    """
+    labels = {"en": "Nuts", "de": "Nüsse"}
+    data = await _lookup_mocked(
+        client, _wikidata_concept("Nüsse"), (["food/nüsse"], True, {}), labels, "de", off_uri="off:en:nuts-x"
+    )
+    assert data["id"] == "food/nuts"
+    assert "Nüsse" in data["altLabel"].get("de", [])
+
+
+@pytest.mark.anyio
+async def test_lookup_english_id_from_path_unchanged(client) -> None:
+    """An English lookup still takes its id from the best path, not from the English label."""
+    labels = {"en": "Fermented plant drinks", "de": "Fermentierte Pflanzengetränke"}
+    data = await _lookup_mocked(
+        client,
+        _wikidata_concept(labels["en"]),
+        (["food/fermented_plant_beverages"], True, {}),
+        labels,
+        "en",
+    )
+    assert data["id"] == "fermented-plant-beverages"
+
+
+@pytest.mark.anyio
+async def test_lookup_localised_parent_repeating_leaf_is_not_broader(client) -> None:
+    """A localised path whose parent repeats the leaf (``…/seil/seil``) must not make the concept its own parent.
+
+    The id now comes from the English label, so the German leaf has to be
+    recognised as the concept itself by its own spelling.
+    """
+    leaf = "fermentierte_pflanzengetränke"
+    data = await _lookup_fermented_de(
+        client, _wikidata_concept(_FERMENTED_LABELS["de"]), ([f"food/{leaf}/{leaf}"], True, {})
+    )
+    assert data["id"] == "fermented-plant-drinks"
+    assert not any("fermentierte" in b for b in data["broader"]), data["broader"]
+
+
 def test_fallback_langs_appends_english() -> None:
     """Every language falls back to English last; English itself does not recurse."""
     from tingbok.app import _fallback_langs

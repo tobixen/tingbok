@@ -204,16 +204,41 @@ to verify it against a generated `vocabulary.json` was inconclusive, because tha
 file is rendered for a single language and does not show which translations exist
 upstream.  Verify against `vocabulary.yaml` and the source data instead.
 
-## Lookup stubs get ids from a non-English label
+## Leftovers from the non-English lookup ids
 
-Before `food/plant-based` existed, `GET /api/lookup/Plant-based foods and
-beverages?lang=en` returned a stub with the id
-`pflanzliche_lebensmittel_und_getränke`: the German OFF name, in an English
-lookup.  In `lookup_concept` the fallback id is the lookup label, so the German
-one probably comes from `all_paths` via `_best_vocabulary_anchored_path` — a
-path some source built from a German label.  Find which source, and make stub
-ids come from the English (or the requested-language) label.  Related to
-"Design temporary IDs for categories not in the vocabulary".
+`GET /api/lookup` now takes the id of a non-vocabulary concept from the English
+label for any non-English lookup (see CHANGELOG, Unreleased).  Still open:
+
+* **The original report is not reproduced.**  Before `food/plant-based`
+  existed, `GET /api/lookup/Plant-based foods and beverages?lang=en` reportedly
+  returned the id `pflanzliche_lebensmittel_und_getränke`.  Re-running that
+  lookup at the commit before `food/plant-based` (live sources, empty cache)
+  answers 404: no SKOS source finds the label, and OFF does not either, because
+  the lookup label has its hyphen turned into a space.  The in-memory reverse
+  label cache was a real route for German ids into English lookups (a German
+  lookup stored its German-derived id under the English label too); that is
+  fixed and tested, but it does not explain the report.  The cache only serves
+  ids `lookup_concept` made, and the underscores in the reported id fit neither
+  `lookup_concept` (which slugs with hyphens) nor a path segment through
+  `_slug_id`.  They fit an input label passed through unchanged as the id, as
+  `POST /api/vocabulary/resolve` does — so resolve, or a client (inventory-md)
+  sending the German OFF name, is the likelier source.
+* **`POST /api/vocabulary/resolve` still makes localised stub ids.**  Its
+  concept ids are the input labels by design, but the stubs it makes for path
+  prefixes (`_segment_id` over `rel_paths`) come from SKOS paths that
+  `build_hierarchy_paths` builds from labels in the lookup language — for a
+  `lang=de` resolve, German segment ids.  The same English-label rule would need
+  the English label of each segment's URI.
+* **Data already stored.**  Clients that saved a concept id from a non-English
+  lookup before the fix keep it; tingbok does not rewrite them.  Migrating would
+  mean: list the non-vocabulary ids in the inventory repos (inventory-md's
+  category lines and the cached vocabulary they resolve), look each up again
+  with `lang=en` on the fixed service, and replace the old id with the new one
+  where they differ, keeping the old one as an altLabel.  Not done.  The
+  reverse label cache itself is in memory only, so a restart of the deployed
+  service clears any German-derived entries in it.
+
+Related to "Design temporary IDs for categories not in the vocabulary".
 
 ## Follow-ups from the fastmcp migration (`5755391`)
 

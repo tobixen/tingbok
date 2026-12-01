@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project should adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html) - except, for pre-releases PEP440 takes precedence.
 
 
+## [Unreleased]
+
+### Fixed
+- **Non-English lookups get English concept ids** — `GET /api/lookup/{label}?lang=de` (or any language but English) took the id of a concept not in the vocabulary from the looked-up label, or from a hierarchy path a source built out of labels in that language, so "Fermentierte Pflanzengetränke" became `fermentierte-pflanzengetränke`. The id now comes from the English label when any source has one. Because a lookup caches its answer under the labels in every language, the German id was also handed to later English lookups of the same concept. A non-English label of a vocabulary concept that the vocabulary itself lacks, such as "Nüsse" for `food/nuts`, now answers with that vocabulary concept, the label added as an altLabel, rather than with a new stub. Ids already stored by clients are not rewritten.
+
 ## [v0.15.0] - 2026-11-23
 
 ### Added
