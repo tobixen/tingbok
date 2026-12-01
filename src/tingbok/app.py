@@ -1115,6 +1115,95 @@ def _segment_id(prefix: str, uri_map: dict[str, str], uri_index: dict[str, str])
     return bridged or _slug_id(prefix, seg_uri)
 
 
+def _english_label(labels: dict[str, str]) -> str:
+    """The English label in *labels*, made fit to be a path segment; ``""`` when there is none.
+
+    Concept ids are English, like the vocabulary's, so a label in another
+    language is never what an id is made from when an English one exists.
+    """
+    return labels.get("en", "").replace("/", " ").strip()
+
+
+def _with_leaf(path: str, leaf: str) -> str:
+    """*path* with its last segment replaced by *leaf*."""
+    return "/".join([*path.split("/")[:-1], leaf])
+
+
+#: How many segment label fetches one resolve runs at a time.
+_ENGLISH_LABEL_FETCHES = 8
+
+
+async def _english_labels_by_uri(uris: list[str], cache_dir: Path) -> dict[str, str]:
+    """The English label of each SKOS URI in *uris*, for naming path segments; ``""`` when there is none.
+
+    Fetched once per URI for the whole request, side by side, at most
+    ``_ENGLISH_LABEL_FETCHES`` at a time.  A URI a vocabulary concept lists is
+    named after that concept's id, without a fetch.  A fetch that fails gives
+    the labels already cached (a lookup caches them), else ``""``, so within one
+    request every path through a URI is named alike.
+    """
+    english: dict[str, str] = {}
+    limit = asyncio.Semaphore(_ENGLISH_LABEL_FETCHES)
+    lookup_sources = skos_lookup_sources()
+
+    async def _fetch(uri: str) -> None:
+        vocabulary_id = _vocab_uri_index.get(_normalise_uri(uri))
+        if vocabulary_id:
+            english[uri] = vocabulary_id.rsplit("/", 1)[-1]
+            return
+        source = skos_service.uri_to_source(uri)
+        if source not in lookup_sources:
+            return
+        async with limit:
+            try:
+                labels = await asyncio.to_thread(
+                    skos_service.get_labels, uri, _DEFAULT_FETCH_LANGUAGES, source, cache_dir
+                )
+            except Exception as exc:  # noqa: BLE001
+                logger.debug("Segment label fetch failed for %s: %s", uri, exc)
+                labels = {}
+        english[uri] = _english_label(labels)
+
+    await asyncio.gather(*(_fetch(uri) for uri in dict.fromkeys(uris)))
+    return english
+
+
+def _english_segment_paths(
+    paths: list[str], uri_map: dict[str, str], english: dict[str, str], uri_index: dict[str, str]
+) -> tuple[list[str], dict[str, str]]:
+    """*paths* with every segment that has an English label in *english* (by URI) renamed after it.
+
+    ``build_hierarchy_paths`` builds paths out of labels in the lookup
+    language, so for a German lookup the segments, and the stub ids made from
+    them, are German.  A renamed segment is normalised the way that function
+    normalises its own; a segment whose source has no English label, or no URI,
+    keeps its own spelling.  The returned uri map is keyed by the renamed
+    prefixes.  When two URIs end up at the same prefix, one that bridges into
+    *uri_index* wins over one that does not, else the first.
+    """
+
+    def _bridges(uri: str) -> bool:
+        return bool(uri_index.get(_normalise_uri(uri)))
+
+    new_paths: list[str] = []
+    new_map: dict[str, str] = {}
+    for path in paths:
+        new_prefix = ""
+        parts = path.split("/")
+        for i in range(1, len(parts) + 1):
+            seg_uri = uri_map.get("/".join(parts[:i]))
+            en = english.get(seg_uri, "") if seg_uri else ""
+            segment = skos_service.normalize_label(en) if en else parts[i - 1]
+            new_prefix = f"{new_prefix}/{segment}" if new_prefix else segment
+            if seg_uri:
+                held = new_map.get(new_prefix)
+                if held is None or (held != seg_uri and _bridges(seg_uri) and not _bridges(held)):
+                    new_map[new_prefix] = seg_uri
+        if new_prefix not in new_paths:
+            new_paths.append(new_prefix)
+    return new_paths, new_map
+
+
 def _nearest_vocabulary_ancestors(paths: list[str], uri_map: dict[str, str], self_ids: set[str]) -> list[str]:
     """For each path, the deepest proper prefix that is a vocabulary concept."""
     found: list[str] = []
@@ -1841,6 +1930,20 @@ async def resolve_vocabulary(request: VocabularyResolveRequest) -> VocabularyRes
             if n and n not in local_uri_to_label:
                 local_uri_to_label[n] = label  # input label as concept ID
 
+    # The SKOS paths are built from labels in the lookup language.  For another
+    # language than English, the English label of every segment URI in the
+    # batch is fetched up front, once each, to name the segments after.
+    english_by_uri: dict[str, str] = {}
+    if lang != "en":
+        segment_uris = [
+            uri
+            for _, per_source, _, _ in skos_fetches
+            for _, paths, _, seg_map in per_source
+            if paths
+            for uri in seg_map.values()
+        ]
+        english_by_uri = await _english_labels_by_uri(segment_uris, SKOS_CACHE_DIR)
+
     # Phase 3: build VocabularyConcept for each SKOS-resolved label and assemble response
     concepts: dict[str, VocabularyConcept] = {}
     unresolved: list[str] = []
@@ -1911,6 +2014,15 @@ async def resolve_vocabulary(request: VocabularyResolveRequest) -> VocabularyRes
             source_uris.append(off_uri)
             merged_labels.setdefault(lang, off_concept.get("prefLabel", lookup_label))
 
+        # The SKOS paths are built from labels in the lookup language; the stubs
+        # made from their prefixes get English ids, like lookup's.  The concept
+        # itself keeps the input label as its id (the client's own string, see
+        # below), and its English spelling at the end of each path is self too.
+        self_ids = {label}
+        if lang != "en" and all_paths:
+            all_paths, uri_map = _english_segment_paths(all_paths, uri_map, english_by_uri, local_uri_to_label)
+            self_ids.update(p.rsplit("/", 1)[-1] for p in all_paths)
+
         # broader is the union of every source's parents: the OFF chain where it
         # leads into the vocabulary, and the SKOS paths that hang from an inventory
         # root.  Only when nothing survives that filter are the unfiltered SKOS
@@ -1920,11 +2032,11 @@ async def resolve_vocabulary(request: VocabularyResolveRequest) -> VocabularyRes
             rel_paths.append(gpt_path)
         broader = _union_broader(
             _off_broader(off_uri, off_graph, local_uri_to_label, label) if off_graph else [],
-            _build_broader_from_paths(rel_paths, rel_uri_map, local_uri_to_label, {label}),
+            _build_broader_from_paths(rel_paths, rel_uri_map, local_uri_to_label, self_ids),
         )
         if not broader:
             rel_paths, rel_uri_map = all_paths, uri_map
-            broader = _build_broader_from_paths(all_paths, uri_map, local_uri_to_label, {label})
+            broader = _build_broader_from_paths(all_paths, uri_map, local_uri_to_label, self_ids)
 
         # Use INPUT LABEL as concept ID (not the SKOS-derived vocabulary-anchored path)
         # so that resolve_category() on the client side finds concepts by their raw label.
@@ -2144,19 +2256,17 @@ async def lookup_concept(
     # Ids are English, like the vocabulary's: a non-English lookup takes its leaf
     # from the English label when a source has one, not from the looked-up label
     # or from a path a source built out of labels in the lookup language.
-    en_label = merged_labels.get("en", "").replace("/", " ").strip() if lang != "en" else ""
+    en_label = _english_label(merged_labels) if lang != "en" else ""
     localised_leaf: str | None = None
     if rel_paths or all_paths:
         id_paths, id_uri_map = (rel_paths, rel_uri_map) if rel_paths else (all_paths, combined_uri_map)
         best_path = _best_vocabulary_anchored_path(id_paths, vocabulary)
-        id_parts = best_path.split("/")
         # The path's own leaf, in the lookup language: when the id is
         # taken from the English label, a parent that repeats this spelling
         # (Wikidata's …/seil/seil) is still the concept itself.
-        localised_leaf = id_parts[-1]
-        if en_label:
-            id_parts[-1] = en_label
-        concept_id = _slug_id("/".join(id_parts), id_uri_map.get(best_path))
+        localised_leaf = best_path.split("/")[-1]
+        id_path = _with_leaf(best_path, en_label) if en_label else best_path
+        concept_id = _slug_id(id_path, id_uri_map.get(best_path))
     if concept_id is None:
         concept_id = (en_label or lookup_label).lower().replace(" ", "-")
 

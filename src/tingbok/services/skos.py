@@ -959,7 +959,7 @@ def _broader_to_uris(broader: list) -> list[str]:
     return result
 
 
-def _normalize_label(label: str) -> str:
+def normalize_label(label: str) -> str:
     """Normalise a concept label into a path component (lowercase, underscores)."""
     return label.lower().replace(" ", "_").replace("-", "_")
 
@@ -1170,7 +1170,7 @@ def build_hierarchy_paths(
     new_visited = (_visited_uris | {uri}) if uri else _visited_uris
 
     pref_label: str = concept.get("prefLabel") or label
-    normalized = _normalize_label(pref_label)
+    normalized = normalize_label(pref_label)
 
     # Prepend current label (building path bottom-up: root first when complete)
     new_path = [normalized] + _current_path

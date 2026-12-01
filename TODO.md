@@ -221,14 +221,16 @@ label for any non-English lookup (see CHANGELOG, Unreleased).  Still open:
   ids `lookup_concept` made, and the underscores in the reported id fit neither
   `lookup_concept` (which slugs with hyphens) nor a path segment through
   `_slug_id`.  They fit an input label passed through unchanged as the id, as
-  `POST /api/vocabulary/resolve` does — so resolve, or a client (inventory-md)
-  sending the German OFF name, is the likelier source.
-* **`POST /api/vocabulary/resolve` still makes localised stub ids.**  Its
-  concept ids are the input labels by design, but the stubs it makes for path
-  prefixes (`_segment_id` over `rel_paths`) come from SKOS paths that
-  `build_hierarchy_paths` builds from labels in the lookup language — for a
-  `lang=de` resolve, German segment ids.  The same English-label rule would need
-  the English label of each segment's URI.
+  `POST /api/vocabulary/resolve` does.  That is by design and stays: resolve
+  answers the client's own category labels, and inventory-md finds each concept
+  by the label it sent, so an id resolve invented would orphan the category
+  line.  The id came from the client (an inventory category line, or
+  inventory-md passing on the German OFF name), not from tingbok.
+* **Lookup's broader can still name localised parents.**  `GET /api/lookup`
+  takes the concept's own id from the English label, but the parents in its
+  `broader` still come from paths in the lookup language (`_segment_id` over
+  `rel_paths`).  Resolve now renames those path segments after their URIs'
+  English labels (`_english_segment_paths`); lookup could do the same.
 * **Data already stored.**  Clients that saved a concept id from a non-English
   lookup before the fix keep it; tingbok does not rewrite them.  Migrating would
   mean: list the non-vocabulary ids in the inventory repos (inventory-md's

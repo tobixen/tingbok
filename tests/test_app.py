@@ -353,7 +353,7 @@ def _oil_paths(leaf: str | None, leaf_uri: str | None) -> tuple[list[str], bool,
 
     As in Wikidata, cooking oil (Q427457) has two parents: oil (Q42962), which is a
     substance and *not* food — engine oil is an oil too — and food ingredient.  Keys
-    are full path prefixes built with underscores, as skos_service._normalize_label
+    are full path prefixes built with underscores, as skos_service.normalize_label
     produces, matching real build_hierarchy_paths output.
     """
     bases = ["chemicals/oil/cooking_oil", "food/food_ingredient/cooking_oil"]
