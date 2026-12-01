@@ -2396,3 +2396,70 @@ def test_load_from_cache_skips_a_recent_access_stamp(tmp_path: Path) -> None:
     with patch("tingbok.services.skos.write_atomically") as write:
         skos_service._load_from_cache(path)
     write.assert_called_once()
+
+
+# ---------------------------------------------------------------------------
+# get_labels: the cache entry belongs to the URI, not to one caller's languages
+# ---------------------------------------------------------------------------
+
+_LANG_URI = "http://www.wikidata.org/entity/Q99000010"
+_LANG_ALL = {"en": "Plant drinks", "de": "Pflanzengetränke", "nb": "Plantedrikker"}
+
+
+def _upstream_in(labels: dict[str, str]):
+    """An ``_upstream_get_labels`` fake that, like the real fetchers, keeps only the languages asked for."""
+
+    def _fake(uri: str, source: str, languages: list[str]) -> dict[str, str]:
+        return {lang: labels[lang] for lang in languages if lang in labels}
+
+    return _fake
+
+
+def test_get_labels_english_only_call_does_not_hide_other_languages(tmp_path: Path) -> None:
+    """``get_labels(['en'])`` must not leave a cache entry that answers every later call with English only."""
+    with patch("tingbok.services.skos._upstream_get_labels", side_effect=_upstream_in(_LANG_ALL)):
+        assert get_labels(_LANG_URI, ["en"], "wikidata", tmp_path) == {"en": "Plant drinks"}
+        assert get_labels(_LANG_URI, ["de", "en"], "wikidata", tmp_path) == {
+            "de": "Pflanzengetränke",
+            "en": "Plant drinks",
+        }
+
+
+def test_get_labels_heals_an_entry_cached_for_fewer_languages(tmp_path: Path) -> None:
+    """An entry written before the languages were recorded is fetched again for a language it lacks, once."""
+    _write_labels_cache(tmp_path, _LANG_URI, "wikidata", {"en": "Plant drinks"})
+    upstream = _upstream_in(_LANG_ALL)
+    with patch("tingbok.services.skos._upstream_get_labels", side_effect=upstream) as mock_upstream:
+        assert get_labels(_LANG_URI, ["de", "en"], "wikidata", tmp_path)["de"] == "Pflanzengetränke"
+        assert get_labels(_LANG_URI, ["de", "en"], "wikidata", tmp_path)["de"] == "Pflanzengetränke"
+    assert mock_upstream.call_count == 1
+
+
+def test_get_labels_remembers_a_language_upstream_lacks(tmp_path: Path) -> None:
+    """A language asked for and missing upstream is not fetched again on every call."""
+    with patch("tingbok.services.skos._upstream_get_labels", side_effect=_upstream_in(_LANG_ALL)) as mock_upstream:
+        assert get_labels(_LANG_URI, ["fi", "en"], "wikidata", tmp_path) == {"en": "Plant drinks"}
+        assert get_labels(_LANG_URI, ["fi", "en"], "wikidata", tmp_path) == {"en": "Plant drinks"}
+    assert mock_upstream.call_count == 1
+
+
+def test_get_labels_transient_failure_falls_back_to_cached_languages(tmp_path: Path) -> None:
+    """When upstream fails while completing an entry, the languages already cached are still answered."""
+    _write_labels_cache(tmp_path, _LANG_URI, "wikidata", {"en": "Plant drinks"})
+    with patch("tingbok.services.skos._upstream_get_labels", return_value=None):
+        assert get_labels(_LANG_URI, ["de", "en"], "wikidata", tmp_path) == {"en": "Plant drinks"}
+    with patch("tingbok.services.skos._upstream_get_labels", side_effect=_upstream_in(_LANG_ALL)):
+        assert get_labels(_LANG_URI, ["de", "en"], "wikidata", tmp_path)["de"] == "Pflanzengetränke"
+
+
+def test_refresh_entry_labels_refetches_every_language_asked_for(tmp_path: Path) -> None:
+    """The refresher re-fetches the languages the entry was asked for, not only those upstream had."""
+    with patch("tingbok.services.skos._upstream_get_labels", side_effect=_upstream_in(_LANG_ALL)):
+        get_labels(_LANG_URI, ["fi", "en"], "wikidata", tmp_path)
+    cache_path = next(tmp_path.glob("labels_*.json"))
+    with patch("tingbok.services.skos._upstream_get_labels", return_value={"en": "Plant drinks"}) as mock_upstream:
+        assert _refresh_entry(cache_path, tmp_path) is True
+    assert sorted(mock_upstream.call_args.args[2]) == ["en", "fi"]
+    with patch("tingbok.services.skos._upstream_get_labels") as mock_upstream:
+        get_labels(_LANG_URI, ["fi", "en"], "wikidata", tmp_path)
+    mock_upstream.assert_not_called()

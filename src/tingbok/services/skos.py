@@ -755,11 +755,11 @@ def _refresh_entry(cache_path: Path, cache_dir: Path) -> bool:
             if not uri or not source:
                 return False
             if prefix == "labels":
-                languages = list((data.get("labels") or {}).keys()) or ["en"]
+                languages = list(data.get("languages") or (data.get("labels") or {}).keys()) or ["en"]
                 result = _upstream_get_labels(uri, source, languages)
                 if result is None:
                     return False
-                new_data = {"uri": uri, "source": source, "labels": result}
+                new_data = {"uri": uri, "source": source, "labels": result, "languages": languages}
             else:
                 languages = list((data.get("alt_labels") or {}).keys()) or ["en"]
                 result = _upstream_get_alt_labels(uri, source, languages)
@@ -1019,6 +1019,14 @@ def get_labels(uri: str, languages: list[str], source: str, cache_dir: Path) -> 
 
     Serves from cache when available; falls back to upstream REST APIs.
 
+    The cache entry is the URI's, shared by every caller, so it records the
+    languages it was fetched for (``languages``): a call asking for one it
+    lacks fetches again, for those and the ones already recorded, and stores
+    the result.  Without that, an entry first written for ``["en"]`` would
+    answer every later call with English only.  An entry from before the
+    languages were recorded counts as fetched for the languages it holds.
+    When that fetch fails, the languages already cached are still answered.
+
     Args:
         uri:       Full SKOS concept URI.
         languages: List of BCP-47 language codes to return.
@@ -1032,17 +1040,23 @@ def get_labels(uri: str, languages: list[str], source: str, cache_dir: Path) -> 
     cache_key = f"labels:{source}:{uri_hash}"
     cache_path = _get_cache_path(cache_dir, cache_key)
 
-    cached = _load_from_cache(cache_path)
-    if cached is not None:
-        cached_labels: dict[str, str] = cached.get("labels", {})
+    cached = _load_from_cache(cache_path) or {}
+    cached_labels: dict[str, str] = cached.get("labels") or {}
+    known = list(cached.get("languages") or cached_labels)
+    if cached and all(lang in known for lang in languages):
         return {lang: cached_labels[lang] for lang in languages if lang in cached_labels}
 
-    all_labels = _upstream_get_labels(uri, source, languages)
+    fetch_languages = [*languages, *(lang for lang in known if lang not in languages)]
+    all_labels = _upstream_get_labels(uri, source, fetch_languages)
     if all_labels is None:
-        # Transient error — do not cache; caller gets empty result this time
-        return {}
+        # Transient error — do not cache; caller gets what is cached this time
+        return {lang: cached_labels[lang] for lang in languages if lang in cached_labels}
     # Cache even an empty dict so we don't re-query on every run
-    _save_to_cache(cache_path, {"uri": uri, "source": source, "labels": all_labels}, cache_key=cache_key)
+    _save_to_cache(
+        cache_path,
+        {"uri": uri, "source": source, "labels": all_labels, "languages": fetch_languages},
+        cache_key=cache_key,
+    )
     return {lang: all_labels[lang] for lang in languages if lang in all_labels}
 
 
