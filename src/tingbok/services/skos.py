@@ -153,6 +153,35 @@ def _is_dbpedia_non_concept(doc: dict) -> bool:
     return bool(set(types) & _DBPEDIA_BLOCKED_TYPES)
 
 
+#: DBpedia properties that mark a resource as a place or a building, whatever
+#: its rdf:type says — the Lookup API returns some such resources with no type
+#: at all (Teddy_Stadium for "teddy").  The DBpedia counterpart of Wikidata's
+#: P625 check: nothing in a household inventory has coordinates or tenants.
+_DBPEDIA_BLOCKED_PROPERTIES: frozenset[str] = frozenset(
+    {
+        "http://www.w3.org/2003/01/geo/wgs84_pos#lat",
+        "http://www.w3.org/2003/01/geo/wgs84_pos#long",
+        "http://www.w3.org/2003/01/geo/wgs84_pos#geometry",
+        "http://www.georss.org/georss/point",
+        "http://dbpedia.org/ontology/tenant",
+        "http://dbpedia.org/property/tenants",
+        "http://dbpedia.org/ontology/buildingStartDate",
+    }
+)
+
+_RDF_TYPE = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+
+
+def _is_dbpedia_non_concept_resource(resource_data: dict) -> bool:
+    """Return True if a DBpedia data-endpoint resource entry should be excluded.
+
+    Rejects blocked rdf:types (as :func:`_is_dbpedia_non_concept` does for
+    Lookup results) and any of :data:`_DBPEDIA_BLOCKED_PROPERTIES`.
+    """
+    types = {e["value"] for e in resource_data.get(_RDF_TYPE, []) if isinstance(e, dict) and e.get("type") == "uri"}
+    return bool(types & _DBPEDIA_BLOCKED_TYPES) or not _DBPEDIA_BLOCKED_PROPERTIES.isdisjoint(resource_data)
+
+
 #: Wikidata QIDs (P31 "instance of" values) that identify non-concept entities
 #: (persons, geographic places, disambiguation/list pages).
 _WIKIDATA_BLOCKED_P31: frozenset[str] = frozenset(
@@ -1838,6 +1867,13 @@ def _lookup_dbpedia(label: str, lang: str) -> tuple[dict | None, bool]:
     uri = resource[0] if isinstance(resource, list) and resource else (resource if isinstance(resource, str) else "")
     if not uri:
         return None, False
+    # Lookup returns some places untyped (Teddy_Stadium for "teddy"): the
+    # resource's own data tells.  A failed fetch does not block.
+    document = _fetch_dbpedia_document(uri)
+    resource_data = _dbpedia_resource_data(document, uri) if document else {}
+    if resource_data and _is_dbpedia_non_concept_resource(resource_data):
+        logger.debug("DBpedia result %s rejected: a place or building", uri)
+        return None, False
 
     raw_labels = best.get("label", [])
     pref_label = _strip_html(raw_labels[0] if isinstance(raw_labels, list) and raw_labels else str(raw_labels))
@@ -1846,7 +1882,7 @@ def _lookup_dbpedia(label: str, lang: str) -> tuple[dict | None, bool]:
     description: str | None = _strip_html(raw_description) if raw_description else None
 
     # Fetch broader from the DBpedia data endpoint (skos:broader); skip list articles
-    broader_raw = _get_broader_dbpedia(uri, lang)
+    broader_raw = _get_broader_dbpedia(uri, lang, document)
     broader = [b for b in broader_raw if not is_junk_uri(b.get("uri", ""))]
 
     return {
@@ -1858,19 +1894,13 @@ def _lookup_dbpedia(label: str, lang: str) -> tuple[dict | None, bool]:
     }, False
 
 
-def _get_broader_dbpedia(uri: str, lang: str) -> list[dict]:
-    """Fetch skos:broader concepts for a DBpedia URI via the data API."""
-    data_uri = _dbpedia_data_uri(uri)
-    if data_uri is None:
-        return []
-    try:
-        with niquests.Session() as session:
-            response = session.get(data_uri, timeout=DEFAULT_TIMEOUT)
-            response.raise_for_status()
-    except niquests.exceptions.RequestException as e:
-        logger.debug("DBpedia data fetch failed for %s: %s", uri, e)
-        return []
-    data = _parse_json(response, uri)
+def _get_broader_dbpedia(uri: str, lang: str, document: dict | None = None) -> list[dict]:
+    """Fetch skos:broader concepts for a DBpedia URI via the data API.
+
+    *document* is the data-endpoint document when the caller already has it;
+    without it (or when that fetch failed) it is fetched here.
+    """
+    data = document if document is not None else _fetch_dbpedia_document(uri)
     if data is None:
         return []
 
@@ -2310,10 +2340,12 @@ def _get_agrovoc_alt_labels(uri: str, languages: list[str]) -> dict[str, list[st
 # ---------------------------------------------------------------------------
 
 
-def _fetch_dbpedia_types(uri: str) -> set[str] | None:
-    """Fetch the rdf:type URIs for *uri* from the DBpedia data endpoint.
+def _fetch_dbpedia_document(uri: str) -> dict | None:
+    """Fetch the DBpedia data-endpoint JSON document for *uri*.
 
-    Returns the set of type URI strings, or ``None`` on network/parse error.
+    The whole document: besides *uri*'s own entry it describes linked
+    resources (the labels of its broader concepts, say).  ``None`` on
+    network/parse error.
     """
     data_uri = _dbpedia_data_uri(uri)
     if data_uri is None:
@@ -2323,14 +2355,19 @@ def _fetch_dbpedia_types(uri: str) -> set[str] | None:
             response = session.get(data_uri, timeout=DEFAULT_TIMEOUT)
             response.raise_for_status()
     except niquests.exceptions.RequestException as e:
-        logger.debug("DBpedia type fetch failed for %s: %s", uri, e)
+        logger.debug("DBpedia data fetch failed for %s: %s", uri, e)
         return None
-    data = _parse_json(response, uri)
-    if data is None:
-        return None
-    resource_data = _dbpedia_resource_data(data, uri)
-    type_entries = resource_data.get("http://www.w3.org/1999/02/22-rdf-syntax-ns#type", [])
-    return {e["value"] for e in type_entries if isinstance(e, dict) and e.get("type") == "uri"}
+    return _parse_json(response, uri)
+
+
+def _fetch_dbpedia_resource(uri: str) -> dict | None:
+    """Fetch *uri*'s own entry from the DBpedia data endpoint.
+
+    Returns the predicate -> values dict (empty when the document does not
+    describe *uri*), or ``None`` on network/parse error.
+    """
+    data = _fetch_dbpedia_document(uri)
+    return None if data is None else _dbpedia_resource_data(data, uri)
 
 
 def _extract_wikidata_qid(uri: str) -> str | None:
@@ -2365,7 +2402,8 @@ def is_non_concept_uri(uri: str, cache_dir: Path | None = None) -> bool | None:
 
     * DBpedia list articles and disambiguation pages (URI pattern, no network).
     * DBpedia persons, geographic places, and Wikimedia meta-pages (RDF types
-      fetched from the DBpedia data endpoint).
+      fetched from the DBpedia data endpoint), and untyped places and
+      buildings (coordinates, tenants, a construction date).
     * Wikidata persons, geographic places, disambiguation/list pages (P31 and
       P625 claims fetched from the Wikibase Action API).
 
@@ -2397,10 +2435,10 @@ def is_non_concept_uri(uri: str, cache_dir: Path | None = None) -> bool | None:
     source = uri_to_source(uri)
 
     if source == "dbpedia":
-        types = _fetch_dbpedia_types(uri)
-        if types is None:
+        resource_data = _fetch_dbpedia_resource(uri)
+        if resource_data is None:
             return None  # network error — do not remove
-        result = bool(types & _DBPEDIA_BLOCKED_TYPES)
+        result = _is_dbpedia_non_concept_resource(resource_data)
 
     elif source == "wikidata":
         qid = _extract_wikidata_qid(uri)

@@ -1803,6 +1803,141 @@ def test_is_non_concept_uri_dbpedia_valid_concept() -> None:
     assert result is False
 
 
+#: Teddy_Stadium as DBpedia serves it: no rdf:type at all, but coordinates,
+#: a tenant and a construction date — an untyped place, not a household thing.
+_TEDDY_STADIUM = "http://dbpedia.org/resource/Teddy_Stadium"
+_TEDDY_STADIUM_DATA = {
+    _TEDDY_STADIUM: {
+        "http://www.w3.org/2003/01/geo/wgs84_pos#lat": [{"type": "literal", "value": "31.75"}],
+        "http://www.w3.org/2003/01/geo/wgs84_pos#long": [{"type": "literal", "value": "35.19"}],
+        "http://www.georss.org/georss/point": [{"type": "literal", "value": "31.75 35.19"}],
+        "http://dbpedia.org/ontology/tenant": [{"type": "uri", "value": "http://dbpedia.org/resource/Beitar"}],
+        "http://dbpedia.org/ontology/buildingStartDate": [{"type": "literal", "value": "1990"}],
+        "http://www.w3.org/2000/01/rdf-schema#label": [{"type": "literal", "lang": "en", "value": "Teddy Stadium"}],
+    }
+}
+
+
+@pytest.mark.parametrize(
+    "prop",
+    [
+        "http://www.w3.org/2003/01/geo/wgs84_pos#lat",
+        "http://www.w3.org/2003/01/geo/wgs84_pos#long",
+        "http://www.w3.org/2003/01/geo/wgs84_pos#geometry",
+        "http://www.georss.org/georss/point",
+        "http://dbpedia.org/ontology/tenant",
+        "http://dbpedia.org/property/tenants",
+        "http://dbpedia.org/ontology/buildingStartDate",
+    ],
+)
+def test_is_non_concept_uri_dbpedia_untyped_place_blocked(prop: str) -> None:
+    """A DBpedia resource with coordinates or building facts is a place, typed or not."""
+    from tingbok.services.skos import is_non_concept_uri
+
+    response_data = {"http://dbpedia.org/resource/Somewhere": {prop: [{"type": "literal", "value": "1"}]}}
+    with patch("tingbok.services.skos.niquests.Session") as mock_sess:
+        sess = mock_sess.return_value.__enter__.return_value
+        sess.get.return_value.raise_for_status.return_value = None
+        sess.get.return_value.json.return_value = response_data
+        result = is_non_concept_uri("https://dbpedia.org/resource/Somewhere")
+
+    assert result is True
+
+
+def _dbpedia_by_url(lookup: dict, data: dict):
+    """A Session.get side effect: the Lookup API answers *lookup*, the data endpoint *data*."""
+    from unittest.mock import MagicMock
+
+    def get(url: str, **_kwargs: object) -> MagicMock:
+        response = MagicMock()
+        response.raise_for_status.return_value = None
+        response.json.return_value = lookup if "lookup.dbpedia.org" in url else data
+        return response
+
+    return get
+
+
+def test_lookup_dbpedia_rejects_untyped_stadium() -> None:
+    """'teddy' must not resolve to Teddy_Stadium, which Lookup returns untyped."""
+    from tingbok.services.skos import _lookup_dbpedia
+
+    lookup = {"docs": [{"resource": [_TEDDY_STADIUM], "label": ["<B>Teddy</B> Stadium"]}]}
+    with patch("tingbok.services.skos.niquests.Session") as mock_sess:
+        sess = mock_sess.return_value.__enter__.return_value
+        sess.get.side_effect = _dbpedia_by_url(lookup, _TEDDY_STADIUM_DATA)
+        result, failed = _lookup_dbpedia("teddy", "en")
+
+    assert not failed
+    assert result is None, "a stadium is not a thing in a household inventory"
+
+
+def test_lookup_dbpedia_accepts_thing_without_place_properties() -> None:
+    """The resource check passes an ordinary thing such as Teddy_bear."""
+    from tingbok.services.skos import _lookup_dbpedia
+
+    uri = "http://dbpedia.org/resource/Teddy_bear"
+    lookup = {"docs": [{"resource": [uri], "label": ["<B>Teddy</B> bear"]}]}
+    data = {uri: {"http://dbpedia.org/property/height": [{"type": "literal", "value": "30"}]}}
+    with patch("tingbok.services.skos.niquests.Session") as mock_sess:
+        sess = mock_sess.return_value.__enter__.return_value
+        sess.get.side_effect = _dbpedia_by_url(lookup, data)
+        result, failed = _lookup_dbpedia("teddy bear", "en")
+
+    assert not failed
+    assert result is not None
+    assert result["uri"] == uri
+
+
+def test_lookup_dbpedia_failed_data_fetch_does_not_block() -> None:
+    """A failed resource-data fetch leaves the Lookup hit accepted."""
+    from unittest.mock import MagicMock
+
+    import niquests
+
+    from tingbok.services.skos import _lookup_dbpedia
+
+    uri = "http://dbpedia.org/resource/Teddy_bear"
+    lookup = {"docs": [{"resource": [uri], "label": ["Teddy bear"]}]}
+
+    def get(url: str, **_kwargs: object) -> MagicMock:
+        if "lookup.dbpedia.org" not in url:
+            raise niquests.exceptions.RequestException("timeout")
+        response = MagicMock()
+        response.raise_for_status.return_value = None
+        response.json.return_value = lookup
+        return response
+
+    with patch("tingbok.services.skos.niquests.Session") as mock_sess:
+        mock_sess.return_value.__enter__.return_value.get.side_effect = get
+        result, failed = _lookup_dbpedia("teddy bear", "en")
+
+    assert not failed
+    assert result is not None
+    assert result["uri"] == uri
+
+
+def test_lookup_dbpedia_fetches_the_data_document_once() -> None:
+    """The place check and the broader lookup share one data-endpoint fetch."""
+    from tingbok.services.skos import _lookup_dbpedia
+
+    uri = "http://dbpedia.org/resource/Teddy_bear"
+    lookup = {"docs": [{"resource": [uri], "label": ["Teddy bear"]}]}
+    data = {
+        uri: {
+            "http://www.w3.org/2004/02/skos/core#broader": [{"type": "uri", "value": "http://dbpedia.org/resource/Toy"}]
+        }
+    }
+    with patch("tingbok.services.skos.niquests.Session") as mock_sess:
+        sess = mock_sess.return_value.__enter__.return_value
+        sess.get.side_effect = _dbpedia_by_url(lookup, data)
+        result, _failed = _lookup_dbpedia("teddy bear", "en")
+        data_calls = [c for c in sess.get.call_args_list if "lookup.dbpedia.org" not in c.args[0]]
+
+    assert result is not None
+    assert [b["uri"] for b in result["broader"]] == ["http://dbpedia.org/resource/Toy"]
+    assert len(data_calls) == 1
+
+
 def test_is_non_concept_uri_dbpedia_network_error_returns_none() -> None:
     import niquests
 

@@ -44,7 +44,7 @@ def test_the_response_is_read_under_the_canonical_http_key() -> None:
     The vocabulary stores the ``https://`` spelling for all 284 of its DBpedia
     concepts, so looking the resource up under the URI as given finds nothing —
     the fetch succeeds and the parse returns empty, which ``get_labels`` then
-    caches as a definitive answer.  ``_fetch_dbpedia_types`` has always tried
+    caches as a definitive answer.  ``_fetch_dbpedia_resource`` has always tried
     both spellings for this reason.
     """
     from tingbok.services.skos import _dbpedia_resource_keys
