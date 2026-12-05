@@ -81,4 +81,10 @@ testpaths = ["tests"]
 addopts = ["--disable-socket", "--allow-unix-socket", "-p", "no:asyncio"]
 filterwarnings = [
     "error",
+    # Python 3.10 only: FastAPI >=0.163 needs Python >=3.11, so 3.10 gets
+    # 0.162.x, which imports the deprecated opentelemetry._logs module
+    # (deprecated in opentelemetry 1.46).  The right fix is to bump
+    # requires-python to >=3.11 (3.10 is end-of-life since 2026-10), drop
+    # 3.10 from the CI matrix, and remove this entry.
+    "ignore:The opentelemetry._logs module is deprecated:DeprecationWarning",
 ]
