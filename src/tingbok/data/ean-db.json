@@ -2208,13 +2208,20 @@
     "categories": [
       "fresh-milk"
     ],
-    "name": "Верея прясно краве мляко 3% 1л / fresh milk",
+    "name": "Прясно краве мляко 3%",
     "prices": [
       {
         "currency": "EUR",
         "date": "2026-11-16",
         "price": 1.49,
         "shop": "Lidl Varna ул. Битоля 1А",
+        "unit": "pcs"
+      },
+      {
+        "currency": "EUR",
+        "date": "2026-12-06",
+        "price": 1.49,
+        "shop": "Lidl Varna бул. Вл. Варненчик 257",
         "unit": "pcs"
       }
     ],
@@ -2224,6 +2231,12 @@
         "last_seen": "2026-11-16",
         "name": "ВЕРЕЯ ПР. МЛЯКО 3%",
         "shop": "Lidl Varna ул. Битоля 1А"
+      },
+      {
+        "first_seen": "2026-12-06",
+        "last_seen": "2026-12-06",
+        "name": "ВЕРЕЯ ПР. МЛЯКО 3%",
+        "shop": "Lidl Varna бул. Вл. Варненчик 257"
       }
     ]
   },
@@ -3136,6 +3149,26 @@
       }
     ]
   },
+  "4054599452890": {
+    "name": "Parkside inspection kit 3 pcs (Lidl, art. 0527714)",
+    "prices": [
+      {
+        "currency": "EUR",
+        "date": "2026-12-10",
+        "price": 3.99,
+        "shop": "Lidl Varna бул. Вл. Варненчик 257",
+        "unit": "pcs"
+      }
+    ],
+    "receipt_names": [
+      {
+        "first_seen": "2026-12-10",
+        "last_seen": "2026-12-10",
+        "name": "К-КТ ЗА ТЕХН. ПОМ 0527714",
+        "shop": "Lidl Varna бул. Вл. Варненчик 257"
+      }
+    ]
+  },
   "4055143459044": {
     "categories": [
       "electrical-connectors/wago"
@@ -3176,7 +3209,7 @@
     "categories": [
       "fresh-milk"
     ],
-    "name": "Pilos прясно мляко 3% 1л / fresh milk",
+    "name": "Прясно краве мляко 3%",
     "prices": [
       {
         "currency": "EUR",
@@ -3261,6 +3294,13 @@
         "price": 1.43,
         "shop": "Lidl Varna",
         "unit": "pcs"
+      },
+      {
+        "currency": "EUR",
+        "date": "2026-12-06",
+        "price": 1.19,
+        "shop": "Lidl Varna бул. Вл. Варненчик 257",
+        "unit": "pcs"
       }
     ],
     "quantity": "1l",
@@ -3276,6 +3316,12 @@
         "last_seen": "2026-07-21",
         "name": "ПРЯСНО МЛЯКО 3%",
         "shop": "Lidl Varna ул. Битоля 1А"
+      },
+      {
+        "first_seen": "2026-12-06",
+        "last_seen": "2026-12-06",
+        "name": "ПРЯСНО МЛЯКО 3%",
+        "shop": "Lidl Varna бул. Вл. Варненчик 257"
       }
     ]
   },
@@ -4338,13 +4384,20 @@
     "categories": [
       "cured-meat"
     ],
-    "name": "Смядовска луканка нарязана (Родна стряха)",
+    "name": "Луканка Смядовска нарязана",
     "prices": [
       {
         "currency": "EUR",
         "date": "2026-06-18",
         "price": 2.59,
         "shop": "Lidl Varna",
+        "unit": "pcs"
+      },
+      {
+        "currency": "EUR",
+        "date": "2026-12-06",
+        "price": 3.99,
+        "shop": "Lidl Varna бул. Вл. Варненчик 257",
         "unit": "pcs"
       }
     ],
@@ -4355,6 +4408,12 @@
         "last_seen": "2026-06-18",
         "name": "СМЯДОВСКА ЛУКАНКА",
         "shop": "Lidl Varna"
+      },
+      {
+        "first_seen": "2026-12-06",
+        "last_seen": "2026-12-06",
+        "name": "СМЯДОВСКА ЛУКАНКА",
+        "shop": "Lidl Varna бул. Вл. Варненчик 257"
       }
     ]
   },
@@ -4826,6 +4885,26 @@
       }
     ]
   },
+  "4056489941354": {
+    "name": "Луканков салам средна гора",
+    "prices": [
+      {
+        "currency": "EUR",
+        "date": "2026-12-06",
+        "price": 7.66,
+        "shop": "Lidl Varna бул. Вл. Варненчик 257",
+        "unit": "pcs"
+      }
+    ],
+    "receipt_names": [
+      {
+        "first_seen": "2026-12-06",
+        "last_seen": "2026-12-06",
+        "name": "ЛУКАНКОВ САЛАМ СР.Г.",
+        "shop": "Lidl Varna бул. Вл. Варненчик 257"
+      }
+    ]
+  },
   "4056489941361": {
     "categories": [
       "cured-meat"
@@ -5065,7 +5144,7 @@
     "categories": [
       "pate"
     ],
-    "name": "Пастет Апетит (БЕЗМОМ variant) / Bulgarian pâté",
+    "name": "Пастет Апетит",
     "prices": [
       {
         "currency": "EUR",
@@ -5073,12 +5152,19 @@
         "price": 1.49,
         "shop": "Lidl Varna бул. Вл. Варненчик 257",
         "unit": "pcs"
+      },
+      {
+        "currency": "EUR",
+        "date": "2026-12-06",
+        "price": 1.29,
+        "shop": "Lidl Varna бул. Вл. Варненчик 257",
+        "unit": "pcs"
       }
     ],
     "receipt_names": [
       {
         "first_seen": "2026-06-21",
-        "last_seen": "2026-06-21",
+        "last_seen": "2026-12-06",
         "name": "ПАСТЕТ АПЕТИТ БЕЗМОМ",
         "shop": "Lidl Varna бул. Вл. Варненчик 257"
       }
@@ -5247,7 +5333,7 @@
     "categories": [
       "beer"
     ],
-    "name": "БИРА 3 % КЕН Argus light beer 3%",
+    "name": "3% beer",
     "prices": [
       {
         "currency": "EUR",
@@ -5269,6 +5355,13 @@
         "price": 0.4,
         "shop": "Lidl Varna",
         "unit": "pcs"
+      },
+      {
+        "currency": "EUR",
+        "date": "2026-12-10",
+        "price": 0.4,
+        "shop": "Lidl Varna бул. Вл. Варненчик 257",
+        "unit": "pcs"
       }
     ],
     "quantity": "500ml",
@@ -5278,6 +5371,12 @@
         "last_seen": "2026-06-07",
         "name": "БИРА 3 % КЕН",
         "shop": "Lidl Varna"
+      },
+      {
+        "first_seen": "2026-12-10",
+        "last_seen": "2026-12-10",
+        "name": "БИРА 3 % КЕН",
+        "shop": "Lidl Varna бул. Вл. Варненчик 257"
       }
     ]
   },
@@ -6402,6 +6501,26 @@
         "price": 4.59,
         "shop": null,
         "unit": "pcs"
+      }
+    ]
+  },
+  "5702017815404": {
+    "name": "LEGO Minecraft set, 99 pcs (taken to Oslo)",
+    "prices": [
+      {
+        "currency": "EUR",
+        "date": "2026-12-10",
+        "price": 8.99,
+        "shop": "Lidl Varna бул. Вл. Варненчик 257",
+        "unit": "pcs"
+      }
+    ],
+    "receipt_names": [
+      {
+        "first_seen": "2026-12-10",
+        "last_seen": "2026-12-10",
+        "name": "LEGO КОНСТРУКТОР 0521627",
+        "shop": "Lidl Varna бул. Вл. Варненчик 257"
       }
     ]
   },
@@ -8639,6 +8758,13 @@
         "price": 2.49,
         "shop": "Lidl Varna к.к. Св. Константин и Елена",
         "unit": "pcs"
+      },
+      {
+        "currency": "EUR",
+        "date": "2026-12-06",
+        "price": 2.49,
+        "shop": "Lidl Varna бул. Вл. Варненчик 257",
+        "unit": "pcs"
       }
     ],
     "quantity": "472g",
@@ -8654,6 +8780,12 @@
         "last_seen": "2026-10-28",
         "name": "МАЙОНЕЗА 80%",
         "shop": "Lidl Varna к.к. Св. Константин и Елена"
+      },
+      {
+        "first_seen": "2026-12-06",
+        "last_seen": "2026-12-06",
+        "name": "МАЙОНЕЗА 80%",
+        "shop": "Lidl Varna бул. Вл. Варненчик 257"
       }
     ]
   },
@@ -10386,12 +10518,19 @@
         "price": 2.19,
         "shop": "Lidl Varna к.к. Св. Константин и Елена",
         "unit": "pcs"
+      },
+      {
+        "currency": "EUR",
+        "date": "2026-12-06",
+        "price": 2.19,
+        "shop": "Lidl Varna бул. Вл. Варненчик 257",
+        "unit": "pcs"
       }
     ],
     "receipt_names": [
       {
         "first_seen": "2026-10-07",
-        "last_seen": "2026-10-07",
+        "last_seen": "2026-12-06",
         "name": "КУХНЕНСКА ХАРТИЯ",
         "shop": "Lidl Varna бул. Вл. Варненчик 257"
       },
