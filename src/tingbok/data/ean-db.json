@@ -11,6 +11,21 @@
     ],
     "name": "Star brite Star Tron Fuel Tank Cleaner, concentrated gas/diesel formula (the fuel additive previously listed under \"Can't find\" — now located)"
   },
+  "022697024152": {
+    "categories": [
+      "bilge-pump"
+    ],
+    "name": "Attwood Tsunami Mk2 1200 bilge pump 12 V, 25 mm hose (SVB24 order 4129583, art. 76538)",
+    "prices": [
+      {
+        "currency": "EUR",
+        "date": null,
+        "price": 50.3,
+        "shop": null,
+        "unit": "pcs"
+      }
+    ]
+  },
   "03608418831680": {
     "categories": [
       "clothing/t-shirt"
@@ -2922,6 +2937,36 @@
       "ph-test-strips"
     ],
     "name": "Macherey-Nagel pH-Fix test strips 0-14 (100 strips, LOT 10D3242)"
+  },
+  "4046882008310": {
+    "categories": [
+      "rope"
+    ],
+    "name": "Liros Seastar 12 mm, 53 m — for the two genoa sheets (SVB24 order 4129583, art. 561502, 4.14 €/m)",
+    "prices": [
+      {
+        "currency": "EUR",
+        "date": null,
+        "price": 219.42,
+        "shop": null,
+        "unit": "pcs"
+      }
+    ]
+  },
+  "4046882639323": {
+    "categories": [
+      "rope"
+    ],
+    "name": "Liros D-Pro Dyneema hollow braid 4 mm, yellow — for the guard rails (SVB24 order 4129583, art. 34184)",
+    "prices": [
+      {
+        "currency": "EUR",
+        "date": null,
+        "price": 16.09,
+        "shop": null,
+        "unit": "pcs"
+      }
+    ]
   },
   "4049726003885": {
     "categories": [
@@ -7705,6 +7750,12 @@
     ],
     "name": "Brembo Premium DOT 4 bremsevæske 500 ml"
   },
+  "8022278612923": {
+    "categories": [
+      "bilge-pump"
+    ],
+    "name": "Marco UP1001A automatic bilge pump 12 V, 63 l/min (SVB24 order 4139846, art. 52496; supplier date 2026-12-24)"
+  },
   "8024827060988": {
     "categories": [
       "buoy-holder"
@@ -7731,6 +7782,21 @@
         "last_seen": "2026-08-04",
         "name": "3445881 КАНДЖА, ТЕЛЕСКОПИЧНА, СИНЯ",
         "shop": "ЛЗ Яхтен магазин Варна Морска гара ул. Вълнолома"
+      }
+    ]
+  },
+  "8033137110429": {
+    "categories": [
+      "deck-filler"
+    ],
+    "name": "Tank filler neck without lock, chrome-plated brass, Ø95 mm, hole Ø51 mm, 38 mm hose — to replace the fuel filler whose cap was lost (SVB24 order 4129583, art. 64202)",
+    "prices": [
+      {
+        "currency": "EUR",
+        "date": null,
+        "price": 38.18,
+        "shop": null,
+        "unit": "pcs"
       }
     ]
   },
