@@ -3150,7 +3150,10 @@
     ]
   },
   "4054599452890": {
-    "name": "Parkside inspection kit 3 pcs (Lidl, art. 0527714)",
+    "categories": [
+      "inspection-mirror"
+    ],
+    "name": "Parkside inspection kit, 3 pcs (telescopic mirror, magnetic pick-up, flexible claw grabber)",
     "prices": [
       {
         "currency": "EUR",
@@ -5144,7 +5147,7 @@
     "categories": [
       "pate"
     ],
-    "name": "Пастет Апетит",
+    "name": "Pikok Пастет Апетит / Apetit pork pâté (Lidl; receipt: БЕЗМОМ)",
     "prices": [
       {
         "currency": "EUR",
@@ -10503,7 +10506,7 @@
     "categories": [
       "tool/physical_tool/cleaning_tool/paper_towel"
     ],
-    "name": "Floralys Strong kitchen towels",
+    "name": "Floralys Strong kitchen towels (Lidl)",
     "prices": [
       {
         "currency": "EUR",
