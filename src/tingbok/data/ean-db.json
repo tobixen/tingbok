@@ -23,6 +23,13 @@
         "price": 50.3,
         "shop": null,
         "unit": "pcs"
+      },
+      {
+        "currency": "EUR",
+        "date": null,
+        "price": 41.92,
+        "shop": null,
+        "unit": "pcs"
       }
     ]
   },
@@ -2948,12 +2955,19 @@
     "categories": [
       "rope"
     ],
-    "name": "Liros Seastar 12 mm, 53 m — for the two genoa sheets (SVB24 order 4129583, art. 561502, 4.14 €/m)",
+    "name": "Liros Seastar 12 mm, 53 m — for the two genoa sheets (SVB24 order 4129583, art. 561502, 3.45 €/m)",
     "prices": [
       {
         "currency": "EUR",
         "date": null,
         "price": 219.42,
+        "shop": null,
+        "unit": "pcs"
+      },
+      {
+        "currency": "EUR",
+        "date": null,
+        "price": 182.85,
         "shop": null,
         "unit": "pcs"
       }
@@ -2969,6 +2983,13 @@
         "currency": "EUR",
         "date": null,
         "price": 16.09,
+        "shop": null,
+        "unit": "pcs"
+      },
+      {
+        "currency": "EUR",
+        "date": null,
+        "price": 13.41,
         "shop": null,
         "unit": "pcs"
       }
@@ -7801,6 +7822,13 @@
         "currency": "EUR",
         "date": null,
         "price": 38.18,
+        "shop": null,
+        "unit": "pcs"
+      },
+      {
+        "currency": "EUR",
+        "date": null,
+        "price": 31.82,
         "shop": null,
         "unit": "pcs"
       }
