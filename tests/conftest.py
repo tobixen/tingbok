@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 import pytest
@@ -12,6 +13,17 @@ from tingbok.app import app
 @pytest.fixture
 def anyio_backend():
     return "asyncio"
+
+
+@pytest.fixture(autouse=True)
+def _no_git_environment(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Drop the GIT_* variables git sets for its hooks.
+
+    With the tests run from a pre-push hook, GIT_DIR would point every git
+    command a test runs in its temporary directory at the real repository.
+    """
+    for name in [n for n in os.environ if n.startswith("GIT_")]:
+        monkeypatch.delenv(name)
 
 
 @pytest.fixture(autouse=True)
