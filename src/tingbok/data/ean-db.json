@@ -9,44 +9,21 @@
     "categories": [
       "fuel-additive"
     ],
-    "name": "Star brite Star Tron Fuel Tank Cleaner, concentrated gas/diesel formula (the fuel additive previously listed under \"Can't find\" — now located)"
+    "name": "Star brite Star Tron Fuel Tank Cleaner, concentrated gas/diesel formula"
   },
   "022697024152": {
     "categories": [
       "bilge-pump"
     ],
-    "name": "Attwood Tsunami Mk2 1200 bilge pump 12 V, 25 mm hose (SVB24 order 4129583, art. 76538)",
-    "prices": [
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 50.3,
-        "shop": null,
-        "unit": "pcs"
-      },
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 41.92,
-        "shop": null,
-        "unit": "pcs"
-      }
-    ]
+    "name": "Attwood Tsunami Mk2 1200 bilge pump 12 V, 25 mm hose (art. 76538)",
+    "prices": []
   },
   "03608418831680": {
     "categories": [
       "clothing/t-shirt"
     ],
-    "name": "Decathlon grey T-shirt (men's round-neck fitness, Regular fit, size L, made in Egypt, bought 2025-07-24)",
-    "prices": [
-      {
-        "currency": "BGN",
-        "date": null,
-        "price": 16.99,
-        "shop": null,
-        "unit": "pcs"
-      }
-    ]
+    "name": "Decathlon grey T-shirt (men's round-neck fitness, Regular fit, size L, made in Egypt)",
+    "prices": []
   },
   "0635346370120": {
     "categories": [
@@ -76,7 +53,7 @@
     "categories": [
       "plumbing"
     ],
-    "name": "Jabsco motor and pump unit 12 V 37072-0092 for the electric toilet (SVB24 order 4139846, art. 24981; replaces the 24 V unit being returned)"
+    "name": "Jabsco motor and pump unit 12 V 37072-0092 for the electric toilet (art. 24981)"
   },
   "0737425462006": {
     "categories": [
@@ -117,7 +94,7 @@
     "categories": [
       "sailing-hardware"
     ],
-    "name": "Harken Fiddle Block with Swivel, Clamp and Becket HK1564 (2 sheave, 76mm, V4A stainless); to be installed in the rig — starboard staysail shroud/backstay (SVB24 order 3988629, in transit)",
+    "name": "Harken Fiddle Block with Swivel, Clamp and Becket HK1564 (2 sheave, 76mm, V4A stainless)",
     "prices": [
       {
         "currency": "EUR",
@@ -228,22 +205,14 @@
     "categories": [
       "ham"
     ],
-    "name": "Родна стряха Филе Елена, whole piece 0.254kg (label EUR 5.19, not billed: register error)"
+    "name": "Родна стряха Филе Елена"
   },
   "3200106407018": {
     "categories": [
       "beans"
     ],
     "name": "Крина KRINA БОБ ТРАПЕЗЕН table beans (white, origin: Egypt)",
-    "prices": [
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 2.3,
-        "shop": null,
-        "unit": "pcs"
-      }
-    ],
+    "prices": [],
     "quantity": "500g"
   },
   "3253581345177": {
@@ -256,7 +225,7 @@
     "categories": [
       "single-board-computer"
     ],
-    "name": "Raspberry Pi 5 8GB RAM (in original box, new)"
+    "name": "Raspberry Pi 5 8GB RAM"
   },
   "3574660192063": {
     "categories": [
@@ -276,16 +245,8 @@
       "lubricant",
       "chain-lubricant"
     ],
-    "name": "Decathlon Bike Chain Lubricant All Weather 03 (added 2026-01-18)",
-    "prices": [
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 5.11,
-        "shop": null,
-        "unit": "pcs"
-      }
-    ]
+    "name": "Decathlon Bike Chain Lubricant All Weather 03",
+    "prices": []
   },
   "3608409854254": {
     "brand": "DECATHLON",
@@ -301,16 +262,8 @@
       "hiking-pants",
       "outdoor"
     ],
-    "name": "size:44 Decathlon NH500 Regular hiking pants grey (size 44 / FR 44 / UK 34 / L32, added 2026-01-18)",
-    "prices": [
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 23.52,
-        "shop": null,
-        "unit": "pcs"
-      }
-    ]
+    "name": "Decathlon NH500 Regular hiking pants grey (size 44 / FR 44 / UK 34 / L32)",
+    "prices": []
   },
   "3663602992639": {
     "categories": [
@@ -365,7 +318,7 @@
     "categories": [
       "tomatoes"
     ],
-    "name": "sauce Bulgarian paprika/tomato sauce, glass jar (145 kcal/100g; in box due to short printed best-before 2026-03-13, lot L:13/03/26)"
+    "name": "Bulgarian paprika/tomato sauce, glass jar (145 kcal/100g)"
   },
   "3800012140940": {
     "categories": [
@@ -505,13 +458,6 @@
     "prices": [
       {
         "currency": "EUR",
-        "date": null,
-        "price": 2.4,
-        "shop": null,
-        "unit": "pcs"
-      },
-      {
-        "currency": "EUR",
         "date": "2026-06-13",
         "price": 2.55,
         "shop": "Lidl Варна – бул. Вл. Варненчик 257",
@@ -622,15 +568,7 @@
       "solvent"
     ],
     "name": "DEKORATOR MPT РАЗРЕДИТЕЛ thinner/solvent 1L (Megahim AD Ruse; GHS hazard, non-food)",
-    "prices": [
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 4.99,
-        "shop": null,
-        "unit": "pcs"
-      }
-    ]
+    "prices": []
   },
   "3800047336011": {
     "categories": [
@@ -680,15 +618,7 @@
       "brush/paint"
     ],
     "name": "Antares Universal paint brush 40mm (Code 3602, Made in Bulgaria)",
-    "prices": [
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 0.92,
-        "shop": null,
-        "unit": "pcs"
-      }
-    ]
+    "prices": []
   },
   "3800047777029": {
     "categories": [
@@ -717,15 +647,8 @@
     "categories": [
       "canned-tomatoes"
     ],
-    "name": "OBERON ДОМАТИ Oberon canned tomatoes (gross 1.15, -0.36 promo each)",
+    "name": "OBERON ДОМАТИ Oberon canned tomatoes",
     "prices": [
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 0.79,
-        "shop": null,
-        "unit": "pcs"
-      },
       {
         "currency": "EUR",
         "date": "2026-06-06",
@@ -747,7 +670,7 @@
     "categories": [
       "beer"
     ],
-    "name": "Астика кутия 0,5л / Astika beer can (5 of 16 bought)",
+    "name": "Астика кутия 0,5л / Astika beer can",
     "prices": [
       {
         "currency": "EUR",
@@ -764,7 +687,7 @@
         "unit": "pcs"
       }
     ],
-    "quantity": "2500ml/5",
+    "quantity": "500ml",
     "receipt_names": [
       {
         "first_seen": "2026-05-23",
@@ -791,15 +714,7 @@
       "beer"
     ],
     "name": "ASTIKA БИРА Bulgarian beer cans",
-    "prices": [
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 0.42,
-        "shop": null,
-        "unit": "pcs"
-      }
-    ]
+    "prices": []
   },
   "3800059200010": {
     "categories": [
@@ -818,13 +733,6 @@
         "date": "2026-05-04",
         "price": 1.49,
         "shop": "Lidl Varna",
-        "unit": "pcs"
-      },
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 1.49,
-        "shop": null,
         "unit": "pcs"
       }
     ],
@@ -910,7 +818,7 @@
     "categories": [
       "beer"
     ],
-    "name": "Черноморско пиво светло 0,5л кутия / Chernomorsko (Black Sea) lager can (5 of 12 bought)",
+    "name": "Черноморско пиво светло 0,5л кутия / Chernomorsko (Black Sea) lager can",
     "prices": [
       {
         "currency": "EUR",
@@ -920,7 +828,6 @@
         "unit": "pcs"
       }
     ],
-    "quantity": "2500ml/5",
     "receipt_names": [
       {
         "first_seen": "2026-10-08",
@@ -935,19 +842,19 @@
       "canning",
       "pate"
     ],
-    "name": "(was 2029-02, but starting to corrode) Compass Пастет с гъши черен дроб goose liver pâté"
+    "name": "Compass Пастет с гъши черен дроб goose liver pâté"
   },
   "3800078011703": {
     "categories": [
       "food/seafood/canned-fish"
     ],
-    "name": "Compass Русалка Скумрия котлети — mackerel cutlets in tomato sauce (printed best-before 2028-01-23, but rusty — eat/discard soon)"
+    "name": "Compass Русалка Скумрия котлети — mackerel cutlets in tomato sauce"
   },
   "3800078019211": {
     "categories": [
       "meatballs"
     ],
-    "name": "Compass Кюфтета по ориенталски — oriental-style meatballs, ready meal (Bulgarian; rusty tin)"
+    "name": "Compass Кюфтета по ориенталски — oriental-style meatballs, ready meal (Bulgarian)"
   },
   "3800085106942": {
     "categories": [
@@ -1003,20 +910,13 @@
     "prices": [
       {
         "currency": "EUR",
-        "date": null,
-        "price": 2.24,
-        "shop": null,
-        "unit": "kg"
-      },
-      {
-        "currency": "EUR",
         "date": "2026-10-28",
         "price": 2.09,
         "shop": "Lidl Varna к.к. Св. Константин и Елена",
         "unit": "pcs"
       }
     ],
-    "quantity": "2kg/2",
+    "quantity": "1kg",
     "receipt_names": [
       {
         "first_seen": "2026-10-28",
@@ -1054,15 +954,7 @@
       "rice"
     ],
     "name": "Крина KRINA БЪЛГАРСКИ ОРИЗ Bulgarian rice",
-    "prices": [
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 1.53,
-        "shop": null,
-        "unit": "pcs"
-      }
-    ],
+    "prices": [],
     "quantity": "1kg"
   },
   "3800106401018": {
@@ -1070,37 +962,14 @@
       "beans"
     ],
     "name": "KRINA БОБ ТРАПЕЗЕН white table beans (Egypt)",
-    "prices": [
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 2.3,
-        "shop": null,
-        "unit": "pcs"
-      }
-    ]
+    "prices": []
   },
   "3800106402008": {
     "categories": [
       "rice"
     ],
     "name": "KRINA ОРИЗ СРЕДНОЗЪРНЕСТ medium grain rice",
-    "prices": [
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 1.38,
-        "shop": null,
-        "unit": "pcs"
-      },
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 1.48,
-        "shop": null,
-        "unit": "pcs"
-      }
-    ]
+    "prices": []
   },
   "3800106402053": {
     "categories": [
@@ -1114,13 +983,6 @@
         "price": 2.04,
         "shop": "Lidl Varna",
         "unit": "kg"
-      },
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 2.04,
-        "shop": null,
-        "unit": "pcs"
       }
     ],
     "quantity": "1kg",
@@ -1138,15 +1000,7 @@
       "rice"
     ],
     "name": "Крина ОРИЗ БАЛАНС parboiled rice",
-    "prices": [
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 2.5,
-        "shop": null,
-        "unit": "pcs"
-      }
-    ],
+    "prices": [],
     "quantity": "800g"
   },
   "3800106408062": {
@@ -1189,7 +1043,7 @@
     "categories": [
       "food/seafood/canned-fish"
     ],
-    "name": "Clever Скумрия рибна салата — mackerel fish salad (Billa; mackerel 28%; printed best-before 2028-02-22, but eat/discard soon)"
+    "name": "Clever Скумрия рибна салата — mackerel fish salad (Billa, mackerel 28%)"
   },
   "3800123123818": {
     "categories": [
@@ -1249,7 +1103,7 @@
     "categories": [
       "duvet-cover"
     ],
-    "name": "Duvet cover single 150×200, yellow (bought by mistake — wanted a sheet)",
+    "name": "Duvet cover single 150×200, yellow",
     "prices": [
       {
         "currency": "EUR",
@@ -1584,7 +1438,7 @@
     "categories": [
       "food/nuts"
     ],
-    "name": "бадем печен / roasted almonds, opened"
+    "name": "бадем печен / roasted almonds"
   },
   "3800208133541": {
     "categories": [
@@ -1739,13 +1593,6 @@
     "prices": [
       {
         "currency": "EUR",
-        "date": null,
-        "price": 0.92,
-        "shop": null,
-        "unit": "pcs"
-      },
-      {
-        "currency": "EUR",
         "date": "2026-10-08",
         "price": 1.99,
         "shop": "Kaufland Varna ул. Христо Смирненски 2",
@@ -1857,22 +1704,14 @@
     "categories": [
       "eggs"
     ],
-    "name": "Криция пресни яйца размер М / Kritsia fresh eggs size M (Диос 2026-07-13)"
+    "name": "Криция пресни яйца размер М / Kritsia fresh eggs size M (Диос)"
   },
   "3800232441247": {
     "categories": [
       "honey"
     ],
     "name": "НАТ. ПЧЕЛЕН КРЕМ МЕД Natural creamy bee honey (Bulgarian)",
-    "prices": [
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 3.67,
-        "shop": null,
-        "unit": "pcs"
-      }
-    ],
+    "prices": [],
     "quantity": "900g"
   },
   "3800233823431": {
@@ -1885,13 +1724,13 @@
     "categories": [
       "sanding-sponge"
     ],
-    "name": "GRAFFIT SB-L P80 sanding sponge (Bulgarian, medium-coarse, used)"
+    "name": "GRAFFIT SB-L P80 sanding sponge (Bulgarian, medium-coarse)"
   },
   "3800235305744": {
     "categories": [
       "moka-pot"
     ],
-    "name": "Moka pot (stovetop espresso maker), 6 cups, aluminium — replaces a broken one",
+    "name": "Moka pot (stovetop espresso maker), 6 cups, aluminium",
     "prices": [
       {
         "currency": "EUR",
@@ -1984,30 +1823,14 @@
       "brush/paint"
     ],
     "name": "OK! natural bristle brush 30mm (Made in Italy, Art 7513, Praktiker art. 129995/123995)",
-    "prices": [
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 0.95,
-        "shop": null,
-        "unit": "pcs"
-      }
-    ]
+    "prices": []
   },
   "3800500631639": {
     "categories": [
       "honey"
     ],
     "name": "Топ Хъни мед букет 900г / Top Honey honey 900g",
-    "prices": [
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 1.99,
-        "shop": null,
-        "unit": "pcs"
-      }
-    ]
+    "prices": []
   },
   "3800500766089": {
     "categories": [
@@ -2140,7 +1963,6 @@
         "unit": "pcs"
       }
     ],
-    "quantity": "1100g/2",
     "receipt_names": [
       {
         "first_seen": "2026-10-28",
@@ -2272,7 +2094,7 @@
     "categories": [
       "fresh-milk"
     ],
-    "name": "Верея краве мляко 1,5% 1л / Vereya cow's milk 1.5% (purchase not identified)"
+    "name": "Верея краве мляко 1,5% 1л / Vereya cow's milk 1.5%"
   },
   "3800748051053": {
     "name": "Прясно мляко 3% внос",
@@ -2329,7 +2151,6 @@
         "unit": "pcs"
       }
     ],
-    "quantity": "2l/2",
     "receipt_names": [
       {
         "first_seen": "2026-07-06",
@@ -2407,7 +2228,7 @@
     "categories": [
       "tinned-meat"
     ],
-    "name": "podravka beef hash with liver, lungs, etc (moved from food2 2026-11-17)"
+    "name": "podravka beef hash with liver, lungs, etc"
   },
   "3858890178678": {
     "categories": [
@@ -2522,7 +2343,7 @@
     "categories": [
       "water-filter-cartridge"
     ],
-    "name": "Brita P1000 tap water filter cartridge (spare)"
+    "name": "Brita P1000 tap water filter cartridge"
   },
   "4006825613704": {
     "categories": [
@@ -2955,45 +2776,15 @@
     "categories": [
       "rope"
     ],
-    "name": "Liros Seastar 12 mm, 53 m — for the two genoa sheets (SVB24 order 4129583, art. 561502, 3.45 €/m)",
-    "prices": [
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 219.42,
-        "shop": null,
-        "unit": "pcs"
-      },
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 182.85,
-        "shop": null,
-        "unit": "pcs"
-      }
-    ]
+    "name": "Liros Seastar 12 mm (art. 561502)",
+    "prices": []
   },
   "4046882639323": {
     "categories": [
       "rope"
     ],
-    "name": "Liros D-Pro Dyneema hollow braid 4 mm, yellow — for the guard rails (SVB24 order 4129583, art. 34184)",
-    "prices": [
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 16.09,
-        "shop": null,
-        "unit": "pcs"
-      },
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 13.41,
-        "shop": null,
-        "unit": "pcs"
-      }
-    ]
+    "name": "Liros D-Pro Dyneema hollow braid 4 mm, yellow (art. 34184)",
+    "prices": []
   },
   "4049726003885": {
     "categories": [
@@ -3007,16 +2798,8 @@
         "price": 3.32,
         "shop": "Kaufland Varna ул. Христо Смирненски 2",
         "unit": "pcs"
-      },
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 0.55,
-        "shop": null,
-        "unit": "pcs"
       }
     ],
-    "quantity": "600g/6",
     "receipt_names": [
       {
         "first_seen": "2026-10-08",
@@ -3254,7 +3037,7 @@
     "categories": [
       "beans"
     ],
-    "name": "Lidl Μαυρομάτικα Φασόλια (Black eyed beans) - EXPIRED",
+    "name": "Lidl Μαυρομάτικα Φασόλια (Black eyed beans)",
     "quantity": "500g"
   },
   "4056489064169": {
@@ -3496,7 +3279,7 @@
         "unit": "pcs"
       }
     ],
-    "quantity": "2l/2",
+    "quantity": "1l",
     "receipt_names": [
       {
         "first_seen": "2026-03-04",
@@ -3629,7 +3412,6 @@
         "unit": "pcs"
       }
     ],
-    "quantity": "6500g/13",
     "receipt_names": [
       {
         "first_seen": "2026-10-28",
@@ -3802,7 +3584,7 @@
     "categories": [
       "bacon"
     ],
-    "name": "Пушен бекон / smoked bacon (2 packs)",
+    "name": "Пушен бекон / smoked bacon",
     "prices": [
       {
         "currency": "EUR",
@@ -3917,7 +3699,7 @@
         "unit": "pcs"
       }
     ],
-    "quantity": "1500g/3",
+    "quantity": "500 g",
     "receipt_names": [
       {
         "first_seen": "2026-07-21",
@@ -3970,7 +3752,6 @@
         "unit": "pcs"
       }
     ],
-    "quantity": "1200g/3",
     "receipt_names": [
       {
         "first_seen": "2026-10-07",
@@ -3990,7 +3771,7 @@
     "categories": [
       "cured-sausage"
     ],
-    "name": "Луканка нарязана / sliced lukanka (2 packs)",
+    "name": "Луканка нарязана / sliced lukanka",
     "prices": [
       {
         "currency": "EUR",
@@ -4130,7 +3911,6 @@
         "unit": "pcs"
       }
     ],
-    "quantity": "560g/2",
     "receipt_names": [
       {
         "first_seen": "2026-10-28",
@@ -4154,7 +3934,6 @@
         "unit": "pcs"
       }
     ],
-    "quantity": "800g/2",
     "receipt_names": [
       {
         "first_seen": "2026-10-07",
@@ -4176,13 +3955,6 @@
         "date": "2026-05-04",
         "price": 2.55,
         "shop": "Lidl Varna",
-        "unit": "pcs"
-      },
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 2.55,
-        "shop": null,
         "unit": "pcs"
       }
     ],
@@ -4392,13 +4164,6 @@
     "prices": [
       {
         "currency": "EUR",
-        "date": null,
-        "price": 4.03,
-        "shop": null,
-        "unit": "pcs"
-      },
-      {
-        "currency": "EUR",
         "date": "2026-05-02",
         "price": 3.99,
         "shop": "Lidl Варна",
@@ -4476,7 +4241,6 @@
         "unit": "pcs"
       }
     ],
-    "quantity": "450g/3",
     "receipt_names": [
       {
         "first_seen": "2026-06-18",
@@ -4597,15 +4361,7 @@
       "toothpaste"
     ],
     "name": "ГЕЛ ЗА ЗЪБИ toothpaste gel (Lidl)",
-    "prices": [
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 0.76,
-        "shop": null,
-        "unit": "pcs"
-      }
-    ]
+    "prices": []
   },
   "4056489844761": {
     "categories": [
@@ -5219,7 +4975,7 @@
     "categories": [
       "pate"
     ],
-    "name": "Pikok Пастет Апетит / Apetit pork pâté (Lidl; receipt: БЕЗМОМ)",
+    "name": "Pikok Пастет Апетит / Apetit pork pâté (Lidl)",
     "prices": [
       {
         "currency": "EUR",
@@ -5250,15 +5006,7 @@
       "roasted-peppers"
     ],
     "name": "Родна стряха Печени, белени чушки с чесън и магданоз / roasted peeled peppers with garlic & parsley (Lidl)",
-    "prices": [
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 2.05,
-        "shop": null,
-        "unit": "pcs"
-      }
-    ]
+    "prices": []
   },
   "4056489947882": {
     "brand": "Pilos",
@@ -5348,13 +5096,13 @@
     "categories": [
       "sanding-block"
     ],
-    "name": "Yellow sanding sponge (used, Made in Great Britain)"
+    "name": "Yellow sanding sponge (Made in Great Britain)"
   },
   "4063367156793": {
     "categories": [
       "red-beans"
     ],
-    "name": "K-Classic червен боб 420g (255g drained) / canned red kidney beans (left by guest)"
+    "name": "K-Classic червен боб 420g (255g drained) / canned red kidney beans"
   },
   "4086200257396": {
     "categories": [
@@ -5604,7 +5352,7 @@
         "unit": "pcs"
       }
     ],
-    "quantity": "1600g/4",
+    "quantity": "400 g",
     "receipt_names": [
       {
         "first_seen": "2026-10-28",
@@ -5628,7 +5376,7 @@
         "unit": "pcs"
       }
     ],
-    "quantity": "600g/3",
+    "quantity": "200g",
     "receipt_names": [
       {
         "first_seen": "2026-11-16",
@@ -5643,15 +5391,7 @@
       "pesto"
     ],
     "name": "ПЕСТО ТРАПАНЕЗЕ Trapanese pesto",
-    "prices": [
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 1.55,
-        "shop": null,
-        "unit": "pcs"
-      }
-    ]
+    "prices": []
   },
   "4335619100947": {
     "categories": [
@@ -5749,7 +5489,7 @@
         "unit": "pcs"
       }
     ],
-    "quantity": "400g/2",
+    "quantity": "200 g",
     "receipt_names": [
       {
         "first_seen": "2026-10-28",
@@ -5763,7 +5503,7 @@
     "categories": [
       "spread"
     ],
-    "name": "Lidl Almond Cream 200g / бадемов крем (2 for 1)",
+    "name": "Lidl Almond Cream 200g / бадемов крем",
     "prices": [
       {
         "currency": "EUR",
@@ -5773,7 +5513,7 @@
         "unit": "pcs"
       }
     ],
-    "quantity": "400g/2",
+    "quantity": "200 g",
     "receipt_names": [
       {
         "first_seen": "2026-10-28",
@@ -5833,7 +5573,7 @@
     "categories": [
       "toilet-paper"
     ],
-    "name": "ТОАЛЕТНА ХАРТИЯ 4 ПЛ toilet paper 4-ply (Lidl 2026-05-02)",
+    "name": "ТОАЛЕТНА ХАРТИЯ 4 ПЛ toilet paper 4-ply (Lidl)",
     "prices": [
       {
         "currency": "EUR",
@@ -5841,13 +5581,6 @@
         "price": 4.49,
         "shop": "Lidl Варна",
         "unit": "pcs"
-      },
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 4.49,
-        "shop": null,
-        "unit": "6"
       }
     ],
     "receipt_names": [
@@ -5873,7 +5606,7 @@
         "unit": "pcs"
       }
     ],
-    "quantity": "660g/2",
+    "quantity": "330 g",
     "receipt_names": [
       {
         "first_seen": "2026-10-28",
@@ -5920,7 +5653,7 @@
         "unit": "pcs"
       }
     ],
-    "quantity": "8400g/14",
+    "quantity": "600 g",
     "receipt_names": [
       {
         "first_seen": "2026-10-28",
@@ -5953,7 +5686,6 @@
         "unit": "pcs"
       }
     ],
-    "quantity": "200g/2",
     "receipt_names": [
       {
         "first_seen": "2026-10-08",
@@ -5979,7 +5711,7 @@
     "categories": [
       "sko/pleie/skosvamp"
     ],
-    "name": "Salton sko-svamp, glatt skinn, fargeløs (UTLØPT 06/2016)"
+    "name": "Salton sko-svamp, glatt skinn, fargeløs"
   },
   "4620009352854": {
     "categories": [
@@ -6155,13 +5887,13 @@
     "categories": [
       "gin"
     ],
-    "name": "Beefeater Pink Strawberry gin, opened"
+    "name": "Beefeater Pink Strawberry gin"
   },
   "5000394123106": {
     "categories": [
       "battery"
     ],
-    "name": "Duracell CR123A lithium photo battery (spare)",
+    "name": "Duracell CR123A lithium photo battery",
     "prices": [
       {
         "currency": "EUR",
@@ -6335,7 +6067,7 @@
       "canning",
       "dolma"
     ],
-    "name": "Paliria ΝΤΟΛΜΑΔΑΚΙΑ ΓΙΑΛΑΝΤΖΙ stuffed vine leaves with rice & herbs (BB 2027-09-24, but starts to become rusty) (starboard side + sb by mast)"
+    "name": "Paliria ΝΤΟΛΜΑΔΑΚΙΑ ΓΙΑΛΑΝΤΖΙ stuffed vine leaves with rice & herbs"
   },
   "5201314587552": {
     "brand": "SANITAS",
@@ -6388,17 +6120,11 @@
       }
     ]
   },
-  "5202336082537": {
-    "categories": [
-      "food"
-    ],
-    "name": "Unknown product (black package, contents unclear)"
-  },
   "5206388015024": {
     "categories": [
       "systems/anchoring"
     ],
-    "name": "Rubber keel roller 190×95 mm (01513-B), to be tried as an anchor chain roller",
+    "name": "Rubber keel roller 190×95 mm (01513-B)",
     "prices": [
       {
         "currency": "EUR",
@@ -6499,13 +6225,13 @@
     "categories": [
       "adhesive"
     ],
-    "name": "Soudal Fix All Flexi hybrid polymer adhesive/sealant — the \"elastic glue\" (Hungarian label; not in tingbok/OFF)"
+    "name": "Soudal Fix All Flexi hybrid polymer adhesive/sealant"
   },
   "5474146604470": {
     "categories": [
       "biscuits"
     ],
-    "name": "Бисквити какао (Еверест) / cocoa biscuits, 4 packs",
+    "name": "Бисквити какао (Еверест) / cocoa biscuits",
     "prices": [
       {
         "currency": "EUR",
@@ -6541,7 +6267,7 @@
     "categories": [
       "mat/sukker"
     ],
-    "name": "Dan Sukker/Dansukker produkt 1kg (type ukjent fra foto)",
+    "name": "Dan Sukker/Dansukker produkt 1kg",
     "quantity": "1kg"
   },
   "5701259100781": {
@@ -6569,18 +6295,10 @@
       "paint-brush"
     ],
     "name": "ЧЕТКА ПЛОСКА СУПЕР ФИНИ 35ММ flat paint brush super-fine 35mm",
-    "prices": [
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 4.59,
-        "shop": null,
-        "unit": "pcs"
-      }
-    ]
+    "prices": []
   },
   "5702017815404": {
-    "name": "LEGO Minecraft set, 99 pcs (taken to Oslo)",
+    "name": "LEGO Minecraft set, 99 pcs",
     "prices": [
       {
         "currency": "EUR",
@@ -6616,7 +6334,7 @@
     "categories": [
       "mat/ris/sushiris"
     ],
-    "name": "Sushi ris 900g (pakkedato 2023-04-17, best-before delvis uleselig)",
+    "name": "Sushi ris 900g",
     "quantity": "900g"
   },
   "5708146602045": {
@@ -6648,7 +6366,7 @@
     "categories": [
       "butter"
     ],
-    "name": "Масло краве Lurpak датско 82% / Lurpak butter (2 of 2)",
+    "name": "Масло краве Lurpak датско 82% / Lurpak butter",
     "prices": [
       {
         "currency": "EUR",
@@ -6746,7 +6464,7 @@
       "canning",
       "sprats"
     ],
-    "name": "ŁOSOŚ Smoked Winter Sprats (Polish) (middle + front port)"
+    "name": "ŁOSOŚ Smoked Winter Sprats (Polish)"
   },
   "5901098167109": {
     "categories": [
@@ -6792,7 +6510,6 @@
         "unit": "pcs"
       }
     ],
-    "quantity": "5.5l/11",
     "receipt_names": [
       {
         "first_seen": "2026-10-08",
@@ -7046,7 +6763,7 @@
     "categories": [
       "adhesive-tape"
     ],
-    "name": "PAKART paper masking tape 38mm × 50m (хартиено тиксо 38/50, made in Poland, imported by ARSEA OOD Varna) — incl. the extra roll added at the end"
+    "name": "PAKART paper masking tape 38mm × 50m (хартиено тиксо 38/50, made in Poland, imported by ARSEA OOD Varna)"
   },
   "5908068806808": {
     "brand": "GRAPHITE/Ihtiman",
@@ -7067,13 +6784,13 @@
     "categories": [
       "vanilla_sugar"
     ],
-    "name": "Dr. Oetker Ванільний цукор / vanilla sugar, 8 g sachet (Ukrainian-language packaging, brought in by a guest)"
+    "name": "Dr. Oetker Ванільний цукор / vanilla sugar, 8 g sachet"
   },
   "5941341041572": {
     "categories": [
       "food/beans"
     ],
-    "name": "SADU Fasole cu Ciolan (beans with pork knuckle, Romanian, rusty tin)"
+    "name": "SADU Fasole cu Ciolan (beans with pork knuckle, Romanian)"
   },
   "5944035105307": {
     "categories": [
@@ -7105,7 +6822,7 @@
     "categories": [
       "toilet-service-kit"
     ],
-    "name": "Jabsco toilet service kit 90197-0000 (joker valve, lip seal, square cut ring, washer - OLD, emergency use only)"
+    "name": "Jabsco toilet service kit 90197-0000 (joker valve, lip seal, square cut ring, washer)"
   },
   "6900000279899": {
     "categories": [
@@ -7184,16 +6901,8 @@
     "categories": [
       "lighter"
     ],
-    "name": "Peislighter rett tennrør (Europris art 46490, kjøpt 2026-04-08)",
-    "prices": [
-      {
-        "currency": "NOK",
-        "date": null,
-        "price": 30.0,
-        "shop": null,
-        "unit": "pcs"
-      }
-    ],
+    "name": "Peislighter rett tennrør (Europris art 46490)",
+    "prices": [],
     "quantity": "1pcs"
   },
   "7023060119782": {
@@ -7286,28 +6995,20 @@
     "categories": [
       "fish-roe-spread"
     ],
-    "name": "Mills Kaviar / smoked cod roe spread tube, opened (bb not photographed)"
+    "name": "Mills Kaviar / smoked cod roe spread tube"
   },
   "7038010028106": {
     "categories": [
       "brunost"
     ],
-    "name": "Ekte geitost / Norwegian brown goat cheese (OFF upload pending — user to photograph)"
+    "name": "Ekte geitost / Norwegian brown goat cheese"
   },
   "7038010068980": {
     "categories": [
       "milk"
     ],
     "name": "Whole milk 1l",
-    "prices": [
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 1.29,
-        "shop": null,
-        "unit": "pcs"
-      }
-    ]
+    "prices": []
   },
   "7039010562096": {
     "categories": [
@@ -7320,16 +7021,8 @@
     "categories": [
       "mat/baking/kakao"
     ],
-    "name": "Freia Bakekakao 250g Regia (MENY Alna, kjøpt 2026-04-11)",
-    "prices": [
-      {
-        "currency": "NOK",
-        "date": null,
-        "price": 89.0,
-        "shop": null,
-        "unit": "pcs"
-      }
-    ],
+    "name": "Freia Bakekakao 250g Regia",
+    "prices": [],
     "quantity": "250g"
   },
   "7041068126977": {
@@ -7524,13 +7217,13 @@
     "categories": [
       "bil/spylervæske"
     ],
-    "name": "Hamron sommerspylervæske (Jula, art. 004593) – fotografert ved A55, men ikke synlig i oversiktsbildet"
+    "name": "Hamron sommerspylervæske (Jula, art. 004593)"
   },
   "7331210066481": {
     "categories": [
       "vase"
     ],
-    "name": "ICA Decanter Capas 1.5L clear (plastic, used as a flower vase)"
+    "name": "ICA Decanter Capas 1.5L clear (plastic)"
   },
   "7331656207523": {
     "categories": [
@@ -7735,7 +7428,7 @@
     "categories": [
       "milk-chocolate"
     ],
-    "name": "Freia Melkesjokolade Salt Lakris (EXPIRED - use soon!)"
+    "name": "Freia Melkesjokolade Salt Lakris"
   },
   "785375943475": {
     "categories": [
@@ -7781,7 +7474,7 @@
     "categories": [
       "bilge-pump"
     ],
-    "name": "Marco UP1001A automatic bilge pump 12 V, 63 l/min (SVB24 order 4139846, art. 52496; supplier date 2026-12-24)"
+    "name": "Marco UP1001A automatic bilge pump 12 V, 63 l/min (art. 52496)"
   },
   "8024827060988": {
     "categories": [
@@ -7816,23 +7509,8 @@
     "categories": [
       "deck-filler"
     ],
-    "name": "Tank filler neck without lock, chrome-plated brass, Ø95 mm, hole Ø51 mm, 38 mm hose — to replace the fuel filler whose cap was lost (SVB24 order 4129583, art. 64202)",
-    "prices": [
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 38.18,
-        "shop": null,
-        "unit": "pcs"
-      },
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 31.82,
-        "shop": null,
-        "unit": "pcs"
-      }
-    ]
+    "name": "Tank filler neck without lock, chrome-plated brass, Ø95 mm, hole Ø51 mm, 38 mm hose (art. 64202)",
+    "prices": []
   },
   "8033137194375": {
     "categories": [
@@ -7916,15 +7594,7 @@
       "dental-floss"
     ],
     "name": "КОНЕЦ С ВОСЪК waxed dental floss (ERA HOME, Bulgarian)",
-    "prices": [
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 2.55,
-        "shop": null,
-        "unit": "pcs"
-      }
-    ]
+    "prices": []
   },
   "8595720698696": {
     "categories": [
@@ -7983,7 +7653,7 @@
     "categories": [
       "canned-meat"
     ],
-    "name": "ZEL Et Kavurma Tandır Tipi — Turkish canned roasted beef, tandır style (3 tins; printed best-before ~2025-12-11, expired)"
+    "name": "ZEL Et Kavurma Tandır Tipi — Turkish canned roasted beef, tandır style"
   },
   "8690105000115": {
     "categories": [
@@ -7996,7 +7666,7 @@
     "categories": [
       "black-tea"
     ],
-    "name": "Çaykur Rize Turist Çayı black tea (gift 2026-11-17; produced 2026-08-13)"
+    "name": "Çaykur Rize Turist Çayı black tea"
   },
   "8690504011507": {
     "categories": [
@@ -8028,7 +7698,7 @@
       "canning",
       "dolma"
     ],
-    "name": "(2026-11, but rusty) YURT Yaprak Sarma Turkish stuffed vine leaves"
+    "name": "YURT Yaprak Sarma Turkish stuffed vine leaves"
   },
   "8695077000316": {
     "categories": [
@@ -8053,13 +7723,13 @@
     "categories": [
       "drink-mix"
     ],
-    "name": "Turko Baba Elma Aromalı İçecek Tozu / apple-flavoured drink powder (gift 2026-11-17; EAN shared with other flavours)"
+    "name": "Turko Baba Elma Aromalı İçecek Tozu / apple-flavoured drink powder (EAN shared with other flavours)"
   },
   "8699596047151": {
     "categories": [
       "adhesive"
     ],
-    "name": "Akfix High Tack hybrid adhesive, white, 290ml (Art. AM555, made in Türkiye; not in tingbok/OFF)"
+    "name": "Akfix High Tack hybrid adhesive, white, 290ml (Art. AM555, made in Türkiye)"
   },
   "8714100716564": {
     "categories": [
@@ -8102,7 +7772,7 @@
     "categories": [
       "varnish"
     ],
-    "name": "Epifanes One-Component Clear High-Gloss Boat Varnish 500ml (SVB24 order 3988629, in transit)",
+    "name": "Epifanes One-Component Clear High-Gloss Boat Varnish 500ml",
     "prices": [
       {
         "currency": "EUR",
@@ -8132,7 +7802,7 @@
     "categories": [
       "varnish"
     ],
-    "name": "Epifanes One-Component Clear High-Gloss Boat Varnish 1000ml (remaining box from 2026-04 SVB order 3912964; rest spent)",
+    "name": "Epifanes One-Component Clear High-Gloss Boat Varnish 1000ml",
     "prices": [
       {
         "currency": "EUR",
@@ -8155,7 +7825,7 @@
     "categories": [
       "watertank"
     ],
-    "name": "Vetus flexible water tank 100l, permanently installed under floor (starboard side; 2024-11 SVB order 3451027)",
+    "name": "Vetus flexible water tank 100l",
     "prices": [
       {
         "currency": "EUR",
@@ -8193,7 +7863,7 @@
     "categories": [
       "helse/tannpleie/tannbørste"
     ],
-    "name": "Colgate Extra Clean tannbørster Duo Pack medium (MFG 16/01/2023)",
+    "name": "Colgate Extra Clean tannbørster Duo Pack medium",
     "quantity": "2pcs"
   },
   "8719874194471": {
@@ -8208,16 +7878,8 @@
     "categories": [
       "helse/barbering/trimmer"
     ],
-    "name": "McGregor Body Groomer hårtrimmer (Europris Grorud, kjøpt 2026-04-08)",
-    "prices": [
-      {
-        "currency": "NOK",
-        "date": null,
-        "price": 279.0,
-        "shop": null,
-        "unit": "pcs"
-      }
-    ],
+    "name": "McGregor Body Groomer hårtrimmer",
+    "prices": [],
     "quantity": "1pcs"
   },
   "8886467000560": {
@@ -8268,7 +7930,7 @@
     "categories": [
       "paint_roller"
     ],
-    "name": "Telescoping handle for paint roller, Schuller Eh'klar Art.Nr. 214888 (rollers in epoxy storage)"
+    "name": "Telescoping handle for paint roller, Schuller Eh'klar Art.Nr. 214888"
   },
   "9002588424903": {
     "categories": [
@@ -8426,22 +8088,14 @@
     "categories": [
       "flag"
     ],
-    "name": "Norwegian flag 70cm polyester purchased 2026-04-11",
-    "prices": [
-      {
-        "currency": "NOK",
-        "date": null,
-        "price": 109.0,
-        "shop": null,
-        "unit": "pcs"
-      }
-    ]
+    "name": "Norwegian flag 70cm polyester",
+    "prices": []
   },
   "biltema-25987": {
     "categories": [
       "gear-pump"
     ],
-    "name": "Slightly broken Biltema 12V gear pump (Art. 25-987, 15 l/min - 4 gpm, max 2 bar / 29 psi, 10A fuse, self-priming 1.5m, run dry max 20 min, IP67, ISO 8849 Marine) - gears slightly worn; can probably still pump water, but no longer self-priming"
+    "name": "Biltema 12V gear pump (Art. 25-987, 15 l/min - 4 gpm, max 2 bar / 29 psi, 10A fuse, self-priming 1.5m, run dry max 20 min, IP67, ISO 8849 Marine)"
   },
   "biltema-3533295": {
     "categories": [
@@ -8507,16 +8161,8 @@
     "categories": [
       "clothing/trouser"
     ],
-    "name": "МЪЖКИ КАРГО ПАНТ men's cargo trousers (Lidl 2026-03-04)",
-    "prices": [
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 9.99,
-        "shop": null,
-        "unit": "pcs"
-      }
-    ]
+    "name": "МЪЖКИ КАРГО ПАНТ men's cargo trousers",
+    "prices": []
   },
   "lidl-20000646": {
     "categories": [
@@ -8654,7 +8300,6 @@
         "unit": "pcs"
       }
     ],
-    "quantity": "300g/3",
     "receipt_names": [
       {
         "first_seen": "2026-10-28",
@@ -8697,13 +8342,13 @@
     "categories": [
       "canned-pork"
     ],
-    "name": "Dulano Chopped Pork / Τσοπτ-πορκ (Lidl; printed best-before 2026-04-27, expired)"
+    "name": "Dulano Chopped Pork / Τσοπτ-πορκ (Lidl)"
   },
   "lidl-20026363": {
     "categories": [
       "meatballs"
     ],
-    "name": "Chef Select / Eridanous Κεφτεδάκια — Greek meatballs in tomato sauce (Lidl, produced by Palirria, Greece; rusty pull-tab)"
+    "name": "Chef Select / Eridanous Κεφτεδάκια — Greek meatballs in tomato sauce (Lidl, produced by Palirria, Greece)"
   },
   "lidl-20037154": {
     "categories": [
@@ -8919,13 +8564,13 @@
     "categories": [
       "white-wine"
     ],
-    "name": "Sauvignon Blanc (Lidl), opened"
+    "name": "Sauvignon Blanc (Lidl)"
   },
   "lidl-20087036": {
     "categories": [
       "luncheon-meat"
     ],
-    "name": "Pikok Luncheon Meat with Pork Knuckle (Lidl, 89% meat; printed best-before not legible)",
+    "name": "Pikok Luncheon Meat with Pork Knuckle (Lidl, 89% meat)",
     "prices": [
       {
         "currency": "EUR",
@@ -8941,7 +8586,7 @@
     "categories": [
       "gouda"
     ],
-    "name": "Гауда, нарязана 200g (Lidl) / sliced Gouda, min 48% fat i.t.s., lactose-free, 2 packs",
+    "name": "Гауда, нарязана 200g (Lidl) / sliced Gouda, min 48% fat i.t.s., lactose-free",
     "prices": [
       {
         "currency": "EUR",
@@ -8951,7 +8596,7 @@
         "unit": "pcs"
       }
     ],
-    "quantity": "400g/2",
+    "quantity": "200 g",
     "receipt_names": [
       {
         "first_seen": "2026-07-21",
@@ -8975,7 +8620,6 @@
         "unit": "pcs"
       }
     ],
-    "quantity": "1200ml/3",
     "receipt_names": [
       {
         "first_seen": "2026-10-28",
@@ -9210,13 +8854,6 @@
     "prices": [
       {
         "currency": "EUR",
-        "date": null,
-        "price": 1.12,
-        "shop": null,
-        "unit": "pcs"
-      },
-      {
-        "currency": "EUR",
         "date": "2026-05-08",
         "price": 1.22,
         "shop": "Lidl Варна",
@@ -9239,13 +8876,6 @@
     ],
     "name": "КАРТОФЕНО ПЮРЕ instant mashed potato (12×200g portions)",
     "prices": [
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 1.68,
-        "shop": null,
-        "unit": "pcs"
-      },
       {
         "currency": "EUR",
         "date": "2026-06-07",
@@ -9366,20 +8996,6 @@
     "prices": [
       {
         "currency": "EUR",
-        "date": null,
-        "price": 3.49,
-        "shop": null,
-        "unit": "pcs"
-      },
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 1.79,
-        "shop": null,
-        "unit": "pcs"
-      },
-      {
-        "currency": "EUR",
         "date": "2026-06-13",
         "price": 3.59,
         "shop": "Lidl Варна – бул. Вл. Варненчик 257",
@@ -9401,15 +9017,7 @@
       "peaches"
     ],
     "name": "ПРАСКОВИ 500 ГР. peaches (variety Astoria, Spain)",
-    "prices": [
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 2.49,
-        "shop": null,
-        "unit": "pcs"
-      }
-    ],
+    "prices": [],
     "quantity": "500g"
   },
   "lidl-20267605": {
@@ -9463,7 +9071,7 @@
     "categories": [
       "rusks"
     ],
-    "name": "Tastino ръжени сухари / wheat & rye rusks (3×360g packs opened into 12 small packs, spread over food1)",
+    "name": "Tastino ръжени сухари / wheat & rye rusks",
     "prices": [
       {
         "currency": "EUR",
@@ -9473,7 +9081,7 @@
         "unit": "pcs"
       }
     ],
-    "quantity": "90g:EST",
+    "quantity": "360g",
     "receipt_names": [
       {
         "first_seen": "2026-10-28",
@@ -9494,13 +9102,6 @@
         "date": "2026-05-04",
         "price": 2.99,
         "shop": "Lidl Varna",
-        "unit": "pcs"
-      },
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 2.99,
-        "shop": null,
         "unit": "pcs"
       }
     ],
@@ -9541,7 +9142,7 @@
     "categories": [
       "roasted_peanut"
     ],
-    "name": "Фъстък печен 200г (Alesto) / roasted peanuts, 2 bags",
+    "name": "Фъстък печен 200г (Alesto) / roasted peanuts",
     "prices": [
       {
         "currency": "EUR",
@@ -9558,7 +9159,6 @@
         "unit": "pcs"
       }
     ],
-    "quantity": "400g/2",
     "receipt_names": [
       {
         "first_seen": "2026-06-04",
@@ -9661,22 +9261,14 @@
       "kitchen",
       "kitchen-paper"
     ],
-    "name": "КУХНЕНСКА ХАРТИЯ kitchen paper rolls 2-pack (Lidl, added 2026-01-17)",
-    "prices": [
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 0.52,
-        "shop": null,
-        "unit": "pack"
-      }
-    ]
+    "name": "КУХНЕНСКА ХАРТИЯ kitchen paper rolls 2-pack (Lidl)",
+    "prices": []
   },
   "lidl-20349721": {
     "categories": [
       "kitchen-paper"
     ],
-    "name": "КУХНЕНСКИ РОЛКИ 3ПЛ. kitchen rolls 3-ply (Lidl, added 2026-05-11)",
+    "name": "КУХНЕНСКИ РОЛКИ 3ПЛ. kitchen rolls 3-ply (Lidl)",
     "prices": [
       {
         "currency": "EUR",
@@ -9780,17 +9372,9 @@
       "dried-meat",
       "meat"
     ],
-    "name": "БОНИ Сушеница dried meat (Lidl internal barcode)",
+    "name": "БОНИ Сушеница dried meat (Lidl)",
     "note": "Lidl internal barcode",
-    "prices": [
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 0.78,
-        "shop": null,
-        "unit": "pcs"
-      }
-    ],
+    "prices": [],
     "quantity": "140g",
     "receipt_names": [
       {
@@ -9810,13 +9394,6 @@
         "date": "2026-05-02",
         "price": 4.49,
         "shop": "Lidl Варна",
-        "unit": "kg"
-      },
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 5.05,
-        "shop": null,
         "unit": "kg"
       }
     ],
@@ -9850,43 +9427,20 @@
       "rice"
     ],
     "name": "Родна стряха Бял ориз / white rice (Lidl)",
-    "prices": [
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 1.48,
-        "shop": null,
-        "unit": "pcs"
-      },
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 1.38,
-        "shop": null,
-        "unit": "pcs"
-      }
-    ]
+    "prices": []
   },
   "lidl-20402433": {
     "categories": [
       "food/meat/chicken"
     ],
     "name": "Пилко ЕООД Прясно пилешко бонфиле fresh chicken boneless fillet",
-    "prices": [
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 4.34,
-        "shop": null,
-        "unit": "pcs"
-      }
-    ]
+    "prices": []
   },
   "lidl-20404741": {
     "categories": [
       "cured-sausage"
     ],
-    "name": "Шпек Стара планина / Stara Planina shpek (dry-cured sausage), 2 packs",
+    "name": "Шпек Стара планина / Stara Planina shpek (dry-cured sausage)",
     "prices": [
       {
         "currency": "EUR",
@@ -9983,7 +9537,7 @@
     "categories": [
       "tool/physical_tool/cleaning_tool/paper_towel"
     ],
-    "name": "Floralys Classic kitchen towels (not billed: register error)"
+    "name": "Floralys Classic kitchen towels"
   },
   "lidl-20469894": {
     "categories": [
@@ -10059,13 +9613,6 @@
         "price": 2.45,
         "shop": "Lidl Varna ул. Битоля 1А",
         "unit": "pcs"
-      },
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 2.45,
-        "shop": null,
-        "unit": "6"
       }
     ],
     "receipt_names": [
@@ -10110,7 +9657,7 @@
     "categories": [
       "honey"
     ],
-    "name": "Родна стряха 100% Български пчелен мед букет Bulgarian honey (added 2026-01-11)",
+    "name": "Родна стряха 100% Български пчелен мед букет Bulgarian honey",
     "quantity": "900g"
   },
   "lidl-20531072": {
@@ -10155,15 +9702,7 @@
       "coconut-milk"
     ],
     "name": "Freshona КОКОСОВО МЛЯКО ЛАЙТ light coconut milk",
-    "prices": [
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 1.53,
-        "shop": null,
-        "unit": "pcs"
-      }
-    ]
+    "prices": []
   },
   "lidl-20621414": {
     "categories": [
@@ -10176,7 +9715,7 @@
     "categories": [
       "pesto"
     ],
-    "name": "baresa tomato & Almond pesto / Deluxe Гурме Песто Бадеми almond pesto (starboard side)"
+    "name": "baresa tomato & Almond pesto / Deluxe Гурме Песто Бадеми almond pesto"
   },
   "lidl-20671525": {
     "categories": [
@@ -10207,21 +9746,13 @@
       "pasta"
     ],
     "name": "Combino СПАГЕТИ С ЯЙЦА spaghetti with eggs",
-    "prices": [
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 0.86,
-        "shop": null,
-        "unit": "pcs"
-      }
-    ]
+    "prices": []
   },
   "lidl-20708580": {
     "categories": [
       "peanuts"
     ],
-    "name": "Фъстък печен солен / roasted salted peanuts (2 bags)",
+    "name": "Фъстък печен солен / roasted salted peanuts",
     "prices": [
       {
         "currency": "EUR",
@@ -10267,7 +9798,7 @@
     "categories": [
       "cured-meat"
     ],
-    "name": "Pikok ШПЕК CLEANLАBEL 220G speck (25% discount coupon applied)",
+    "name": "Pikok ШПЕК CLEANLАBEL 220G speck",
     "prices": [
       {
         "currency": "EUR",
@@ -10316,13 +9847,6 @@
     ],
     "name": "Леща / Bulgarian green lentils 500g (Родна стряха)",
     "prices": [
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 1.12,
-        "shop": null,
-        "unit": "pcs"
-      },
       {
         "currency": "EUR",
         "date": "2026-06-04",
@@ -10437,7 +9961,7 @@
       "canning",
       "corn"
     ],
-    "name": "Freshona Bio Сладка Царевица organic sweet corn (added 2026-01-11)"
+    "name": "Freshona Bio Сладка Царевица organic sweet corn"
   },
   "lidl-20858544": {
     "categories": [
@@ -10466,7 +9990,7 @@
     "categories": [
       "turkey-ham"
     ],
-    "name": "Шунка от пуешки гърди / turkey breast ham, 2 packs",
+    "name": "Шунка от пуешки гърди / turkey breast ham",
     "prices": [
       {
         "currency": "EUR",
@@ -10499,7 +10023,6 @@
         "unit": "pcs"
       }
     ],
-    "quantity": "1200g/3",
     "receipt_names": [
       {
         "first_seen": "2026-10-28",
@@ -10513,23 +10036,14 @@
     "categories": [
       "lyutenitsa"
     ],
-    "name": "Родна стряха лютеница едромляна 305g, with 15% roasted aubergine (receipt: ЛЮТЕНИЦА С ПАТЛАДЖАН), 3+1 гратис (4 jars; EAN is the jar, the 4-pack barcode was not read)",
-    "prices": [
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 1.72,
-        "shop": null,
-        "unit": "pcs"
-      }
-    ],
-    "quantity": "1220g/4"
+    "name": "Родна стряха лютеница едромляна 305g, with 15% roasted aubergine",
+    "prices": []
   },
   "lidl-20962654": {
     "categories": [
       "sirene"
     ],
-    "name": "Родна стряха бяло саламурено сирене краве/биволско 400g / white brined cheese (opened, part used; 400g pack)",
+    "name": "Родна стряха бяло саламурено сирене краве/биволско 400g / white brined cheese",
     "prices": [
       {
         "currency": "EUR",
@@ -10554,13 +10068,6 @@
     ],
     "name": "Campo Largo КАМПОЛАРГО БОБ КИДНИ red kidney beans",
     "prices": [
-      {
-        "currency": "EUR",
-        "date": null,
-        "price": 1.78,
-        "shop": null,
-        "unit": "pcs"
-      },
       {
         "currency": "EUR",
         "date": "2026-10-28",
