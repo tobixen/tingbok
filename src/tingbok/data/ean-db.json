@@ -246,7 +246,8 @@
       "chain-lubricant"
     ],
     "name": "Decathlon Bike Chain Lubricant All Weather 03",
-    "prices": []
+    "prices": [],
+    "quantity": "100ml"
   },
   "3608409854254": {
     "brand": "DECATHLON",
@@ -312,7 +313,8 @@
     "categories": [
       "wine"
     ],
-    "name": "Domaine Boyar Cabernet Sauvignon 2022 Reserve — red wine 13.5% (Thracian Valley, Bulgaria)"
+    "name": "Domaine Boyar Cabernet Sauvignon 2022 Reserve — red wine 13.5% (Thracian Valley, Bulgaria)",
+    "quantity": "750ml"
   },
   "3800012130064": {
     "categories": [
@@ -478,7 +480,8 @@
     "categories": [
       "non-alcoholic-beer"
     ],
-    "name": "Ариана 0% безалкохолна бира / alcohol-free beer, can"
+    "name": "Ариана 0% безалкохолна бира / alcohol-free beer, can",
+    "quantity": "500ml"
   },
   "3800030012731": {
     "categories": [
@@ -568,7 +571,8 @@
       "solvent"
     ],
     "name": "DEKORATOR MPT РАЗРЕДИТЕЛ thinner/solvent 1L (Megahim AD Ruse; GHS hazard, non-food)",
-    "prices": []
+    "prices": [],
+    "quantity": "1l"
   },
   "3800047336011": {
     "categories": [
@@ -1149,7 +1153,8 @@
     "categories": [
       "alcohol"
     ],
-    "name": "Villa Yustina \"Gorkata\" Dimyat 2023 white wine 13.5% (Bulgaria, PGI Thracian Valley)"
+    "name": "Villa Yustina \"Gorkata\" Dimyat 2023 white wine 13.5% (Bulgaria, PGI Thracian Valley)",
+    "quantity": "750ml"
   },
   "3800157402422": {
     "categories": [
@@ -1235,6 +1240,7 @@
         "unit": "pcs"
       }
     ],
+    "quantity": "500ml",
     "receipt_names": [
       {
         "first_seen": "2026-06-06",
@@ -2052,7 +2058,8 @@
     "categories": [
       "lyutenitsa"
     ],
-    "name": "Deroni Финосмляна пикантна лютеница с люти чушки / fine-ground spicy lyutenitsa with hot peppers (heat 3/10)"
+    "name": "Deroni Финосмляна пикантна лютеница с люти чушки / fine-ground spicy lyutenitsa with hot peppers (heat 3/10)",
+    "quantity": "520g"
   },
   "3800748001317": {
     "categories": [
@@ -2192,6 +2199,7 @@
         "unit": "pcs"
       }
     ],
+    "quantity": "800ml",
     "receipt_names": [
       {
         "first_seen": "2026-11-18",
@@ -2501,6 +2509,7 @@
         "unit": "pcs"
       }
     ],
+    "quantity": "500ml",
     "receipt_names": [
       {
         "first_seen": "2026-10-08",
@@ -2674,7 +2683,7 @@
   },
   "4031396048723": {
     "categories": [
-      "boat_paint_&_composites"
+      "boat-paint-and-composites"
     ],
     "name": "Yachticon Nano Propeller 250ml",
     "prices": [
@@ -2686,6 +2695,7 @@
         "unit": "pcs"
       }
     ],
+    "quantity": "250ml",
     "receipt_names": [
       {
         "first_seen": "2026-06-24",
@@ -3934,6 +3944,7 @@
         "unit": "pcs"
       }
     ],
+    "quantity": "400g",
     "receipt_names": [
       {
         "first_seen": "2026-10-07",
@@ -3981,6 +3992,7 @@
         "unit": "pcs"
       }
     ],
+    "quantity": "1.25l",
     "receipt_names": [
       {
         "first_seen": "2026-05-28",
@@ -5104,6 +5116,12 @@
     ],
     "name": "K-Classic червен боб 420g (255g drained) / canned red kidney beans"
   },
+  "4063367346088": {
+    "categories": [
+      "ketchup"
+    ],
+    "quantity": "500ml"
+  },
   "4086200257396": {
     "categories": [
       "helse/hudpleie/hudkrem"
@@ -5466,6 +5484,7 @@
         "unit": "pcs"
       }
     ],
+    "quantity": "1l",
     "receipt_names": [
       {
         "first_seen": "2026-10-07",
@@ -5916,7 +5935,8 @@
     "categories": [
       "alcohol"
     ],
-    "name": "Powers Irish Rye Whiskey 43.2% (Ireland)"
+    "name": "Powers Irish Rye Whiskey 43.2% (Ireland)",
+    "quantity": "700ml"
   },
   "5011987140837": {
     "categories": [
@@ -5990,6 +6010,7 @@
         "unit": "pcs"
       }
     ],
+    "quantity": "75ml",
     "receipt_names": [
       {
         "first_seen": "2026-07-26",
@@ -6082,7 +6103,8 @@
     "categories": [
       "food/seafood/canned-fish"
     ],
-    "name": "Flokos ΣΚΟΥΜΠΡΙ φιλέτο — mackerel fillet in tomato sauce (Konva, Greek)"
+    "name": "Flokos ΣΚΟΥΜΠΡΙ φιλέτο — mackerel fillet in tomato sauce (Konva, Greek)",
+    "quantity": "160g"
   },
   "5201340002388": {
     "categories": [
@@ -6159,7 +6181,8 @@
     "categories": [
       "salt"
     ],
-    "name": "My Kouzina ΙΩΔΙΟΥΧΟ ΑΛΑΤΙ ΘΑΛΑΣΣΙΝΟ = Iodized sea salt (Greek bottle)"
+    "name": "My Kouzina ΙΩΔΙΟΥΧΟ ΑΛΑΤΙ ΘΑΛΑΣΣΙΝΟ = Iodized sea salt (Greek bottle)",
+    "quantity": "750g"
   },
   "5240056578008": {
     "categories": [
@@ -6464,7 +6487,8 @@
       "canning",
       "sprats"
     ],
-    "name": "ŁOSOŚ Smoked Winter Sprats (Polish)"
+    "name": "ŁOSOŚ Smoked Winter Sprats (Polish)",
+    "quantity": "110g"
   },
   "5901098167109": {
     "categories": [
@@ -6553,7 +6577,7 @@
   },
   "5902232633504": {
     "categories": [
-      "thread_locking_fluid"
+      "thread-locking-fluid"
     ],
     "name": "Bostik thread-locker 10g (осигурител на резба)",
     "prices": [
@@ -6565,6 +6589,7 @@
         "unit": "pcs"
       }
     ],
+    "quantity": "10g",
     "receipt_names": [
       {
         "first_seen": "2026-06-27",
@@ -6588,6 +6613,7 @@
         "unit": "pcs"
       }
     ],
+    "quantity": "1l",
     "receipt_names": [
       {
         "first_seen": "2026-10-08",
@@ -7205,7 +7231,8 @@
     "categories": [
       "dehumidifier-consumable"
     ],
-    "name": "anslut moisture absorber refill 3x450g (Jula item nr. 416-114, for moisture absorber 416-113)"
+    "name": "anslut moisture absorber refill 3x450g (Jula item nr. 416-114, for moisture absorber 416-113)",
+    "quantity": "1.35kg"
   },
   "7330571258344": {
     "categories": [
@@ -7440,7 +7467,8 @@
     "categories": [
       "silicone-sealant"
     ],
-    "name": "NPT S.r.l. transparent silicone sealant (Italian)"
+    "name": "NPT S.r.l. transparent silicone sealant (Italian)",
+    "quantity": "280ml"
   },
   "8007270150154": {
     "categories": [
@@ -7462,7 +7490,8 @@
     "categories": [
       "alcohol"
     ],
-    "name": "Spezieria Limone limoncello 30% (Bepi Tosolini, Italy)"
+    "name": "Spezieria Limone limoncello 30% (Bepi Tosolini, Italy)",
+    "quantity": "700ml"
   },
   "8020584536230": {
     "categories": [
@@ -7691,7 +7720,8 @@
     "categories": [
       "honey"
     ],
-    "name": "Balparmak Balkovan Süzme Çiçek Balı / strained blossom honey (Turkey)"
+    "name": "Balparmak Balkovan Süzme Çiçek Balı / strained blossom honey (Turkey)",
+    "quantity": "460g"
   },
   "8691004154022": {
     "categories": [
@@ -7704,7 +7734,8 @@
     "categories": [
       "lentils"
     ],
-    "name": "ŞABAN Yeşil Mercimek green lentils (from Canada)"
+    "name": "ŞABAN Yeşil Mercimek green lentils (from Canada)",
+    "quantity": "1kg"
   },
   "8697439056726": {
     "categories": [
@@ -7723,7 +7754,8 @@
     "categories": [
       "drink-mix"
     ],
-    "name": "Turko Baba Elma Aromalı İçecek Tozu / apple-flavoured drink powder (EAN shared with other flavours)"
+    "name": "Turko Baba Elma Aromalı İçecek Tozu / apple-flavoured drink powder (EAN shared with other flavours)",
+    "quantity": "100g"
   },
   "8699596047151": {
     "categories": [
@@ -8247,6 +8279,7 @@
         "unit": "pcs"
       }
     ],
+    "quantity": "400g",
     "receipt_names": [
       {
         "first_seen": "2026-05-16",
@@ -8284,7 +8317,8 @@
     "categories": [
       "alcohol"
     ],
-    "name": "James Cook Gold Oversea Rum 40%"
+    "name": "James Cook Gold Oversea Rum 40%",
+    "quantity": "700ml"
   },
   "lidl-20005771": {
     "categories": [
@@ -8300,6 +8334,7 @@
         "unit": "pcs"
       }
     ],
+    "quantity": "100g",
     "receipt_names": [
       {
         "first_seen": "2026-10-28",
@@ -8364,6 +8399,7 @@
         "unit": "pcs"
       }
     ],
+    "quantity": "420g",
     "receipt_names": [
       {
         "first_seen": "2026-06-04",
@@ -8620,6 +8656,7 @@
         "unit": "pcs"
       }
     ],
+    "quantity": "400ml",
     "receipt_names": [
       {
         "first_seen": "2026-10-28",
@@ -8795,7 +8832,8 @@
     "categories": [
       "corn"
     ],
-    "name": "Freshona Sweetcorn natural sweet (Lidl, 340g tin)"
+    "name": "Freshona Sweetcorn natural sweet (Lidl, 340g tin)",
+    "quantity": "340g"
   },
   "lidl-20154202": {
     "categories": [
@@ -8811,6 +8849,7 @@
         "unit": "pcs"
       }
     ],
+    "quantity": "490g",
     "receipt_names": [
       {
         "first_seen": "2026-06-18",
@@ -9058,6 +9097,7 @@
         "unit": "pcs"
       }
     ],
+    "quantity": "140g",
     "receipt_names": [
       {
         "first_seen": "2026-05-08",
@@ -9140,7 +9180,7 @@
   },
   "lidl-20322755": {
     "categories": [
-      "roasted_peanut"
+      "roasted-peanut"
     ],
     "name": "Фъстък печен 200г (Alesto) / roasted peanuts",
     "prices": [
@@ -9159,6 +9199,7 @@
         "unit": "pcs"
       }
     ],
+    "quantity": "200g",
     "receipt_names": [
       {
         "first_seen": "2026-06-04",
@@ -9224,6 +9265,7 @@
         "unit": "pcs"
       }
     ],
+    "quantity": "1kg",
     "receipt_names": [
       {
         "first_seen": "2026-06-07",
@@ -9314,6 +9356,7 @@
         "unit": "pcs"
       }
     ],
+    "quantity": "200g",
     "receipt_names": [
       {
         "first_seen": "2026-10-28",
@@ -9351,6 +9394,7 @@
         "unit": "pcs"
       }
     ],
+    "quantity": "1kg",
     "receipt_names": [
       {
         "first_seen": "2026-06-06",
@@ -9427,7 +9471,8 @@
       "rice"
     ],
     "name": "Родна стряха Бял ориз / white rice (Lidl)",
-    "prices": []
+    "prices": [],
+    "quantity": "1kg"
   },
   "lidl-20402433": {
     "categories": [
@@ -9715,7 +9760,8 @@
     "categories": [
       "pesto"
     ],
-    "name": "baresa tomato & Almond pesto / Deluxe Гурме Песто Бадеми almond pesto"
+    "name": "baresa tomato & Almond pesto / Deluxe Гурме Песто Бадеми almond pesto",
+    "quantity": "190g"
   },
   "lidl-20671525": {
     "categories": [
@@ -10037,7 +10083,8 @@
       "lyutenitsa"
     ],
     "name": "Родна стряха лютеница едромляна 305g, with 15% roasted aubergine",
-    "prices": []
+    "prices": [],
+    "quantity": "305g"
   },
   "lidl-20962654": {
     "categories": [
