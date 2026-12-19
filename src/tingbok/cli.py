@@ -214,6 +214,9 @@ def _condense_vocabulary(vocab_path: Path, *, dry_run: bool = False) -> int:
       because :func:`_load_vocabulary` infers this at runtime).  ``broader``
       values that differ from the path-inferred parent are kept.
 
+    A scalar ``source_uris`` is made a list on the way (see
+    :func:`coerce_scalar_source_uris`) and counts as a change.
+
     Returns an exit code (0 = success).
     """
     try:
@@ -235,9 +238,7 @@ def _condense_vocabulary(vocab_path: Path, *, dry_run: bool = False) -> int:
         doc = yaml.load(f)
 
     concepts: dict = doc.get("concepts", {})
-    changes = 0
-
-    coerce_scalar_source_uris(concepts)
+    changes = coerce_scalar_source_uris(concepts)
     for concept_id, data in concepts.items():
         if data is None:
             continue

@@ -8,7 +8,14 @@
 #       en: ["synonym1", "synonym2"]
 #       nb: ["norsk synonym"]
 #     broader: "parent-category"  # or list: ["parent1", "parent2"]
-#     narrower: ["child1", "child2"]
+#                                   # Leave it out on a path-style id whose
+#                                   # only parent is its path prefix
+#                                   # (food/dairy -> food): the loader derives
+#                                   # it, provided that prefix is itself a
+#                                   # concept.  Given, it replaces the prefix.
+#     (no narrower:)                # Computed as the inverse of broader; only
+#                                   # _root lists it, to order the roots.
+#                                   # `tingbok condense-vocabulary` strips both.
 #     uri: "https://..."            # Preferred/canonical URI for this concept
 #                                   # (e.g. DBpedia, AGROVOC, Wikidata).
 #                                   # Used as the concept's primary identifier.
@@ -19,7 +26,7 @@
 #     excluded_sources:             # Sources explicitly checked and found inapplicable.
 #       - agrovoc                   #   The builder will skip lookup for these sources.
 #
-# Categories without broader are top-level roots.
+# Categories without broader (explicit or path-derived) are top-level roots.
 
 concepts:
   # =============================================================================
@@ -663,6 +670,7 @@ concepts:
     - off:en:curry-powder
   food/spices/thyme:
     prefLabel: "Thyme"
+    broader: [food/spices, food/spices/herb]
     source_uris:
     - https://dbpedia.org/resource/Thyme
     - https://www.wikidata.org/entity/Q3215980

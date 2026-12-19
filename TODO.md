@@ -5,7 +5,29 @@ that project's `docs/TODO-CATEGORIES.md`, which has been retired.
 
 ## Consistency
 
-* I think that a while ago, logic was added to make it possible to simplify vocabulary.yaml, lists of paths would obsolete the need of having lists of broader and narrower for every concept.  I.e., by listing `food/staples/potatoes` and `food/vegetables/potatoes` it should not be needed to list vegetables and staples as broader for potatoes, etc.  Look into this again and use it consistently in vocuabularay.yaml to keep it DRY.
+* ~~Use path-derived broader/narrower consistently in vocabulary.yaml~~ —
+  **done** (7dfedcc, May 2026: `tingbok condense-vocabulary` stripped 99
+  entries; 2026-12-19: a test now fails if one comes back, and the file's
+  header says what to leave out).  What the loader derives is exactly this:
+  a path-style id's prefix is its parent unless `broader` is given, and
+  `narrower` is the inverse of `broader` (only `_root` lists it).  The
+  example asked for — `potatoes` under both `food/staples` and
+  `food/vegetables` without a `broader` list — has nothing to derive from: a
+  concept has one id, so one path, and two parents must be spelt out.  Left
+  open, belonging to the canonical-id item below:
+  * Explicit `broader` *replaces* the path parent rather than adding to it, so
+    `food/spices: [food, food/condiments]` and
+    `construction/lumber: [construction, wood]` repeat their prefix.  Making
+    it additive would shorten those two but also add a parent to the three
+    whose prefix is not a parent: `food/caviar` (under `food/roes`),
+    `food/nuts` (under `food/snacks`) and `hardware/nut` (under `fasteners`;
+    its prefix only disambiguates, per the slug rule).  Decide whether a `/`
+    in an id means "parent" or "disambiguator" first.
+  * `condense-vocabulary` drops every non-`_root` `narrower`, including one
+    with no `broader` counterpart, silently: 7dfedcc lost `food/spices/herb`
+    → `food/spices/thyme` that way (restored 2026-12-19 as thyme's
+    `broader: [food/spices, food/spices/herb]`).  It could move such an edge
+    into the child's `broader` instead, or refuse.
 * Sometimes canonical IDs are given like a path with a slash, and sometimes they are given as a single word.  I'd like some consistency here too.  Perhaps it's good to keep slashes in canonical IDs in case the same word gets added for a different concept at some point in the future, but it's probably not needed with many parts in the canonical ID.  It could be `staples/potatoes` or `food//potatoes`, but not `food/staple/potatoes` maybe.  We'd also need some heuristics to relatively deterministicly find a canonical ID of a concept that isn't defined in vocabulary.yaml but decided from the sources.
 * Dashes vs underscores vs spaces in the canonical ID.  It seems to be a bit arbitrary now.  I think we should stick to dashes.
 * Plural vs singular.  We should have some consistency there, too.

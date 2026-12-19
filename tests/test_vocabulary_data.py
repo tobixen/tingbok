@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 from importlib.resources import files
+from pathlib import Path
 
 import yaml
+
+from tingbok.cli import _condense_vocabulary
 
 _KNOWN_KEYS = {
     "prefLabel",
@@ -57,6 +60,40 @@ def test_no_excluded_source_is_also_listed() -> None:
     assert {k: v for k, v in bad.items() if v} == {}
 
 
+def _bundled_text() -> str:
+    return files("tingbok").joinpath("data/vocabulary.yaml").read_text(encoding="utf-8")
+
+
+def _condensed(text: str, tmp_path: Path) -> str:
+    """What ``condense-vocabulary`` makes of *text*."""
+    copy = tmp_path / "vocabulary.yaml"
+    copy.write_text(text, encoding="utf-8")
+    assert _condense_vocabulary(copy) == 0
+    return copy.read_text(encoding="utf-8")
+
+
+def test_hierarchy_is_not_spelt_out_where_it_is_derived(tmp_path: Path) -> None:
+    """No ``broader`` the concept id's path already gives, no ``narrower`` but ``_root``'s.
+
+    The loader derives both (``_load_vocabulary``), so ``condense-vocabulary``
+    must find nothing to rewrite: the file it would write is the file as it is.
+    """
+    bundled = _bundled_text()
+    assert _condensed(bundled, tmp_path) == bundled
+
+
+def test_the_condense_guard_catches_a_scalar_source_uris(tmp_path: Path) -> None:
+    """A lone ``source_uris`` string is a rewrite too, so the guard above must see it."""
+    bundled = _bundled_text()
+    planted = bundled.replace(
+        "    source_uris:\n    - https://dbpedia.org/resource/Herb\n",
+        "    source_uris: https://dbpedia.org/resource/Herb\n",
+        1,
+    )
+    assert planted != bundled
+    assert _condensed(planted, tmp_path) != planted
+
+
 def test_every_concept_reaches_a_root() -> None:
     """No orphans: each concept's broader chain (or its path prefix) ends at a ``_root`` child."""
     concepts = _concepts()
@@ -92,3 +129,12 @@ def test_ambiguous_labels_are_not_used() -> None:
     labels = {a.lower() for c in concepts.values() if c for alts in (c.get("altLabel") or {}).values() for a in alts}
     for ambiguous in ("dispenser", "jelly", "crispbread", "cord"):
         assert ambiguous not in labels, ambiguous
+
+
+def test_thyme_is_a_herb_and_a_spice() -> None:
+    """``food/spices/herb``'s ``narrower: [thyme]`` was lost to condensing; it lives on as thyme's ``broader``."""
+    from tingbok.app import _load_vocabulary  # noqa: PLC0415
+
+    concepts = _load_vocabulary(Path(str(files("tingbok").joinpath("data/vocabulary.yaml"))))
+    assert "food/spices/thyme" in concepts["food/spices/herb"]["narrower"]
+    assert "food/spices/thyme" in concepts["food/spices"]["narrower"]
