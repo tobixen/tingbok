@@ -261,3 +261,20 @@ async def test_every_canned_tomato_product_shares_one_parent(client, concept_id)
     assert "canned-tomato-products" in ancestors
     assert "tomatoes" in ancestors
     assert "food/preserved" in ancestors
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize(
+    ("concept_id", "expected"),
+    [
+        ("sprinkles", ["food/baking", "food"]),
+        ("tartar-sauce", ["sauce", "food/condiments", "food"]),
+    ],
+)
+async def test_inventory_food_categories_have_parents(client, concept_id, expected) -> None:
+    # Categories a real inventory used that no source placed under food.
+    response = await client.get(f"/api/ancestors/{concept_id}")
+    assert response.status_code == 200
+    ancestors = response.json()["ancestors"]
+    for parent in expected:
+        assert parent in ancestors

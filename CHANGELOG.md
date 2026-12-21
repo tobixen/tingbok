@@ -9,6 +9,7 @@ and this project should adhere to [Semantic Versioning](https://semver.org/spec/
 ## [Unreleased]
 
 ### Added
+- **`sprinkles` and `tartar-sauce` vocabulary concepts** — two food categories a real inventory used that no source placed under `food`: `sprinkles` under `food/baking` and `tartar-sauce` under `sauce`, each linked to its Open Food Facts category, with English, German, Bulgarian or Norwegian labels.
 - **`scripts/clean_inventory_leak.py`** lists what older `inventory-md parse` runs wrote into `ean-db.json` from inventory lines: notes in product names ("moved from food2", "bought by mistake"), `600g/3`-style quantities, and prices with neither a date nor a shop. It changes nothing in place; `--output FILE` writes a cleaned copy for the operator to put in place with the service stopped. `--write-names FILE` writes the doubtful names for editing and `--names FILE` uses them. A `600g/3` quantity goes back to the last one before the leak in the file's git history, or is removed, and is listed as suspicious either way.
 
 ### Fixed

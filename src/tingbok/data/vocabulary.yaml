@@ -3213,6 +3213,16 @@ concepts:
   breadcrumbs:
     prefLabel: "Breadcrumbs"
     broader: food/baking
+  sprinkles:
+    prefLabel: "Sprinkles"
+    altLabel:
+      en: ["hundreds and thousands", "nonpareils", "sugar sprinkles", "chocolate sprinkles"]
+      de: ["Zuckerstreusel", "Schokostreusel"]
+      nb: ["strøssel"]
+    broader: food/baking
+
+    source_uris:
+    - off:en:sprinkles
   semolina:
     prefLabel: "Semolina"
     broader: flour
@@ -3353,6 +3363,16 @@ concepts:
   dip:
     prefLabel: "Dip"
     broader: food/condiments
+  tartar-sauce:
+    prefLabel: "Tartar sauce"
+    altLabel:
+      en: ["tartare sauce", "sauce tartare"]
+      bg: ["сос тартар"]
+      de: ["Sauce Tartare"]
+    broader: sauce
+
+    source_uris:
+    - off:en:tartare-sauces
   teriyaki:
     prefLabel: "Teriyaki sauce"
     altLabel:
