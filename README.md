@@ -87,6 +87,21 @@ To me, a Norwegian born 40 years after the last tingbok entry was written, "Ting
 
 Please use the interactive API docs for updated overview of the API endpoints: https://tingbok.plann.no/docs
 
+### MCP
+
+The same API is also served as an MCP (Model Context Protocol) server at `https://tingbok.plann.no/mcp`, over the streamable HTTP transport (`/mcp` and `/mcp/` both work).  For Claude Code:
+
+```bash
+claude mcp add --transport http tingbok https://tingbok.plann.no/mcp
+```
+
+Every API endpoint is a tool, except:
+
+- `GET /health` and `GET /api/skos/cache` (operational, not lookups)
+- `PUT /api/vocabulary/{concept_id}` — it rewrites `vocabulary.yaml` and commits it, so the vocabulary is read-only over MCP.  `PUT /api/ean/{ean}` (recording a product observation) *is* exposed.
+
+Tool names are generated from the FastAPI routes (e.g. `get_sources_api_sources_get`, `lookup_ean_api_ean`) and are not a stable interface: let the client list the tools rather than hardcoding the names.
+
 ## Development
 
 ```bash
