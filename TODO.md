@@ -258,18 +258,14 @@ Related to "Design temporary IDs for categories not in the vocabulary".
 
 ## Follow-ups from the fastmcp migration (`5755391`)
 
-* **Five MCP tool names changed** and were not pinned: every route with a path
-  parameter lost its FastAPI-style suffix (`lookup_ean_api_ean__ean__get` →
-  `lookup_ean_api_ean`, likewise `observe_ean`, `lookup_concept`,
-  `get_vocabulary_concept`, `get_concept_ancestors`). A client that re-lists
-  tools each session will not notice; a hardcoded allowlist breaks.
-  `mcp_names={...}` on the `FastMCP.from_fastapi()` call in `app.py` restores
-  the old names in one line, if that is ever wanted.
-* **Dependency count went from 75 to 101** on a clean install — `fastmcp`'s
-  `[client,server]` extras pull in `authlib`, `cyclopts`, `py-key-value-aio`,
-  `opentelemetry-api` and `httpx2`. Large surface for one `/mcp` mount; not
-  investigated whether a narrower install (e.g. `fastmcp-slim` with a smaller
-  extras set) would do.
-* **`README.md` still does not document the `/mcp` endpoint** — pre-existing,
-  it was never documented under `fastapi-mcp` either.
+* **Five MCP tool names changed** in v0.15.0 and were not pinned: every route
+  with a path parameter lost its FastAPI-style suffix
+  (`lookup_ean_api_ean__ean__get` → `lookup_ean_api_ean`, likewise
+  `observe_ean`, `lookup_concept`, `get_vocabulary_concept`,
+  `get_concept_ancestors`). Decided: leave them. No known client uses the MCP
+  endpoint, and names need not be stable before v1.0. Before v1.0, consider
+  giving all tools deliberate short names with `mcp_names={...}` on
+  `FastMCP.from_fastapi()` in `app.py` in one go (today's names are
+  inconsistent: routes without a path parameter keep the `_get`/`_post`
+  suffix), and mention it in the changelog.
 

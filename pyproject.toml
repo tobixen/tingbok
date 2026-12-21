@@ -31,7 +31,12 @@ dependencies = [
     # calls the mcp SDK's Server() the way only mcp 1.x accepts, so it pins the
     # whole project below mcp 2.  fastmcp carries mcp>=2 itself, which is why
     # mcp is not named here — nothing in tingbok imports it directly.
-    "fastmcp>=4.0.1,<5",
+    # fastmcp-slim[server] rather than fastmcp: the fastmcp package is only
+    # fastmcp-slim[client,server], and tingbok is no MCP client.  Without the
+    # client extra, email-validator and dnspython stay out (from 4.2.10 on;
+    # older releases require pydantic[email] unconditionally).  The "server"
+    # extra is needed: bare fastmcp-slim imports, but FastMCP raises ImportError.
+    "fastmcp-slim[server]>=4.2.10,<5",
 ]
 
 [project.scripts]
