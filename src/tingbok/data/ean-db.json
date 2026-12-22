@@ -6608,6 +6608,26 @@
       }
     ]
   },
+  "5745000941803": {
+    "name": "Smørcroissanter forbagte dybfrosne, 30 stk 900 g (DanGoods)",
+    "prices": [
+      {
+        "currency": "DKK",
+        "date": "2026-12-13",
+        "price": 31.25,
+        "shop": "Inco København Flæsketorvet 84A",
+        "unit": "pcs"
+      }
+    ],
+    "receipt_names": [
+      {
+        "first_seen": "2026-12-13",
+        "last_seen": "2026-12-13",
+        "name": "Smørcroissant",
+        "shop": "Inco København Flæsketorvet 84A"
+      }
+    ]
+  },
   "5745001088057": {
     "categories": [
       "bad/hygiene/såpe"
