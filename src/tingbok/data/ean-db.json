@@ -7139,6 +7139,26 @@
     ],
     "name": "Starke Papuci furca izolati M4 yellow fork terminals 6mm"
   },
+  "5949065011574": {
+    "name": "Tannbørste soft (Mega Image)",
+    "prices": [
+      {
+        "currency": "RON",
+        "date": "2026-12-12",
+        "price": 4.99,
+        "shop": "Mega Image București Regina Elisabeta 50",
+        "unit": "pcs"
+      }
+    ],
+    "receipt_names": [
+      {
+        "first_seen": "2026-12-12",
+        "last_seen": "2026-12-12",
+        "name": "PERIUTA SOFT",
+        "shop": "Mega Image București Regina Elisabeta 50"
+      }
+    ]
+  },
   "5949065025434": {
     "brand": "Unknown",
     "categories": [
