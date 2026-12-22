@@ -7598,6 +7598,66 @@
     "name": "ELW Conditioning Balsam med aprikosolje (hårbalsam)",
     "quantity": "50ml"
   },
+  "7314782001593": {
+    "name": "Lindex sokker",
+    "prices": [
+      {
+        "currency": "NOK",
+        "date": "2026-12-17",
+        "price": 134.1,
+        "shop": "Lindex Tveita Tvetenveien 150",
+        "unit": "pcs"
+      }
+    ],
+    "receipt_names": [
+      {
+        "first_seen": "2026-12-17",
+        "last_seen": "2026-12-17",
+        "name": "Sokker",
+        "shop": "Lindex Tveita Tvetenveien 150"
+      }
+    ]
+  },
+  "7314782513607": {
+    "name": "Lindex genser",
+    "prices": [
+      {
+        "currency": "NOK",
+        "date": "2026-12-17",
+        "price": 314.1,
+        "shop": "Lindex Tveita Tvetenveien 150",
+        "unit": "pcs"
+      }
+    ],
+    "receipt_names": [
+      {
+        "first_seen": "2026-12-17",
+        "last_seen": "2026-12-17",
+        "name": "Genser",
+        "shop": "Lindex Tveita Tvetenveien 150"
+      }
+    ]
+  },
+  "7314782525105": {
+    "name": "Lindex hårartikler",
+    "prices": [
+      {
+        "currency": "NOK",
+        "date": "2026-12-17",
+        "price": 44.55,
+        "shop": "Lindex Tveita Tvetenveien 150",
+        "unit": "pcs"
+      }
+    ],
+    "receipt_names": [
+      {
+        "first_seen": "2026-12-17",
+        "last_seen": "2026-12-17",
+        "name": "Hårartikler",
+        "shop": "Lindex Tveita Tvetenveien 150"
+      }
+    ]
+  },
   "7314890003762": {
     "categories": [
       "bil/dekk/punkteringsspray"
