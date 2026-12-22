@@ -256,6 +256,26 @@
     "prices": [],
     "quantity": "100ml"
   },
+  "3607684370688": {
+    "name": "XC skisko X-8 Skate 2, str. 47",
+    "prices": [
+      {
+        "currency": "NOK",
+        "date": "2026-12-21",
+        "price": 959.0,
+        "shop": "XXL Alnabru Strømsveien 245",
+        "unit": "pcs"
+      }
+    ],
+    "receipt_names": [
+      {
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21",
+        "name": "XC Boots X-8 Skate 2 Flerfarget 47",
+        "shop": "XXL Alnabru Strømsveien 245"
+      }
+    ]
+  },
   "3608409854254": {
     "brand": "DECATHLON",
     "categories": [
