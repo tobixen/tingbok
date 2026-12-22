@@ -207,6 +207,13 @@
     ],
     "name": "Родна стряха Филе Елена"
   },
+  "2901537017302": {
+    "categories": [
+      "sausage"
+    ],
+    "name": "Martínez Somalo Chorizo Extra Gran Vela picante",
+    "quantity": "1kg"
+  },
   "3200106407018": {
     "categories": [
       "beans"
@@ -6274,6 +6281,9 @@
     ]
   },
   "5600787049046": {
+    "categories": [
+      "kombucha"
+    ],
     "name": "Original",
     "prices": [
       {
@@ -6294,6 +6304,9 @@
     ]
   },
   "5600821266965": {
+    "categories": [
+      "kombucha"
+    ],
     "name": "Captain Kombucha",
     "prices": [
       {
@@ -6327,6 +6340,9 @@
     "quantity": "100ml"
   },
   "5701221106919": {
+    "categories": [
+      "drawing-set"
+    ],
     "name": "Linex 100552548 24 School Compass Set",
     "prices": [
       {
@@ -6345,6 +6361,12 @@
         "shop": "Inco København Flæsketorvet 84A"
       }
     ]
+  },
+  "5701246101227": {
+    "categories": [
+      "rye-bread"
+    ],
+    "quantity": "1.45kg"
   },
   "5701259100187": {
     "categories": [
@@ -6421,6 +6443,9 @@
     "quantity": "900g"
   },
   "5707224050129": {
+    "categories": [
+      "dark-chocolate"
+    ],
     "name": "Økoladen overtrækschokolade mørk 70% økologisk, knapper",
     "prices": [
       {
@@ -6441,6 +6466,9 @@
     ]
   },
   "5707224050211": {
+    "categories": [
+      "milk-chocolate"
+    ],
     "name": "Økoladen 40% mælkechokolade med orange & knas, økologisk 75 g",
     "prices": [
       {
@@ -6451,6 +6479,7 @@
         "unit": "pcs"
       }
     ],
+    "quantity": "75g",
     "receipt_names": [
       {
         "first_seen": "2026-12-13",
@@ -6461,6 +6490,9 @@
     ]
   },
   "5707224050273": {
+    "categories": [
+      "dark-chocolate"
+    ],
     "name": "Økoladen mørk chokolade med ingefær & lemon, økologisk 75 g",
     "prices": [
       {
@@ -6471,6 +6503,7 @@
         "unit": "pcs"
       }
     ],
+    "quantity": "75g",
     "receipt_names": [
       {
         "first_seen": "2026-12-13",
@@ -6500,6 +6533,9 @@
     "name": "Svart skjøtemuffe (avløpsrør)"
   },
   "5709385012664": {
+    "categories": [
+      "candies"
+    ],
     "name": "Nørregade Hindbær Lakridsugle",
     "prices": [
       {
@@ -6526,6 +6562,9 @@
     "name": "Matas Tør-Klor (dry chlorine for pool disinfection, 1kg, with cyanuric acid UV stabilizer)"
   },
   "5722970902058": {
+    "categories": [
+      "maple-syrup"
+    ],
     "name": "Veribest økologisk ahornsirup 250 g",
     "prices": [
       {
@@ -6536,6 +6575,7 @@
         "unit": "pcs"
       }
     ],
+    "quantity": "250g",
     "receipt_names": [
       {
         "first_seen": "2026-12-13",
@@ -6576,6 +6616,9 @@
     "quantity": "90g"
   },
   "5745001148171": {
+    "categories": [
+      "kombucha"
+    ],
     "name": "Kombucha Time Original økologisk 330 ml",
     "prices": [
       {
@@ -6586,6 +6629,7 @@
         "unit": "pcs"
       }
     ],
+    "quantity": "330ml",
     "receipt_names": [
       {
         "first_seen": "2026-12-13",
@@ -6596,6 +6640,9 @@
     ]
   },
   "5745001148195": {
+    "categories": [
+      "kombucha"
+    ],
     "name": "Kombucha Time Sweet Spice økologisk 330 ml",
     "prices": [
       {
@@ -6606,6 +6653,7 @@
         "unit": "pcs"
       }
     ],
+    "quantity": "330ml",
     "receipt_names": [
       {
         "first_seen": "2026-12-13",
@@ -6616,6 +6664,9 @@
     ]
   },
   "5772739448785": {
+    "categories": [
+      "honey"
+    ],
     "name": "Hverdags Honning",
     "prices": [
       {
@@ -6626,6 +6677,7 @@
         "unit": "pcs"
       }
     ],
+    "quantity": "350g",
     "receipt_names": [
       {
         "first_seen": "2026-12-13",
@@ -6636,6 +6688,9 @@
     ]
   },
   "5774540123004": {
+    "categories": [
+      "chocolate-bar"
+    ],
     "name": "Hasselnød Guld Barre",
     "prices": [
       {
@@ -7361,6 +7416,9 @@
     "quantity": "450 g"
   },
   "7090046311683": {
+    "categories": [
+      "dried-mango"
+    ],
     "name": "Dried Mango Golden Mango",
     "prices": [
       {
@@ -7394,6 +7452,9 @@
     "name": "Kjell & Company CR2032 Lithium 3V coin cells (10 pack)"
   },
   "7310130003806": {
+    "categories": [
+      "mueslis"
+    ],
     "name": "Axa Fruit Müsli",
     "prices": [
       {
@@ -7404,6 +7465,7 @@
         "unit": "pcs"
       }
     ],
+    "quantity": "750g",
     "receipt_names": [
       {
         "first_seen": "2026-12-13",
