@@ -6561,6 +6561,26 @@
     ],
     "name": "Matas Tør-Klor (dry chlorine for pool disinfection, 1kg, with cyanuric acid UV stabilizer)"
   },
+  "5722002003333": {
+    "name": "Trykkoker 6 l med kurv",
+    "prices": [
+      {
+        "currency": "NOK",
+        "date": "2026-12-15",
+        "price": 799.0,
+        "shop": "Jernia Oslo Torggata 11",
+        "unit": "pcs"
+      }
+    ],
+    "receipt_names": [
+      {
+        "first_seen": "2026-12-15",
+        "last_seen": "2026-12-15",
+        "name": "TRYKKOKER 6L MED KUR",
+        "shop": "Jernia Oslo Torggata 11"
+      }
+    ]
+  },
   "5722970902058": {
     "categories": [
       "maple-syrup"
