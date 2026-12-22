@@ -6273,6 +6273,46 @@
       }
     ]
   },
+  "5600787049046": {
+    "name": "Original",
+    "prices": [
+      {
+        "currency": "DKK",
+        "date": "2026-12-13",
+        "price": 27.24,
+        "shop": "Inco København Flæsketorvet 84A",
+        "unit": "pcs"
+      }
+    ],
+    "receipt_names": [
+      {
+        "first_seen": "2026-12-13",
+        "last_seen": "2026-12-13",
+        "name": "Captain Kombucha Original",
+        "shop": "Inco København Flæsketorvet 84A"
+      }
+    ]
+  },
+  "5600821266965": {
+    "name": "Captain Kombucha",
+    "prices": [
+      {
+        "currency": "DKK",
+        "date": "2026-12-13",
+        "price": 27.24,
+        "shop": "Inco København Flæsketorvet 84A",
+        "unit": "pcs"
+      }
+    ],
+    "receipt_names": [
+      {
+        "first_seen": "2026-12-13",
+        "last_seen": "2026-12-13",
+        "name": "Captain Kombucha Ginger/Lemon",
+        "shop": "Inco København Flæsketorvet 84A"
+      }
+    ]
+  },
   "5606026027714": {
     "categories": [
       "utility-blade"
@@ -6285,6 +6325,26 @@
     ],
     "name": "DKS Impulsiv Neglelakfjerner / Nailpolish Remover 100ml (acetonefri)",
     "quantity": "100ml"
+  },
+  "5701221106919": {
+    "name": "Linex 100552548 24 School Compass Set",
+    "prices": [
+      {
+        "currency": "DKK",
+        "date": "2026-12-13",
+        "price": 99.99,
+        "shop": "Inco København Flæsketorvet 84A",
+        "unit": "pcs"
+      }
+    ],
+    "receipt_names": [
+      {
+        "first_seen": "2026-12-13",
+        "last_seen": "2026-12-13",
+        "name": "Passersæt Linex 24",
+        "shop": "Inco København Flæsketorvet 84A"
+      }
+    ]
   },
   "5701259100187": {
     "categories": [
@@ -6360,6 +6420,66 @@
     "name": "Sushi ris 900g",
     "quantity": "900g"
   },
+  "5707224050129": {
+    "name": "Økoladen overtrækschokolade mørk 70% økologisk, knapper",
+    "prices": [
+      {
+        "currency": "DKK",
+        "date": "2026-12-13",
+        "price": 338.74,
+        "shop": "Inco København Flæsketorvet 84A",
+        "unit": "pcs"
+      }
+    ],
+    "receipt_names": [
+      {
+        "first_seen": "2026-12-13",
+        "last_seen": "2026-12-13",
+        "name": "Overtrækschoko Mørk 70% Øko",
+        "shop": "Inco København Flæsketorvet 84A"
+      }
+    ]
+  },
+  "5707224050211": {
+    "name": "Økoladen 40% mælkechokolade med orange & knas, økologisk 75 g",
+    "prices": [
+      {
+        "currency": "DKK",
+        "date": "2026-12-13",
+        "price": 51.24,
+        "shop": "Inco København Flæsketorvet 84A",
+        "unit": "pcs"
+      }
+    ],
+    "receipt_names": [
+      {
+        "first_seen": "2026-12-13",
+        "last_seen": "2026-12-13",
+        "name": "Chokoladeplade lys m/orang øko",
+        "shop": "Inco København Flæsketorvet 84A"
+      }
+    ]
+  },
+  "5707224050273": {
+    "name": "Økoladen mørk chokolade med ingefær & lemon, økologisk 75 g",
+    "prices": [
+      {
+        "currency": "DKK",
+        "date": "2026-12-13",
+        "price": 51.24,
+        "shop": "Inco København Flæsketorvet 84A",
+        "unit": "pcs"
+      }
+    ],
+    "receipt_names": [
+      {
+        "first_seen": "2026-12-13",
+        "last_seen": "2026-12-13",
+        "name": "Chokoladeplade mørk m/inge øko",
+        "shop": "Inco København Flæsketorvet 84A"
+      }
+    ]
+  },
   "5708146602045": {
     "categories": [
       "helse/tannpleie/tannbørste"
@@ -6379,11 +6499,51 @@
     ],
     "name": "Svart skjøtemuffe (avløpsrør)"
   },
+  "5709385012664": {
+    "name": "Nørregade Hindbær Lakridsugle",
+    "prices": [
+      {
+        "currency": "DKK",
+        "date": "2026-12-13",
+        "price": 21.24,
+        "shop": "Inco København Flæsketorvet 84A",
+        "unit": "pcs"
+      }
+    ],
+    "receipt_names": [
+      {
+        "first_seen": "2026-12-13",
+        "last_seen": "2026-12-13",
+        "name": "Nørregade Hindbær/Lakrids Ugle",
+        "shop": "Inco København Flæsketorvet 84A"
+      }
+    ]
+  },
   "5709404112603": {
     "categories": [
       "pool-chlorine"
     ],
     "name": "Matas Tør-Klor (dry chlorine for pool disinfection, 1kg, with cyanuric acid UV stabilizer)"
+  },
+  "5722970902058": {
+    "name": "Veribest økologisk ahornsirup 250 g",
+    "prices": [
+      {
+        "currency": "DKK",
+        "date": "2026-12-13",
+        "price": 59.99,
+        "shop": "Inco København Flæsketorvet 84A",
+        "unit": "pcs"
+      }
+    ],
+    "receipt_names": [
+      {
+        "first_seen": "2026-12-13",
+        "last_seen": "2026-12-13",
+        "name": "Ahornsirup Øko 250g",
+        "shop": "Inco København Flæsketorvet 84A"
+      }
+    ]
   },
   "5740900400016": {
     "categories": [
@@ -6414,6 +6574,86 @@
     ],
     "name": "Paris Cherry Blossom håndssåpe 90g vegan (N°008, Produced in Turkey)",
     "quantity": "90g"
+  },
+  "5745001148171": {
+    "name": "Kombucha Time Original økologisk 330 ml",
+    "prices": [
+      {
+        "currency": "DKK",
+        "date": "2026-12-13",
+        "price": 17.49,
+        "shop": "Inco København Flæsketorvet 84A",
+        "unit": "pcs"
+      }
+    ],
+    "receipt_names": [
+      {
+        "first_seen": "2026-12-13",
+        "last_seen": "2026-12-13",
+        "name": "Kombucha One Øko",
+        "shop": "Inco København Flæsketorvet 84A"
+      }
+    ]
+  },
+  "5745001148195": {
+    "name": "Kombucha Time Sweet Spice økologisk 330 ml",
+    "prices": [
+      {
+        "currency": "DKK",
+        "date": "2026-12-13",
+        "price": 17.49,
+        "shop": "Inco København Flæsketorvet 84A",
+        "unit": "pcs"
+      }
+    ],
+    "receipt_names": [
+      {
+        "first_seen": "2026-12-13",
+        "last_seen": "2026-12-13",
+        "name": "Kombucha Sweet Spice Øko",
+        "shop": "Inco København Flæsketorvet 84A"
+      }
+    ]
+  },
+  "5772739448785": {
+    "name": "Hverdags Honning",
+    "prices": [
+      {
+        "currency": "DKK",
+        "date": "2026-12-13",
+        "price": 52.49,
+        "shop": "Inco København Flæsketorvet 84A",
+        "unit": "pcs"
+      }
+    ],
+    "receipt_names": [
+      {
+        "first_seen": "2026-12-13",
+        "last_seen": "2026-12-13",
+        "name": "Honning hverdags squeeze 350g",
+        "shop": "Inco København Flæsketorvet 84A"
+      }
+    ]
+  },
+  "5774540123004": {
+    "name": "Hasselnød Guld Barre",
+    "prices": [
+      {
+        "currency": "DKK",
+        "date": "2026-12-13",
+        "price": 16.24,
+        "shop": "Inco København Flæsketorvet 84A",
+        "unit": "pcs"
+      }
+    ],
+    "receipt_names": [
+      {
+        "first_seen": "2026-12-13",
+        "last_seen": "2026-12-13",
+        "name": "Toms GuldBarre Hasselnød 45 g",
+        "shop": "Inco København Flæsketorvet 84A"
+      }
+    ]
   },
   "5900130045269": {
     "name": "Сладолед Милка Peanut Caramel",
@@ -7120,6 +7360,26 @@
     "name": "Lofothval Hvalbiff 450g (3 skiver) / whale steak, frozen",
     "quantity": "450 g"
   },
+  "7090046311683": {
+    "name": "Dried Mango Golden Mango",
+    "prices": [
+      {
+        "currency": "DKK",
+        "date": "2026-12-13",
+        "price": 37.49,
+        "shop": "Inco København Flæsketorvet 84A",
+        "unit": "pcs"
+      }
+    ],
+    "receipt_names": [
+      {
+        "first_seen": "2026-12-13",
+        "last_seen": "2026-12-13",
+        "name": "Mango Tørret 200g",
+        "shop": "Inco København Flæsketorvet 84A"
+      }
+    ]
+  },
   "7090061670109": {
     "categories": [
       "food/fishery_products/dried_fish"
@@ -7132,6 +7392,26 @@
       "battery"
     ],
     "name": "Kjell & Company CR2032 Lithium 3V coin cells (10 pack)"
+  },
+  "7310130003806": {
+    "name": "Axa Fruit Müsli",
+    "prices": [
+      {
+        "currency": "DKK",
+        "date": "2026-12-13",
+        "price": 37.49,
+        "shop": "Inco København Flæsketorvet 84A",
+        "unit": "pcs"
+      }
+    ],
+    "receipt_names": [
+      {
+        "first_seen": "2026-12-13",
+        "last_seen": "2026-12-13",
+        "name": "Mysli fruit 750g",
+        "shop": "Inco København Flæsketorvet 84A"
+      }
+    ]
   },
   "7310340114026": {
     "categories": [
@@ -7462,6 +7742,26 @@
       "electronics/sensor"
     ],
     "name": "Zigbee Temperature & Humidity Sensor FLY ZTH01 (battery 2×AAA/LR03, Shenzhen Forever Young Technology)"
+  },
+  "8001100050546": {
+    "name": "Panettone",
+    "prices": [
+      {
+        "currency": "DKK",
+        "date": "2026-12-13",
+        "price": 126.24,
+        "shop": "Inco København Flæsketorvet 84A",
+        "unit": "pcs"
+      }
+    ],
+    "receipt_names": [
+      {
+        "first_seen": "2026-12-13",
+        "last_seen": "2026-12-13",
+        "name": "Panettone Classico",
+        "shop": "Inco København Flæsketorvet 84A"
+      }
+    ]
   },
   "8001848064676": {
     "categories": [
