@@ -257,6 +257,9 @@
     "quantity": "100ml"
   },
   "3607684370688": {
+    "categories": [
+      "clothing/footwear"
+    ],
     "name": "XC skisko X-8 Skate 2, str. 47",
     "prices": [
       {
@@ -6582,6 +6585,9 @@
     "name": "Matas Tør-Klor (dry chlorine for pool disinfection, 1kg, with cyanuric acid UV stabilizer)"
   },
   "5722002003333": {
+    "categories": [
+      "pressure-cooker"
+    ],
     "name": "Trykkoker 6 l med kurv",
     "prices": [
       {
@@ -6649,6 +6655,9 @@
     ]
   },
   "5745000941803": {
+    "categories": [
+      "croissant"
+    ],
     "name": "Smørcroissanter forbagte dybfrosne, 30 stk 900 g (DanGoods)",
     "prices": [
       {
@@ -6659,6 +6668,7 @@
         "unit": "pcs"
       }
     ],
+    "quantity": "900g",
     "receipt_names": [
       {
         "first_seen": "2026-12-13",
@@ -7180,6 +7190,9 @@
     "name": "Starke Papuci furca izolati M4 yellow fork terminals 6mm"
   },
   "5949065011574": {
+    "categories": [
+      "toothbrush"
+    ],
     "name": "Tannbørste soft (Mega Image)",
     "prices": [
       {
@@ -7619,6 +7632,9 @@
     "quantity": "50ml"
   },
   "7314782001593": {
+    "categories": [
+      "socks"
+    ],
     "name": "Lindex sokker",
     "prices": [
       {
@@ -7639,6 +7655,9 @@
     ]
   },
   "7314782513607": {
+    "categories": [
+      "sweater"
+    ],
     "name": "Lindex genser",
     "prices": [
       {
@@ -7659,6 +7678,9 @@
     ]
   },
   "7314782525105": {
+    "categories": [
+      "clothing/accessories"
+    ],
     "name": "Lindex hårartikler",
     "prices": [
       {
