@@ -312,6 +312,11 @@ concepts:
     source_uris:
     - https://dbpedia.org/resource/Electrical_connector
     - https://www.wikidata.org/entity/Q2119531
+  cable-lug:
+    prefLabel: "Cable lug"
+    altLabel:
+      en: ["cable_lug", "crimp terminal", "crimp lug", "ring terminal", "fork terminal"]
+    broader: electrical-connector
   power-connector:
     prefLabel: "Power connector"
     altLabel:
@@ -2434,6 +2439,11 @@ concepts:
     - off:en:game
     excluded_sources:
     - wikidata
+  jigsaw-puzzle:
+    prefLabel: "Jigsaw puzzle"
+    altLabel:
+      en: ["jigsaw_puzzle"]
+    broader: games
   medical:
     prefLabel: "Health & Safety"
     altLabel:
@@ -2473,6 +2483,12 @@ concepts:
     - https://www.wikidata.org/entity/Q133981
     - https://aims.fao.org/aos/agrovoc/c_15577
     - gpt:508
+  first-aid-kit:
+    prefLabel: "First aid kit"
+    altLabel:
+      en: ["first_aid_kit"]
+      nb: ["førstehjelpsskrin", "førstehjelpssett"]
+    broader: first-aid
   bandage:
     prefLabel: "Bandage"
     altLabel:
@@ -2944,6 +2960,11 @@ concepts:
     excluded_sources:
     - agrovoc
     # AGROVOC returns agricultural pipes
+  exhaust-hose:
+    prefLabel: "Exhaust hose"
+    altLabel:
+      en: ["exhaust_hose"]
+    broader: tubing
 
   # More DBpedia mappings - Safety
   # More DBpedia mappings - Office
@@ -3444,6 +3465,11 @@ concepts:
     altLabel:
       en: ["kitchen-tool"]
     broader: kitchen
+  french-press:
+    prefLabel: "French press"
+    altLabel:
+      en: ["french_press", "cafetière", "coffee press", "press pot"]
+    broader: kitchen-utensil
   spatula:
     prefLabel: "Spatula"
     broader: kitchen-utensil
@@ -3481,6 +3507,11 @@ concepts:
   container:
     prefLabel: "Container"
     broader: storage
+  jerry-can:
+    prefLabel: "Jerry can"
+    altLabel:
+      en: ["jerry_can", "jerrycan", "fuel canister", "fuel can"]
+    broader: container
   curtain-hardware:
     prefLabel: "Curtain hardware"
     broader: household
@@ -4158,6 +4189,11 @@ concepts:
     prefLabel: "Diving mask"
     altLabel:
       en: ["diving_mask"]
+    broader: sports/water-sports
+  snorkel-mask:
+    prefLabel: "Snorkel mask"
+    altLabel:
+      en: ["snorkel_mask", "full-face snorkel mask", "full face snorkel mask"]
     broader: sports/water-sports
   resistance-band:
     prefLabel: "Resistance band"

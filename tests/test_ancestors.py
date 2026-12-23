@@ -278,3 +278,33 @@ async def test_inventory_food_categories_have_parents(client, concept_id, expect
     ancestors = response.json()["ancestors"]
     for parent in expected:
         assert parent in ancestors
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize(
+    ("label", "concept_id", "expected"),
+    [
+        ("cable-lug", "cable-lug", ["electrical-connector", "electronics"]),
+        ("exhaust_hose", "exhaust-hose", ["tubing", "hardware"]),
+        ("first_aid_kit", "first-aid-kit", ["first-aid", "medical"]),
+        ("french-press", "french-press", ["kitchen-utensil", "household"]),
+        ("jerry-can", "jerry-can", ["container", "household"]),
+        ("jigsaw_puzzle", "jigsaw-puzzle", ["games"]),
+        # Not DBpedia's "Submarine snorkel", which the bare label found.
+        ("snorkel_mask", "snorkel-mask", ["sports/water-sports", "recreation"]),
+    ],
+)
+async def test_inventory_labels_that_were_roots_have_parents(client, monkeypatch, label, concept_id, expected) -> None:
+    # Categories a real inventory used that tingbok served as top-level
+    # concepts; the vocabulary has to answer them, so no source is asked.
+    async def _no_upstream(*args, **kwargs):
+        return None, [], [], {}
+
+    monkeypatch.setattr(app_module, "_fetch_one_skos_source", _no_upstream)
+    found = (await client.get(f"/api/lookup/{label}")).json()
+    assert found["id"] == concept_id
+    response = await client.get(f"/api/ancestors/{concept_id}")
+    assert response.status_code == 200
+    ancestors = response.json()["ancestors"]
+    for parent in expected:
+        assert parent in ancestors

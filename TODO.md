@@ -129,7 +129,7 @@ stub nodes; if tingbok changes how hierarchy works, that breaks silently.
 The client-side deletions this enables are tracked in
 `~/inventory-md/docs/TODO.md`.
 
-## 132 tingbok-sourced concepts have no parent *(from inventory-md)*
+## Tingbok-sourced concepts with no parent *(from inventory-md)*
 
 Measured in `~/solveig-inventory/vocabulary.json` on 2026-08-13 (generated
 2026-08-06 against a tingbok returning 200): 342 of 1736 concepts sit at the root
@@ -145,6 +145,31 @@ to nothing — and are tracked in inventory-md.
 Re-measured 2026-09-01 against the same file: 353 roots of 1736, of which 134
 tingbok-sourced, 121 inferred and 98 inventory-sourced.  Drifting upward, i.e.
 nothing has been eroding it.
+
+Re-measured 2026-12-23 against the same file, regenerated 2026-12-12: 156
+roots of 8662 concepts, 38 tingbok-sourced (96 inferred, 22 inventory).  Nine
+of the 38 are real top-level categories.  Of the other 29:
+
+* Already parented in the vocabulary, the file just predates it (production
+  answers them): `teriyaki`, `potatoes-instant,instant-mashed-potato`,
+  `t_shirt`, `olive_oil`, `pflanzliche_lebensmittel_und_getränke`.
+  Regenerate the inventory's `vocabulary.json` before measuring again.
+* Given a parent in the vocabulary on 2026-12-23: `cable-lug`, `exhaust_hose`,
+  `first_aid_kit`, `french-press`, `jerry-can`, `jigsaw_puzzle`,
+  `snorkel_mask`.
+* Upper-ontology stubs, intermediate nodes of a source path rather than
+  anything an inventory uses: `product`, `artificial-object`, `heritage`,
+  `specialized-object`, `particular`, `collective-entity`,
+  `non-conscious-thing`, `movable-property`, `agent`, `representation`,
+  `natural-geographic-object`.  They want cutting, not a parent.
+* Still open, each needs a decision: `dolmas` (OFF `en:dolmas`, stuffed vine
+  leaves; under `food/preserved`, or a new prepared-dishes concept?),
+  `vegan_sauces` / `vegetarian_sauces` (OFF diet categories: children of
+  `sauce`, or folded into it as labels?), `wago` and `comma_splice` (the
+  inventory's `electrical-connectors/wago` and `electrical-connectors/splice`;
+  the bare leaf is resolved without its path, so "splice" became the
+  grammar term), `plant_based_foods_association` (some label lacking the
+  hyphen of "plant-based foods" reaches the US trade association).
 
 ## Split/combine source concepts *(from inventory-md)*
 
