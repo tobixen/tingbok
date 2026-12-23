@@ -164,9 +164,14 @@ of the 38 are real top-level categories.  Of the other 29:
   `specialized-object`, `particular`, `collective-entity`,
   `non-conscious-thing`, `movable-property`, `agent`, `representation`,
   `natural-geographic-object`.  They want cutting, not a parent.
-* Still open: `wago` and `comma_splice` (the inventory's
-  `electrical-connectors/wago` and `electrical-connectors/splice`; the bare
-  leaf is resolved without its path, so "splice" became the grammar term).
+* `wago` and `comma_splice`, the inventory's `electrical-connectors/wago` and
+  `electrical-connectors/splice`: both paths are labels of the new
+  `lever-connector` and `splice-connector` now, so resolve places them.  Still
+  open, in inventory-md: its lookup enrichment asks `GET /api/lookup/` for the
+  bare leaf, and bare "splice" (deliberately no label of `splice-connector`:
+  a rope splice is a splice too) still reaches DBpedia's "Comma splice".  The
+  enrichment should send the whole label, which tingbok answers now, or skip
+  labels resolve has already placed.
 
 ## Split/combine source concepts *(from inventory-md)*
 

@@ -317,6 +317,20 @@ concepts:
     altLabel:
       en: ["cable_lug", "crimp terminal", "crimp lug", "ring terminal", "fork terminal"]
     broader: electrical-connector
+  # The inventory paths are labels too: the leaf alone is resolved without
+  # its path, and bare "splice" is a rope splice as much as a wire one.
+  lever-connector:
+    prefLabel: "Lever connector"
+    altLabel:
+      en: ["wago", "lever_connector", "lever nut", "electrical-connectors/wago"]
+    broader: electrical-connector
+  splice-connector:
+    prefLabel: "Splice connector"
+    altLabel:
+      en: ["splice_connector", "butt splice", "butt connector", "electrical-connectors/splice"]
+      nb: ["skjøteklemme", "skjøtehylse"]
+      sv: ["skarvklämma"]
+    broader: electrical-connector
   power-connector:
     prefLabel: "Power connector"
     altLabel:

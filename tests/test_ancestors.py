@@ -361,3 +361,43 @@ async def test_masks_goggles_and_glasses_share_eyewear(client, concept_id, expec
     for parent in expected:
         assert parent in ancestors
     assert "diving-mask" not in ancestors
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize(
+    ("label", "concept_id"),
+    [
+        ("wago", "lever-connector"),
+        ("electrical-connectors/wago", "lever-connector"),
+        ("electrical-connectors/splice", "splice-connector"),
+        ("splice_connector", "splice-connector"),
+    ],
+)
+async def test_inventory_connector_leaves_find_their_concepts(client, monkeypatch, label, concept_id) -> None:
+    # The inventory files WAGO lever connectors and splice connectors as
+    # electrical-connectors/wago and electrical-connectors/splice.
+    async def _no_upstream(*args, **kwargs):
+        return None, [], [], {}
+
+    monkeypatch.setattr(app_module, "_fetch_one_skos_source", _no_upstream)
+    found = (await client.get(f"/api/lookup/{label}")).json()
+    assert found["id"] == concept_id
+    ancestors = (await client.get(f"/api/ancestors/{concept_id}")).json()["ancestors"]
+    assert "electrical-connector" in ancestors
+
+
+@pytest.mark.anyio
+async def test_resolve_places_the_inventory_connector_paths(client) -> None:
+    labels = ["electrical-connectors/wago", "electrical-connectors/splice"]
+    response = await client.post("/api/vocabulary/resolve", json={"labels": labels, "lang": "en", "offline": True})
+    concepts = response.json()["concepts"]
+    assert response.json()["unresolved"] == []
+    for concept_id in ("lever-connector", "splice-connector"):
+        assert "electrical-connector" in concepts[concept_id]["broader"]
+
+
+def test_bare_splice_is_no_connector() -> None:
+    # A rope splice and an electrical splice are different things: the bare
+    # word must not find the connector.
+    hit = app_module._lookup_in_vocabulary("splice", "en")
+    assert hit is None or hit.id != "splice-connector"

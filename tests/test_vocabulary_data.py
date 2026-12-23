@@ -127,7 +127,7 @@ def test_narrow_curated_concepts_do_not_take_generic_ids() -> None:
 def test_ambiguous_labels_are_not_used() -> None:
     concepts = _concepts()
     labels = {a.lower() for c in concepts.values() if c for alts in (c.get("altLabel") or {}).values() for a in alts}
-    for ambiguous in ("dispenser", "jelly", "crispbread", "cord"):
+    for ambiguous in ("dispenser", "jelly", "crispbread", "cord", "splice"):
         assert ambiguous not in labels, ambiguous
 
 
