@@ -1314,10 +1314,12 @@ def build_hierarchy_paths(
     broader: list = concept.get("broader", [])
 
     if not broader:
-        # This is a root concept — apply root mapping and emit the path
+        # This is a root concept — apply root mapping and emit the path.  The
+        # mapping is for what hangs from the root: a root looked up itself
+        # keeps its name, or "product" would be answered with food.
         root_label = pref_label.lower()
         root_map = ROOT_MAPPING.get(source, {})
-        root_was_mapped = root_label in root_map
+        root_was_mapped = root_label in root_map and bool(_current_path)
         if root_was_mapped:
             new_path[0] = root_map[root_label]
 

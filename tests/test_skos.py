@@ -532,6 +532,22 @@ def test_hierarchy_two_levels(tmp_path: Path) -> None:
     assert uri_map["food/vegetables/potatoes"] == "http://x/leaf"
 
 
+def test_hierarchy_root_mapping_spares_the_looked_up_root(tmp_path: Path) -> None:
+    """A mapped root looked up itself keeps its name: "product" is no food.
+
+    AGROVOC's "products" is a top concept mapped to "food" so that what hangs
+    from it lands under food; looked up on its own (``/api/lookup/Product``
+    finds it as the plural), mapping it made the answer the food concept.
+    """
+    root = {"uri": "http://x/products", "prefLabel": "products", "source": "agrovoc", "broader": []}
+    _write_concept_cache(tmp_path, "products", "en", "agrovoc", root)
+
+    paths, found, uri_map = build_hierarchy_paths("products", "en", "agrovoc", tmp_path)
+    assert found is True
+    assert paths == ["products"]
+    assert uri_map == {"products": "http://x/products"}
+
+
 def test_hierarchy_root_mapping(tmp_path: Path) -> None:
     """AGROVOC verbose roots are mapped to concise ones (e.g., 'plant products' → 'food')."""
     root = {
