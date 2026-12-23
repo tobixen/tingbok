@@ -87,10 +87,18 @@ def _label_similarity(a: str, b: str) -> float:
     """Return 0–100 similarity score between two lowercased labels.
 
     Uses rapidfuzz when available; falls back to exact-match (100) or 0.
+
+    *a* is the query and *b* the candidate.  A candidate that ends with the
+    query's words and has more in front ("Free agent", "English Heritage"
+    for "agent", "heritage") is a narrower sense or a proper name, never the
+    query itself: 0, where rapidfuzz's token-set ratio says 100.
     """
     a, b = a.lower().strip(), b.lower().strip()
     if a == b:
         return 100.0
+    a_words, b_words = a.split(), b.split()
+    if len(b_words) > len(a_words) and b_words[-len(a_words) :] == a_words:
+        return 0.0
     try:
         from rapidfuzz import fuzz  # noqa: PLC0415
 

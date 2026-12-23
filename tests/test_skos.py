@@ -1392,6 +1392,49 @@ def test_lookup_dbpedia_rejects_low_similarity_fallback(tmp_path: Path) -> None:
     assert result is None  # Low-similarity first result must be rejected
 
 
+@pytest.mark.parametrize(
+    ("query", "candidate"),
+    [
+        # The query as the head of a longer name is a narrower sense of it
+        # (or a proper name), never the query itself.
+        ("agent", "Free agent"),
+        ("heritage", "English Heritage"),
+    ],
+)
+def test_lookup_dbpedia_rejects_qualified_sense_fallback(query: str, candidate: str) -> None:
+    from tingbok.services.skos import _lookup_dbpedia
+
+    response_data = _make_dbpedia_response(candidate, f"http://dbpedia.org/resource/{candidate.replace(' ', '_')}")
+    with patch("tingbok.services.skos.niquests.Session") as mock_sess:
+        sess = mock_sess.return_value.__enter__.return_value
+        sess.get.return_value.raise_for_status.return_value = None
+        sess.get.return_value.json.return_value = response_data
+        with (
+            patch("tingbok.services.skos._get_broader_dbpedia", return_value=[]),
+            patch("tingbok.services.skos._fetch_dbpedia_document", return_value=None),
+        ):
+            result, failed = _lookup_dbpedia(query, "en")
+
+    assert not failed
+    assert result is None
+
+
+@pytest.mark.parametrize(
+    ("query", "candidate", "accepted"),
+    [
+        ("agent", "Free agent", False),
+        ("heritage", "English Heritage", False),
+        ("bread crumbs", "Bread crumb", True),
+        # The query qualifying a longer name is still accepted, as before.
+        ("teddy", "Teddy bear", True),
+    ],
+)
+def test_fallback_similarity_rejects_a_qualified_sense(query: str, candidate: str, accepted: bool) -> None:
+    from tingbok.services.skos import _LOOKUP_SIMILARITY_THRESHOLD, _label_similarity
+
+    assert (_label_similarity(query, candidate) >= _LOOKUP_SIMILARITY_THRESHOLD) is accepted
+
+
 def test_lookup_dbpedia_accepts_similar_fallback(tmp_path: Path) -> None:
     """A first result sufficiently similar to the query is accepted."""
     from tingbok.services.skos import _lookup_dbpedia
