@@ -3422,7 +3422,7 @@ concepts:
     prefLabel: "Vegan sauces"
     altLabel:
       en: ["vegan_sauces", "vegan sauce"]
-    broader: sauce
+    broader: vegetarian-sauces
     source_uris:
     - off:en:vegan-sauces
   vegetarian-sauces:

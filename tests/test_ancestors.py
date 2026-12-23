@@ -317,7 +317,8 @@ async def test_inventory_labels_that_were_roots_have_parents(client, monkeypatch
         ("exhaust_hose", "exhaust-hose", ["engine-part", "tubing"]),
         # OFF's en:dolmas: tinned stuffed vine leaves.
         ("dolmas", "dolma", ["food/preserved", "food"]),
-        ("vegan_sauces", "vegan-sauces", ["sauce", "food/condiments"]),
+        # Vegan is vegetarian too.
+        ("vegan_sauces", "vegan-sauces", ["vegetarian-sauces", "sauce", "food/condiments"]),
         ("vegetarian_sauces", "vegetarian-sauces", ["sauce", "food/condiments"]),
         # Without the hyphen this reached the Plant Based Foods Association.
         ("plant_based_foods", "food/plant-based", ["food"]),
