@@ -546,6 +546,19 @@ _HIERARCHY_DEAD_ENDS: frozenset[str] = frozenset(
         "biological material",
         "organic matter",
         "biodegradable material",
+        # Wikidata upper-ontology classes a real inventory got back as
+        # top-level categories, with nothing an inventory uses above them
+        "product",
+        "artificial object",
+        "heritage",
+        "specialized object",
+        "particular",
+        "collective entity",
+        "non-conscious thing",
+        "movable property",
+        "agent",
+        "representation",
+        "natural geographic object",
     }
 )
 

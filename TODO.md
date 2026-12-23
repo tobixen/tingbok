@@ -163,7 +163,11 @@ of the 38 are real top-level categories.  Of the other 29:
   anything an inventory uses: `product`, `artificial-object`, `heritage`,
   `specialized-object`, `particular`, `collective-entity`,
   `non-conscious-thing`, `movable-property`, `agent`, `representation`,
-  `natural-geographic-object`.  They want cutting, not a parent.
+  `natural-geographic-object`.  Cut on 2026-12-23: a hierarchy walk now
+  treats each as a dead end, like the BFO terms before them, so the path
+  stops below it.  Expect the class just below (`endurant`,
+  `manufactured-good`, ...) to surface as a root in their place where
+  nothing else holds it up; cut those too, rather than give them parents.
 * `wago` and `comma_splice`, the inventory's `electrical-connectors/wago` and
   `electrical-connectors/splice`: both paths are labels of the new
   `lever-connector` and `splice-connector` now, so resolve places them.  Still

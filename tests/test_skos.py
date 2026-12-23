@@ -2598,3 +2598,41 @@ def test_refresh_entry_labels_refetches_every_language_asked_for(tmp_path: Path)
     with patch("tingbok.services.skos._upstream_get_labels") as mock_upstream:
         get_labels(_LANG_URI, ["fi", "en"], "wikidata", tmp_path)
     mock_upstream.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    "upper_label",
+    [
+        "product",
+        "artificial object",
+        "heritage",
+        "specialized object",
+        "particular",
+        "collective entity",
+        "non-conscious thing",
+        "movable property",
+        "Agent",
+        "Representation",
+        "natural geographic object",
+    ],
+)
+def test_hierarchy_cuts_wikidata_upper_ontology_stubs(tmp_path: Path, upper_label: str) -> None:
+    """Wikidata upper-ontology classes are dead-ends, so they never become root stubs.
+
+    A real inventory got each of these back as a top-level category: an
+    intermediate node of a Wikidata path, nothing an inventory files things
+    under.  The path is cut below it instead.
+    """
+    root = {"uri": "http://www.wikidata.org/entity/Q_up", "prefLabel": upper_label, "source": "wikidata", "broader": []}
+    game = {
+        "uri": "http://www.wikidata.org/entity/Q_game",
+        "prefLabel": "tabletop game",
+        "source": "wikidata",
+        "broader": [{"uri": "http://www.wikidata.org/entity/Q_up", "label": upper_label}],
+    }
+    _write_concept_cache(tmp_path, upper_label, "en", "wikidata", root)
+    _write_concept_cache(tmp_path, "tabletop game", "en", "wikidata", game)
+
+    paths, found, uri_map = build_hierarchy_paths("tabletop game", "en", "wikidata", tmp_path)
+    assert found is True
+    assert paths == ["tabletop_game"]
