@@ -205,8 +205,8 @@ def test_the_writer_coerces_a_scalar_source_uris(tmp_path) -> None:
     It reads the file with ruamel to preserve formatting, so the loader's
     coercion does not protect it: appending to a string raises, and removing
     from one rewrites the file with a list of single characters — which is then
-    git-committed.  A deployment's own vocabulary.yaml under TINGBOK_DATA_DIR is
-    seeded once and never migrated, so the bad shape can still be on disk.
+    git-committed.  A deployment's own vocabulary.yaml under TINGBOK_DATA_DIR
+    keeps any concept it has edited itself, so the bad shape can still be on disk.
     """
     import tingbok.app as app_module
     from tingbok.models import VocabularyConceptUpdateRequest

@@ -46,6 +46,7 @@ from tingbok.services import skos as skos_service
 from tingbok.sources import SOURCES, skos_lookup_sources
 from tingbok.text import number_variations
 from tingbok.vocabulary_file import coerce_scalar_source_uris
+from tingbok.vocabulary_migrate import base_path_for, reconcile_vocabulary
 
 logger = logging.getLogger(__name__)
 
@@ -65,10 +66,11 @@ _UPDATE_STATUS_FILE: Path | None = (
     Path(os.environ["TINGBOK_UPDATE_STATUS_FILE"]) if os.environ.get("TINGBOK_UPDATE_STATUS_FILE") else None
 )
 
+#: The vocabulary shipped with the package; a data dir is seeded from it.
+_PACKAGED_VOCABULARY_PATH: Path = Path(__file__).parent / "data" / "vocabulary.yaml"
+
 #: Path to the runtime-writable vocabulary file.
-VOCABULARY_PATH: Path = (
-    (_DATA_BASE / "vocabulary.yaml") if _DATA_BASE else Path(__file__).parent / "data" / "vocabulary.yaml"
-)
+VOCABULARY_PATH: Path = (_DATA_BASE / "vocabulary.yaml") if _DATA_BASE else _PACKAGED_VOCABULARY_PATH
 
 #: Directory used for SKOS concept/label caches.
 SKOS_CACHE_DIR: Path = _CACHE_BASE / "skos"
@@ -203,40 +205,101 @@ _GPT_ROOT_MAPPING: dict[str, str] = {
 #: Per-commit client addresses, kept in the data checkout's .git directory.
 _AUTO_COMMIT_LOG = "tingbok-auto-commits.log"
 _git_commit_lock = threading.Lock()
+#: How long one git command may take; startup and shutdown wait for it.
+_GIT_TIMEOUT_SECONDS: float = 30
 
 
-def _git_commit_data(data_dir: Path, ips: frozenset[str] = frozenset()) -> None:
+def _run_git(data_dir: Path, *args: str) -> subprocess.CompletedProcess[str]:
+    """Run git in *data_dir*; raises ``subprocess.TimeoutExpired`` when it takes too long.
+
+    Unlike ``subprocess.run``, a timeout ends git with SIGTERM, on which it
+    removes its ``index.lock``; left behind, that fails every later commit.
+    Its messages are in English, whatever the locale.
+    """
+    cmd = ["git", *args]
+    with subprocess.Popen(
+        cmd,
+        cwd=data_dir,
+        env={**os.environ, "LC_ALL": "C"},
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+    ) as proc:
+        try:
+            stdout, stderr = proc.communicate(timeout=_GIT_TIMEOUT_SECONDS)
+        except BaseException:
+            proc.terminate()
+            try:
+                proc.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+            raise
+    return subprocess.CompletedProcess(cmd, proc.returncode, stdout, stderr)
+
+
+def _git_commit_data(
+    data_dir: Path,
+    ips: frozenset[str] = frozenset(),
+    files: tuple[str, ...] = ("ean-db.json", "vocabulary.yaml", base_path_for(Path("vocabulary.yaml")).name),
+    message: str = "auto-commit: data update",
+) -> None:
     """Stage and commit changed data files in *data_dir* using git.
 
-    Only ``ean-db.json`` and ``vocabulary.yaml`` are considered.  Does nothing
-    if neither file exists or neither has any uncommitted changes.  The client
-    addresses in *ips* are logged to ``.git/tingbok-auto-commits.log`` rather
-    than put in the (public) commit message.  Runs synchronously; call via
+    Only *files* are considered (by default ``ean-db.json``,
+    ``vocabulary.yaml`` and the latter's merge base, which must not lag behind
+    it in the history; see :func:`reconcile_data_dir`), and only they are
+    committed, whatever else is staged; *message* gets a timestamp appended.
+    Does nothing if none of them exists, none has any uncommitted changes or
+    *data_dir* is not in a git checkout.  The client addresses in *ips* are
+    logged to ``.git/tingbok-auto-commits.log`` rather than put in the
+    (public) commit message.  Runs synchronously; call via
     ``asyncio.to_thread`` from async contexts.  Serialised, so a commit and
-    its log line always pair the right sha with the right addresses.
+    its log line always pair the right sha with the right addresses.  Never
+    raises for a git that is missing, fails or does not finish: that is
+    logged, and *ips* go back to the pending ones, for the next commit to log.
+    The changes may not have been committed then; if not, a later commit
+    takes them.
     """
     with _git_commit_lock:
-        _git_commit_data_locked(data_dir, ips)
+        try:
+            _git_commit_data_locked(data_dir, ips, files, message)
+        except (OSError, subprocess.SubprocessError) as exc:
+            _pending_commit_ips.update(ips)
+            logger.warning(
+                "Git auto-commit in %s not completed (changes from %s): %s", data_dir, ",".join(sorted(ips)) or "-", exc
+            )
 
 
-def _git_commit_data_locked(data_dir: Path, ips: frozenset[str]) -> None:
-    def run(*cmd: str) -> subprocess.CompletedProcess[str]:
-        return subprocess.run(cmd, cwd=data_dir, capture_output=True, text=True)
-
-    known = ["ean-db.json", "vocabulary.yaml"]
-    existing = [f for f in known if (data_dir / f).exists()]
+def _git_commit_data_locked(data_dir: Path, ips: frozenset[str], files: tuple[str, ...], message: str) -> None:
+    existing = [f for f in files if (data_dir / f).exists()]
     if not existing:
         return
-    if not run("git", "status", "--porcelain", *existing).stdout.strip():
-        return  # nothing changed
-    run("git", "add", *existing)
+    # -uall: an untracked directory would be listed in place of the files in it.
+    status = _run_git(data_dir, "status", "--porcelain", "-z", "-uall", "--", *existing)
+    if status.returncode != 0:
+        in_checkout = any((d / ".git").exists() for d in (data_dir.resolve(), *data_dir.resolve().parents))
+        if "not a git repository" in status.stderr and not in_checkout:
+            return
+        raise subprocess.SubprocessError(f"git status: {status.stderr.strip()}")
+    # Each entry is "XY path".  Only what is listed is named from here on: an
+    # ignored file is not, and naming one makes git refuse the whole commit.
+    listed = {entry[3:].rsplit("/", 1)[-1] for entry in status.stdout.split("\0")}
+    changed = [f for f in existing if f in listed]
+    if not changed:
+        return
+    added = _run_git(data_dir, "add", "--", *changed)
+    if added.returncode != 0:
+        raise subprocess.SubprocessError(f"git add: {added.stderr.strip()}")
     timestamp = time.strftime("%Y-%m-%dT%H:%M:%S%z")
-    result = run(
-        "git",
+    result = _run_git(
+        data_dir,
         "commit",
         "-m",
-        f"auto-commit: data update {time.strftime('%Y-%m-%dT%H:%M:%S')}",
+        f"{message} {time.strftime('%Y-%m-%dT%H:%M:%S')}",
         "--author=tingbok <tingbok@localhost>",
+        "--",
+        *changed,
     )
     # Which clients made the change is worth keeping, but not in the public
     # history: it goes to a log inside the checkout's .git, and the journal.
@@ -246,9 +309,9 @@ def _git_commit_data_locked(data_dir: Path, ips: frozenset[str]) -> None:
         logger.warning("Git auto-commit failed (changes from %s): %s", ip_str, result.stderr.strip())
         sha = "commit-failed"
     else:
-        sha = run("git", "rev-parse", "HEAD").stdout.strip()
+        sha = _run_git(data_dir, "rev-parse", "HEAD").stdout.strip()
         logger.info("Git auto-commit %s from %s", sha, ip_str)
-    git_dir = run("git", "rev-parse", "--absolute-git-dir").stdout.strip()
+    git_dir = _run_git(data_dir, "rev-parse", "--absolute-git-dir").stdout.strip()
     if git_dir:
         try:
             with open(Path(git_dir) / _AUTO_COMMIT_LOG, "a", encoding="utf-8") as f:
@@ -538,9 +601,53 @@ def bootstrap_data_dir() -> None:
     """
     if _DATA_BASE and not VOCABULARY_PATH.exists():
         _DATA_BASE.mkdir(parents=True, exist_ok=True)
-        _pkg_vocab = Path(__file__).parent / "data" / "vocabulary.yaml"
-        shutil.copy(_pkg_vocab, VOCABULARY_PATH)
+        shutil.copy(_PACKAGED_VOCABULARY_PATH, VOCABULARY_PATH)
+        if VOCABULARY_PATH.resolve() != _PACKAGED_VOCABULARY_PATH.resolve():
+            # The base reconcile_data_dir merges from on the next upgrade.
+            shutil.copy(_PACKAGED_VOCABULARY_PATH, base_path_for(VOCABULARY_PATH))
         logger.info("Bootstrapped vocabulary.yaml to %s", VOCABULARY_PATH)
+
+
+def reconcile_data_dir() -> None:
+    """Bring a configured ``TINGBOK_DATA_DIR`` vocabulary up to the packaged one.
+
+    See :mod:`tingbok.vocabulary_migrate`.  Run by the service at startup only:
+    it owns the file's writes, and the embedded entry point, which may share a
+    host with it, stays read-only.  A data dir that is the checkout's own
+    ``src/tingbok/data`` (tingbok.plann.no) is left alone.  When the data dir
+    is a git checkout, the merge is committed right away with its base, in a
+    commit of its own, so a restored checkout still has the base to merge
+    from; the base alone is committed when only it changed (or is new).  A
+    failure is logged and leaves the service to start with the data file as
+    it is.
+    """
+    if not _DATA_BASE or not VOCABULARY_PATH.exists():
+        return
+    base_name = base_path_for(VOCABULARY_PATH).name
+    try:
+        result = reconcile_vocabulary(_PACKAGED_VOCABULARY_PATH, VOCABULARY_PATH)
+    except Exception:
+        logger.exception("Could not reconcile %s with the packaged vocabulary; left as it was", VOCABULARY_PATH)
+        return
+    if result.changed:
+        logger.info(
+            "Reconciled %s with the packaged vocabulary: %d added, %d updated, %d removed, %d kept as edited",
+            VOCABULARY_PATH,
+            len(result.added),
+            len(result.updated),
+            len(result.removed),
+            len(result.conflicts),
+        )
+        _git_commit_data(
+            _DATA_BASE,
+            files=(VOCABULARY_PATH.name, base_name),
+            message=(
+                f"auto-commit: merge packaged vocabulary ({len(result.added)} added,"
+                f" {len(result.updated)} updated, {len(result.removed)} removed)"
+            ),
+        )
+    else:
+        _git_commit_data(_DATA_BASE, files=(base_name,), message="auto-commit: record packaged vocabulary")
 
 
 @asynccontextmanager
@@ -549,6 +656,7 @@ async def lifespan(app: FastAPI):  # noqa: ARG001
     global vocabulary, ean_observations  # noqa: PLW0603
 
     bootstrap_data_dir()
+    reconcile_data_dir()
     vocabulary = _load_vocabulary()
     global _vocab_uri_index  # noqa: PLW0603
     _vocab_uri_index = _build_vocab_uri_index(vocabulary)
@@ -1620,7 +1728,7 @@ def _write_vocabulary_concept_update(
 
     # This path reads with ruamel and never goes through _load_vocabulary, so
     # it needs the same normalisation: a deployment's own copy under
-    # TINGBOK_DATA_DIR is seeded once and never migrated, so the bad shape can
+    # TINGBOK_DATA_DIR keeps any concept it has edited itself, so the bad shape can
     # still be on disk even though the packaged file is fixed.
     coerce_scalar_source_uris(concepts)
 

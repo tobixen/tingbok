@@ -46,6 +46,26 @@ The service moves label lookups from `skos/`, where older versions kept them, to
 startup.  Before rolling back to such a version, stop the service and move `lookup/*.json`
 back to `skos/`, except `_not_found.json`, or everything moved is fetched again.
 
+## A data directory outside the checkout
+
+On tingbok.plann.no `TINGBOK_DATA_DIR` is the checkout's own `src/tingbok/data`, and nothing
+in this section applies.  Anywhere else, the service seeds the data dir with the packaged
+`vocabulary.yaml` at the first start, and merges later changes to the packaged file into it
+at every start, concept by concept:
+
+- `.vocabulary.packaged.yaml`, beside `vocabulary.yaml`, records the packaged copy last
+  merged.  Leave it there, and back it up with the rest: without it the next start only adds
+  the concepts that are missing, and counts every other difference as a local edit.
+- A concept edited locally keeps its edit.  When the packaged one has changed too, every
+  start logs `'<concept>' changed both in the packaged vocabulary and in <file>; kept the
+  latter`, until the two agree.
+- To take the packaged version of a concept instead, stop the service, delete the concept
+  from both `vocabulary.yaml` and `.vocabulary.packaged.yaml`, and start it again.
+- In a git checkout, the merge and the record are committed together.  When there is no `git`
+  binary, or a git command fails (a damaged index, a checkout owned by somebody else) or takes
+  more than 30 seconds, the service logs `Git auto-commit ... not completed` and starts all
+  the same.  The merge is done then, and the next auto-commit that works takes it along.
+
 ## Git push-back
 
 The server holds an SSH deploy key for `tobixen/tingbok` on GitHub.  After each `git pull`,

@@ -50,16 +50,6 @@ that project's `docs/TODO-CATEGORIES.md`, which has been retired.
   vocabulary cannot have a persistent ID, but could carry a temporary one, kept
   as long as some inventory still uses the category.
 
-## A separate data dir is never re-seeded
-
-A deployment whose `TINGBOK_DATA_DIR` lies outside the checkout keeps its own
-`vocabulary.yaml`, seeded from the packaged copy once and never again
-(`bootstrap_data_dir` only copies when the file is absent), so fixes to the
-packaged vocabulary never reach it.  tingbok.plann.no is not affected: its
-data dir is the checkout's own `src/tingbok/data`, updated by `git pull`.
-Should another deployment ever exist, add a startup step that reconciles a
-data-dir vocabulary against the packaged one.
-
 ## EAN names flip between two writers
 
 The data auto-commits `95a4592` and `71ae92d` (2026-10-08, 41 seconds
