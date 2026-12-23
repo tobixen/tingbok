@@ -340,3 +340,24 @@ async def test_decided_inventory_roots_have_parents(client, monkeypatch, label, 
 async def test_diet_sauces_keep_their_off_category(client, concept_id) -> None:
     concept = (await client.get(f"/api/vocabulary/{concept_id}")).json()
     assert f"off:en:{concept_id}" in concept["source_uris"]
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize(
+    ("concept_id", "expected"),
+    [
+        # Siblings, not one under the other: a diving mask does for
+        # snorkelling, but a snorkel mask is no diving mask.
+        ("diving-mask", ["protective-eyewear", "eyewear", "sports/water-sports"]),
+        ("snorkel-mask", ["protective-eyewear", "eyewear", "sports/water-sports"]),
+        ("safety-glasses", ["protective-eyewear", "eyewear", "safety-equipment"]),
+        ("sunglasses", ["eyewear", "clothing/accessories"]),
+    ],
+)
+async def test_masks_goggles_and_glasses_share_eyewear(client, concept_id, expected) -> None:
+    response = await client.get(f"/api/ancestors/{concept_id}")
+    assert response.status_code == 200
+    ancestors = response.json()["ancestors"]
+    for parent in expected:
+        assert parent in ancestors
+    assert "diving-mask" not in ancestors

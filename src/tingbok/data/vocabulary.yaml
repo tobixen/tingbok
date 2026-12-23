@@ -4213,12 +4213,14 @@ concepts:
     prefLabel: "Diving mask"
     altLabel:
       en: ["diving_mask"]
-    broader: sports/water-sports
+    broader: [sports/water-sports, protective-eyewear]
+  # Not under diving-mask: a diving mask does for snorkelling, but a snorkel
+  # mask (full-face, snorkel built in) is not made for diving.
   snorkel-mask:
     prefLabel: "Snorkel mask"
     altLabel:
       en: ["snorkel_mask", "full-face snorkel mask", "full face snorkel mask"]
-    broader: sports/water-sports
+    broader: [sports/water-sports, protective-eyewear]
   resistance-band:
     prefLabel: "Resistance band"
     altLabel:
@@ -4335,12 +4337,30 @@ concepts:
   work-gloves:
     prefLabel: "Work gloves"
     broader: [gloves, clothing/workwear]
+  eyewear:
+    prefLabel: "Eyewear"
+    broader: clothing/accessories
+    uri: "https://www.wikidata.org/entity/Q5422874"
+    source_uris:
+    - https://www.wikidata.org/entity/Q5422874
+    - https://dbpedia.org/resource/Eyewear
+  # Masks and goggles for diving, snorkelling, swimming and skiing, and
+  # safety glasses: whatever is worn to shield the eyes.
+  protective-eyewear:
+    prefLabel: "Protective eyewear"
+    altLabel:
+      en: ["goggles", "eye protection"]
+      nb: ["øyevern"]
+    broader: eyewear
+    uri: "https://www.wikidata.org/entity/Q72797"
+    source_uris:
+    - https://www.wikidata.org/entity/Q72797
   safety-glasses:
     prefLabel: "Safety glasses"
-    broader: safety-equipment
+    broader: [safety-equipment, protective-eyewear]
   sunglasses:
     prefLabel: "Sunglasses"
-    broader: clothing/accessories
+    broader: eyewear
   jewelry:
     prefLabel: "Jewelry"
     altLabel:
