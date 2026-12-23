@@ -308,3 +308,35 @@ async def test_inventory_labels_that_were_roots_have_parents(client, monkeypatch
     ancestors = response.json()["ancestors"]
     for parent in expected:
         assert parent in ancestors
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize(
+    ("label", "concept_id", "expected"),
+    [
+        ("exhaust_hose", "exhaust-hose", ["engine-part", "tubing"]),
+        # OFF's en:dolmas: tinned stuffed vine leaves.
+        ("dolmas", "dolma", ["food/preserved", "food"]),
+        ("vegan_sauces", "vegan-sauces", ["sauce", "food/condiments"]),
+        ("vegetarian_sauces", "vegetarian-sauces", ["sauce", "food/condiments"]),
+        # Without the hyphen this reached the Plant Based Foods Association.
+        ("plant_based_foods", "food/plant-based", ["food"]),
+    ],
+)
+async def test_decided_inventory_roots_have_parents(client, monkeypatch, label, concept_id, expected) -> None:
+    async def _no_upstream(*args, **kwargs):
+        return None, [], [], {}
+
+    monkeypatch.setattr(app_module, "_fetch_one_skos_source", _no_upstream)
+    found = (await client.get(f"/api/lookup/{label}")).json()
+    assert found["id"] == concept_id
+    ancestors = (await client.get(f"/api/ancestors/{concept_id}")).json()["ancestors"]
+    for parent in expected:
+        assert parent in ancestors
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize("concept_id", ["vegan-sauces", "vegetarian-sauces"])
+async def test_diet_sauces_keep_their_off_category(client, concept_id) -> None:
+    concept = (await client.get(f"/api/vocabulary/{concept_id}")).json()
+    assert f"off:en:{concept_id}" in concept["source_uris"]

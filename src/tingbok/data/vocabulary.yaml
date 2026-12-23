@@ -482,7 +482,7 @@ concepts:
   food/plant-based:
     prefLabel: "Plant-based foods and beverages"
     altLabel:
-      en: ["plant-based foods", "plant-based food"]
+      en: ["plant-based foods", "plant-based food", "plant based foods"]
     source_uris:
     - off:en:plant-based-foods-and-beverages
   food/dairy:
@@ -628,6 +628,16 @@ concepts:
     - off:en:pickles
     excluded_sources:
     - wikidata
+  dolma:
+    prefLabel: "Dolma"
+    altLabel:
+      en: ["dolmas", "dolmades", "stuffed vine leaves", "stuffed grape leaves"]
+    broader: food/preserved
+    # Bought tinned; OFF's en:dolmas are the stuffed vine leaves.
+    source_uris:
+    - off:en:dolmas
+    - https://dbpedia.org/resource/Dolma
+    - https://www.wikidata.org/entity/Q339193
   food/baking:
     prefLabel: "Baking"
     altLabel:
@@ -2964,7 +2974,7 @@ concepts:
     prefLabel: "Exhaust hose"
     altLabel:
       en: ["exhaust_hose"]
-    broader: tubing
+    broader: [tubing, engine-part]
 
   # More DBpedia mappings - Safety
   # More DBpedia mappings - Office
@@ -3394,6 +3404,20 @@ concepts:
 
     source_uris:
     - off:en:tartare-sauces
+  vegan-sauces:
+    prefLabel: "Vegan sauces"
+    altLabel:
+      en: ["vegan_sauces", "vegan sauce"]
+    broader: sauce
+    source_uris:
+    - off:en:vegan-sauces
+  vegetarian-sauces:
+    prefLabel: "Vegetarian sauces"
+    altLabel:
+      en: ["vegetarian_sauces", "vegetarian sauce"]
+    broader: sauce
+    source_uris:
+    - off:en:vegetarian-sauces
   teriyaki:
     prefLabel: "Teriyaki sauce"
     altLabel:

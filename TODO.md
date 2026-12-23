@@ -156,20 +156,17 @@ of the 38 are real top-level categories.  Of the other 29:
   Regenerate the inventory's `vocabulary.json` before measuring again.
 * Given a parent in the vocabulary on 2026-12-23: `cable-lug`, `exhaust_hose`,
   `first_aid_kit`, `french-press`, `jerry-can`, `jigsaw_puzzle`,
-  `snorkel_mask`.
+  `snorkel_mask`, `dolmas`, `vegan_sauces`, `vegetarian_sauces`, and
+  `plant_based_foods_association` (what the label "plant based foods" was
+  answered with; it is a label of `food/plant-based` now).
 * Upper-ontology stubs, intermediate nodes of a source path rather than
   anything an inventory uses: `product`, `artificial-object`, `heritage`,
   `specialized-object`, `particular`, `collective-entity`,
   `non-conscious-thing`, `movable-property`, `agent`, `representation`,
   `natural-geographic-object`.  They want cutting, not a parent.
-* Still open, each needs a decision: `dolmas` (OFF `en:dolmas`, stuffed vine
-  leaves; under `food/preserved`, or a new prepared-dishes concept?),
-  `vegan_sauces` / `vegetarian_sauces` (OFF diet categories: children of
-  `sauce`, or folded into it as labels?), `wago` and `comma_splice` (the
-  inventory's `electrical-connectors/wago` and `electrical-connectors/splice`;
-  the bare leaf is resolved without its path, so "splice" became the
-  grammar term), `plant_based_foods_association` (some label lacking the
-  hyphen of "plant-based foods" reaches the US trade association).
+* Still open: `wago` and `comma_splice` (the inventory's
+  `electrical-connectors/wago` and `electrical-connectors/splice`; the bare
+  leaf is resolved without its path, so "splice" became the grammar term).
 
 ## Split/combine source concepts *(from inventory-md)*
 
