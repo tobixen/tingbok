@@ -165,9 +165,16 @@ of the 38 are real top-level categories.  Of the other 29:
   `non-conscious-thing`, `movable-property`, `agent`, `representation`,
   `natural-geographic-object`.  Cut on 2026-12-23: a hierarchy walk now
   treats each as a dead end, like the BFO terms before them, so the path
-  stops below it.  Expect the class just below (`endurant`,
-  `manufactured-good`, ...) to surface as a root in their place where
-  nothing else holds it up; cut those too, rather than give them parents.
+  stops below it.  The upper-ontology classes just below them (`endurant`,
+  `manufactured-good`, `person-or-organization`, ... 18 in all) were cut too
+  on 2026-12-24.  `scripts/root_candidates.py` on the inventory's
+  `vocabulary.json` lists what surfaces next; on the 2026-12-12 file that
+  is `process` (219 below it) and `stative` (98) under the cut `perdurant`,
+  `persistent-entity`, `endurant-(dolce)`, `physical-entity`,
+  `group-of-physical-objects`, `group-or-class-of-living-things`,
+  `organization`, `corporate-body`, `governing-body`, `system`, `work`,
+  `geological-body`, and the real categories `equipment`, `device`,
+  `inflatable` and `tabletop-game`.  Regenerate the file before cutting more.
 * `wago` and `comma_splice`, the inventory's `electrical-connectors/wago` and
   `electrical-connectors/splice`: both paths are labels of the new
   `lever-connector` and `splice-connector` now, so resolve places them.  Still

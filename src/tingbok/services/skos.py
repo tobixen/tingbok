@@ -554,8 +554,15 @@ _HIERARCHY_DEAD_ENDS: frozenset[str] = frozenset(
         "biological material",
         "organic matter",
         "biodegradable material",
-        # Wikidata upper-ontology classes a real inventory got back as
-        # top-level categories, with nothing an inventory uses above them
+    }
+) | frozenset(
+    # Wikidata upper-ontology classes a real inventory got back as top-level
+    # categories, with nothing an inventory uses above them.  Cutting one
+    # makes the class just below it the root where nothing else holds that
+    # up; when that is no category either, cut it too.  To find the next
+    # ones, run scripts/root_candidates.py on the inventory's vocabulary.json
+    # and add the labels of what it lists that no inventory files things under.
+    {
         "product",
         "artificial object",
         "heritage",
@@ -567,6 +574,25 @@ _HIERARCHY_DEAD_ENDS: frozenset[str] = frozenset(
         "agent",
         "representation",
         "natural geographic object",
+        # The classes just below those
+        "appurtenance",
+        "artificial physical object",
+        "material artifact",
+        "cultural artifact",
+        "information object",
+        "cultural heritage",
+        "collective agent",
+        "person or organization",
+        "group or class of physical objects",
+        "group or class of beings",
+        "endurant",
+        "perdurant",
+        "independent entity",
+        "semi-abstract entity or generically dependent continuant",
+        "manufactured good",
+        "manufactured product",
+        "final product",
+        "goods and services",
     }
 )
 

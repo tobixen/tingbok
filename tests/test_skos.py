@@ -2673,6 +2673,26 @@ def test_refresh_entry_labels_refetches_every_language_asked_for(tmp_path: Path)
         "Agent",
         "Representation",
         "natural geographic object",
+        # The classes just below those, which surfaced as roots once they
+        # were cut
+        "appurtenance",
+        "artificial physical object",
+        "material artifact",
+        "cultural artifact",
+        "information object",
+        "cultural heritage",
+        "collective agent",
+        "person or organization",
+        "group or class of physical objects",
+        "group or class of beings",
+        "endurant",
+        "perdurant",
+        "independent entity",
+        "semi-abstract entity or generically dependent continuant",
+        "manufactured good",
+        "manufactured product",
+        "final product",
+        "goods and services",
     ],
 )
 def test_hierarchy_cuts_wikidata_upper_ontology_stubs(tmp_path: Path, upper_label: str) -> None:
