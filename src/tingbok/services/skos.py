@@ -1077,6 +1077,9 @@ async def cache_refresh_loop(
             await asyncio.to_thread(_mark_refresh_failed, cache_path)
 
 
+_not_found_cache_lock = threading.Lock()
+
+
 def _is_in_not_found_cache(cache_dir: Path, key: str, ttl: int = CACHE_TTL_SECONDS) -> bool:
     """Return True if *key* is present (and not expired) in the not-found cache.
 
@@ -1099,16 +1102,19 @@ def _add_to_not_found_cache(cache_dir: Path, key: str, *, transient: bool = Fals
             normal 60-day TTL.
     """
     cache_path = _get_not_found_cache_path(cache_dir)
-    data = _read_json(cache_path)
     entry: dict = {"cached_at": time.time()}
     if transient:
         entry["transient"] = True
-    data.setdefault("entries", {})[key] = entry
-    try:
-        cache_path.parent.mkdir(parents=True, exist_ok=True)
-        _write_cache_file(cache_path, data)
-    except OSError as e:
-        logger.warning("Not-found cache write failed: %s", e)
+    # One file for all keys: without the lock, sources asked in parallel
+    # threads overwrite each other's entries.
+    with _not_found_cache_lock:
+        data = _read_json(cache_path)
+        data.setdefault("entries", {})[key] = entry
+        try:
+            cache_path.parent.mkdir(parents=True, exist_ok=True)
+            _write_cache_file(cache_path, data)
+        except OSError as e:
+            logger.warning("Not-found cache write failed: %s", e)
 
 
 def _broader_to_uris(broader: list) -> list[str]:

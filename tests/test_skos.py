@@ -2715,3 +2715,13 @@ def test_hierarchy_cuts_wikidata_upper_ontology_stubs(tmp_path: Path, upper_labe
     paths, found, uri_map = build_hierarchy_paths("tabletop game", "en", "wikidata", tmp_path)
     assert found is True
     assert paths == ["tabletop_game"]
+
+
+def test_not_found_entries_from_parallel_lookups_are_all_kept(tmp_path: Path) -> None:
+    """One lookup asks several sources in parallel threads, and all write to one file."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    keys = [f"concept:agrovoc:en:label{i}" for i in range(40)]
+    with ThreadPoolExecutor(8) as pool:
+        list(pool.map(lambda key: _add_to_not_found_cache(tmp_path, key), keys))
+    assert [key for key in keys if not _is_in_not_found_cache(tmp_path, key)] == []
