@@ -187,11 +187,6 @@ as children.
 
 ## Caching and warnings *(from inventory-md)*
 
-* `/api/lookup` results are cached by the underlying SKOS service, per
-  concept/label under `~/.cache/tingbok/skos/`.  Splitting lookup results into
-  their own cache directory for easier inspection was requested and not done —
-  confirmed still not done on 2026-08-13 (`~/.cache/tingbok/` holds only `ean/`
-  and `skos/`).
 * **Translation warnings** — e.g. "bedding" as animal litter vs. household
   bedding — should be generated at lookup time and written to a separate
   YAML/JSON file on the server.

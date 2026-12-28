@@ -650,6 +650,8 @@ def _requeue_cache(
 ) -> tuple[int, int, int, int]:
     """Make SKOS entries from *sources* cached before *before* due for re-fetching.
 
+    Covers the SKOS cache *cache_dir* and the lookup cache beside it.
+
     Before the fix for Wikidata 429s a failed request could be cached as an
     answer — no labels, no description, "not blocked" — and the cache keeps an
     answer until the refresh loop gets to it.  Entries the loop can re-fetch
@@ -668,7 +670,7 @@ def _requeue_cache(
 
     now = time.time()
     requeued = deleted = dropped = unreadable = 0
-    for cache_path in sorted(cache_dir.glob("*.json")):
+    for cache_path in sorted(skos_service.cache_files(cache_dir)):
         try:
             data: dict = json.loads(cache_path.read_text(encoding="utf-8"))
         except (json.JSONDecodeError, OSError):
@@ -911,7 +913,7 @@ def _build_parser() -> argparse.ArgumentParser:
         "prune-cache",
         help="Delete SKOS cache entries not accessed within the retention window",
         description=(
-            "Scan the SKOS cache directory and delete files whose ``_last_accessed``\n"
+            "Scan the cache directories and delete files whose ``_last_accessed``\n"
             f"timestamp (falling back to ``_cached_at``) is older than {CACHE_MAX_AGE_DAYS} days.\n"
             "Run this periodically (e.g. via a systemd timer or cron job) to prevent\n"
             "unbounded cache growth while keeping recently used entries intact."
@@ -922,7 +924,7 @@ def _build_parser() -> argparse.ArgumentParser:
         "--cache-dir",
         metavar="DIR",
         default=None,
-        help="Cache root directory (default: ~/.cache/tingbok).  Scans DIR/skos/ and DIR/ean/.",
+        help="Cache root directory (default: ~/.cache/tingbok).  Scans DIR/skos/, DIR/lookup/ and DIR/ean/.",
     )
     pc.add_argument(
         "--max-age",
@@ -955,7 +957,7 @@ def _build_parser() -> argparse.ArgumentParser:
         "--cache-dir",
         metavar="DIR",
         default=None,
-        help="Cache root directory (default: $TINGBOK_CACHE_DIR or ~/.cache/tingbok).  Scans DIR/skos/.",
+        help="Cache root directory (default: $TINGBOK_CACHE_DIR or ~/.cache/tingbok).  Scans DIR/skos/ and DIR/lookup/.",
     )
     rq.add_argument(
         "--source",
@@ -1076,7 +1078,7 @@ def main() -> None:
         max_age = args.max_age
         dry_run = args.dry_run
         total = 0
-        for subdir in ("skos", "ean"):
+        for subdir in ("skos", "lookup", "ean"):
             d = cache_dir / subdir
             if d.exists():
                 n = _prune_cache(d, max_age_days=max_age, dry_run=dry_run)

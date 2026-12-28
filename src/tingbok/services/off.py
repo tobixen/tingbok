@@ -222,12 +222,13 @@ def lookup_concept(
         _is_in_not_found_cache,
         _load_from_cache,
         _save_to_cache,
+        lookup_cache_dir,
     )
 
     cache_key = f"concept:off:{lang}:{label.lower()}"
 
     if cache_dir is not None:
-        cache_path = _get_cache_path(cache_dir, cache_key)
+        cache_path = _get_cache_path(lookup_cache_dir(cache_dir), cache_key)
         cached = _load_from_cache(cache_path)
         if cached is not None and cached.get("uri"):
             return cached

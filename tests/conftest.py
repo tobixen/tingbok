@@ -27,6 +27,15 @@ def _no_git_environment(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 @pytest.fixture(autouse=True)
+def _no_real_cache(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Keep the app's caches out of the user's own cache directory."""
+    base = tmp_path / "app-cache"
+    monkeypatch.setattr(app_module, "SKOS_CACHE_DIR", base / "skos")
+    monkeypatch.setattr(app_module, "EAN_CACHE_DIR", base / "ean")
+    monkeypatch.setattr(app_module, "WARNINGS_PATH", base / "lookup-warnings.json")
+
+
+@pytest.fixture(autouse=True)
 def _clear_skos_label_cache():
     """Clear the in-memory reverse label cache between tests to prevent cross-test pollution."""
     app_module._skos_label_cache.clear()

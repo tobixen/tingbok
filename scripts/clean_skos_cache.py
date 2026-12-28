@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Clean up stale/junk entries from the SKOS concept cache.
 
-Scans the SKOS cache directory and removes entries that were cached before
-the current filters were in place:
+Scans the SKOS cache directory, and the lookup cache beside it, and removes
+entries that were cached before the current filters were in place:
 
   - DBpedia list articles  (List_of_* / Lists_of_*)
   - DBpedia disambiguation pages  (*_(disambiguation)*)
@@ -32,7 +32,7 @@ from pathlib import Path
 # Allow running directly from the repo root without an editable install.
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
-from tingbok.services.skos import is_junk_uri
+from tingbok.services.skos import cache_files, is_junk_uri
 
 _TINGBOK_CONF = Path("/etc/tingbok/tingbok.conf")
 
@@ -56,7 +56,7 @@ def _resolve_cache_dir() -> Path:
 
 
 def scan_skos_cache(cache_dir: Path, dry_run: bool) -> tuple[int, int]:
-    """Scan *cache_dir* for junk concept entries.
+    """Scan *cache_dir*, and the lookup cache beside it, for junk concept entries.
 
     Returns ``(deleted, flagged)`` counts.
     """
@@ -67,7 +67,7 @@ def scan_skos_cache(cache_dir: Path, dry_run: bool) -> tuple[int, int]:
         print(f"Cache dir not found: {cache_dir}", file=sys.stderr)
         return 0, 0
 
-    for path in sorted(cache_dir.rglob("*.json")):
+    for path in sorted(cache_files(cache_dir)):
         if path.name.startswith("_"):
             continue
         try:

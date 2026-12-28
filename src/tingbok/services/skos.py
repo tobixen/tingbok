@@ -3,14 +3,21 @@
 Cache format is compatible with inventory-md's skos.py cache so that the
 /var/cache/tingbok/skos/ directory can be pre-seeded from an existing
 inventory-md SKOS cache.
+
+Label lookups (label -> concept) are cached in a ``lookup/`` directory beside
+``skos/``, which keeps what was fetched per URI: labels, descriptions and type
+checks.  The service moves lookups from ``skos/``, where they used to be, at startup.
 """
 
 import hashlib
 import json
 import logging
+import os
 import re
+import shutil
 import threading
 import time
+from collections.abc import Iterator
 from pathlib import Path
 
 import niquests
@@ -555,6 +562,104 @@ def _get_cache_path(cache_dir: Path, key: str) -> Path:
     return cache_dir / f"{safe_key}_{key_hash}.json"
 
 
+#: Directories already warned about as not writable.
+_unwritable_warned: set[Path] = set()
+
+
+def _can_write(directory: Path) -> bool:
+    """Return whether cache files in *directory* can be replaced, warning once when not."""
+    if os.access(directory, os.W_OK | os.X_OK):
+        _unwritable_warned.discard(directory)
+        return True
+    if directory not in _unwritable_warned:
+        _unwritable_warned.add(directory)
+        logger.warning("Cannot write to the cache directory %s; its entries are not refreshed", directory)
+    return False
+
+
+def lookup_cache_dir(cache_dir: Path) -> Path:
+    """Return where label lookups are cached: ``lookup/`` beside a ``skos/`` *cache_dir*.
+
+    That is *cache_dir* itself until the service has made ``lookup/`` (see
+    :func:`move_lookups`), and when only *cache_dir* can be written: nothing
+    would be cached otherwise, and every lookup would go upstream.  A
+    directory with any other name is a cache of its own and holds everything.
+    """
+    if cache_dir.name != "skos":
+        return cache_dir
+    lookup_dir = cache_dir.with_name("lookup")
+    if not os.access(lookup_dir, os.R_OK | os.X_OK):
+        return cache_dir
+    return lookup_dir if not os.access(cache_dir, os.W_OK) or _can_write(lookup_dir) else cache_dir
+
+
+def cache_files(cache_dir: Path) -> Iterator[Path]:
+    """Yield the cache files in use: label lookups from the lookup cache, the rest from *cache_dir*."""
+    lookup_dir = lookup_cache_dir(cache_dir)
+    yield from lookup_dir.glob("*.json")
+    if lookup_dir != cache_dir:
+        for path in cache_dir.glob("*.json"):
+            if path.name != "_not_found.json" and not path.name.startswith("concept_"):
+                yield path
+
+
+def _read_json(path: Path) -> dict:
+    """Return the JSON object in *path*, empty when it is missing or unreadable."""
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return {}
+    except (ValueError, OSError) as e:
+        logger.debug("Cache read failed for %s: %s", path, e)
+        return {}
+
+
+def move_lookups(cache_dir: Path) -> None:
+    """Move the label lookups older releases left in ``skos/`` to ``lookup/``, creating it.
+
+    For the service to run at startup, before anything uses the cache.  Files
+    are renamed unread; only an entry in both places is parsed, to keep the
+    newer one, so it can be interrupted and run again.  An entry that cannot
+    be renamed is copied.
+    """
+    lookup_dir = cache_dir.with_name("lookup")
+    try:
+        if not lookup_dir.exists():
+            lookup_dir.mkdir(parents=True, exist_ok=True)
+            if os.geteuid() == 0 and cache_dir.exists():
+                owner = cache_dir.stat()
+                os.chown(lookup_dir, owner.st_uid, owner.st_gid)
+    except OSError as e:
+        logger.warning("Could not create %s: %s", lookup_dir, e)
+        return
+    if not _can_write(lookup_dir):
+        return
+
+    failures: list[OSError] = []
+    for old in [*cache_dir.glob("concept_*.json"), *cache_dir.glob("_not_found.json")]:
+        new = lookup_dir / old.name
+        try:
+            if not new.exists():
+                shutil.move(old, new)
+            elif old.name == "_not_found.json":
+                entries = _read_json(old).get("entries", {})
+                for key, entry in _read_json(new).get("entries", {}).items():
+                    if entry.get("cached_at", 0) >= entries.get(key, {}).get("cached_at", 0):
+                        entries[key] = entry
+                _write_cache_file(new, {"entries": entries})
+                old.unlink()
+            elif _read_json(old).get("_cached_at", 0) > _read_json(new).get("_cached_at", 0):
+                shutil.move(old, new)
+            else:
+                old.unlink()
+        except FileNotFoundError:
+            pass  # another process starting up has just moved it
+        except OSError as e:
+            failures.append(e)
+    if failures:
+        logger.warning("Could not move %d entries to %s, the first: %s", len(failures), lookup_dir, failures[0])
+
+
 def _write_cache_file(cache_path: Path, data: dict) -> None:
     """Replace *cache_path* with *data* as JSON.
 
@@ -567,7 +672,7 @@ def _write_cache_file(cache_path: Path, data: dict) -> None:
 
 
 def _get_not_found_cache_path(cache_dir: Path) -> Path:
-    return cache_dir / "_not_found.json"
+    return lookup_cache_dir(cache_dir) / "_not_found.json"
 
 
 #: How stale ``_last_accessed`` may get before a cache hit re-stamps it.
@@ -585,8 +690,6 @@ def _load_from_cache(cache_path: Path, ttl: int = CACHE_TTL_SECONDS) -> dict | N
     recently-used entries from abandoned ones — at most once a day, since
     pruning works in months and a stamp rewrites the whole file.
     """
-    if not cache_path.exists():
-        return None
     try:
         with open(cache_path, encoding="utf-8") as f:
             data: dict = json.load(f)
@@ -598,6 +701,8 @@ def _load_from_cache(cache_path: Path, ttl: int = CACHE_TTL_SECONDS) -> dict | N
             except OSError as e:
                 logger.debug("Cache access-stamp failed for %s: %s", cache_path, e)
         return data
+    except FileNotFoundError:
+        return None
     except (json.JSONDecodeError, OSError) as e:
         logger.debug("Cache read failed for %s: %s", cache_path, e)
         return None
@@ -683,7 +788,9 @@ def _infer_cache_key(cache_path: Path, data: dict) -> str | None:
 
 
 def _find_oldest_cache_entry(cache_dir: Path) -> tuple[Path, float] | None:
-    """Return ``(path, timestamp)`` of the least-recently-*refreshed* cache file in *cache_dir*.
+    """Return ``(path, timestamp)`` of the least-recently-*refreshed* cache file.
+
+    Both *cache_dir* and the lookup cache beside it are scanned.
 
     The timestamp is ``_cached_at`` — the time the entry was last fetched from upstream.
     ``_last_accessed`` is intentionally ignored here: it tracks user access for LRU
@@ -691,7 +798,8 @@ def _find_oldest_cache_entry(cache_dir: Path) -> tuple[Path, float] | None:
     entry forever (because ``_last_accessed`` is preserved across background refreshes
     while ``_cached_at`` is updated, so the refreshed entry would always look "oldest").
 
-    ``_not_found.json`` is skipped (it is a compound index, not a single entry).
+    ``_not_found.json`` is skipped (it is a compound index, not a single entry),
+    and so is what cannot be written: refreshing it would fail each time.
 
     Entries with a ``_cache_key`` are always eligible.  Legacy entries that lack
     ``_cache_key`` are included when :func:`_infer_cache_key` can reconstruct their key
@@ -706,8 +814,8 @@ def _find_oldest_cache_entry(cache_dir: Path) -> tuple[Path, float] | None:
     oldest_ts: float = float("inf")
     now = time.time()
 
-    for cache_path in cache_dir.glob("*.json"):
-        if cache_path.name == "_not_found.json":
+    for cache_path in cache_files(cache_dir):
+        if cache_path.name == "_not_found.json" or not _can_write(cache_path.parent):
             continue
         try:
             with open(cache_path, encoding="utf-8") as f:
@@ -739,8 +847,10 @@ def _refresh_entry(cache_path: Path, cache_dir: Path) -> bool:
     clock is not reset by the background refresh.
 
     Returns ``True`` on success, ``False`` when the entry cannot be refreshed
-    (missing key, unknown type, upstream error, etc.).
+    (not writable, missing key, unknown type, upstream error, etc.).
     """
+    if not _can_write(cache_path.parent):
+        return False
     try:
         with open(cache_path, encoding="utf-8") as f:
             data: dict = json.load(f)
@@ -869,10 +979,8 @@ async def cache_refresh_loop(
     the task refreshes immediately and loops without sleeping.
 
     Args:
-        cache_dir:       Root cache directory.  Both ``skos/`` and ``ean/``
-                         subdirectories are scanned for the oldest entry; only
-                         SKOS entries (those with a ``_cache_key``) can be
-                         re-fetched automatically.
+        cache_dir:       The SKOS cache directory.  It and the ``lookup/``
+                         directory beside it are scanned for the oldest entry.
         max_age_seconds: Target freshness window (default: ``CACHE_TTL_SECONDS``).
         divisor:         Controls refresh aggressiveness.  Higher values mean
                          longer sleeps and less frequent refreshes (default: 100).
@@ -928,20 +1036,11 @@ def _is_in_not_found_cache(cache_dir: Path, key: str, ttl: int = CACHE_TTL_SECON
     Transient entries (timeouts/connection errors) use ``TRANSIENT_TTL_SECONDS``
     regardless of the *ttl* argument.
     """
-    cache_path = _get_not_found_cache_path(cache_dir)
-    if not cache_path.exists():
+    entry = _read_json(_get_not_found_cache_path(cache_dir)).get("entries", {}).get(key)
+    if entry is None:
         return False
-    try:
-        with open(cache_path, encoding="utf-8") as f:
-            data: dict = json.load(f)
-        entry = data.get("entries", {}).get(key)
-        if entry is None:
-            return False
-        effective_ttl = TRANSIENT_TTL_SECONDS if entry.get("transient") else ttl
-        return time.time() - entry.get("cached_at", 0) <= effective_ttl
-    except (json.JSONDecodeError, OSError) as e:
-        logger.debug("Not-found cache read failed: %s", e)
-        return False
+    effective_ttl = TRANSIENT_TTL_SECONDS if entry.get("transient") else ttl
+    return time.time() - entry.get("cached_at", 0) <= effective_ttl
 
 
 def _add_to_not_found_cache(cache_dir: Path, key: str, *, transient: bool = False) -> None:
@@ -953,19 +1052,13 @@ def _add_to_not_found_cache(cache_dir: Path, key: str, *, transient: bool = Fals
             normal 60-day TTL.
     """
     cache_path = _get_not_found_cache_path(cache_dir)
-    data: dict = {"entries": {}}
-    if cache_path.exists():
-        try:
-            with open(cache_path, encoding="utf-8") as f:
-                data = json.load(f)
-        except (json.JSONDecodeError, OSError):
-            data = {"entries": {}}
+    data = _read_json(cache_path)
     entry: dict = {"cached_at": time.time()}
     if transient:
         entry["transient"] = True
     data.setdefault("entries", {})[key] = entry
     try:
-        cache_dir.mkdir(parents=True, exist_ok=True)
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
         _write_cache_file(cache_path, data)
     except OSError as e:
         logger.warning("Not-found cache write failed: %s", e)
@@ -1011,7 +1104,7 @@ def lookup_concept(label: str, lang: str, source: str, cache_dir: Path) -> dict 
         cache_dir: Path to the SKOS cache directory.
     """
     cache_key = f"concept:{source}:{lang}:{label.lower()}"
-    cache_path = _get_cache_path(cache_dir, cache_key)
+    cache_path = _get_cache_path(lookup_cache_dir(cache_dir), cache_key)
 
     cached = _load_from_cache(cache_path)
     if cached is not None and cached.get("uri"):
@@ -1433,7 +1526,7 @@ def _get_wikidata_description(uri: str, lang: str) -> str | None:
 
 
 def cache_stats(cache_dir: Path) -> dict[str, int | str]:
-    """Return statistics about the SKOS cache.
+    """Return statistics about the SKOS cache and the lookup cache beside it.
 
     Args:
         cache_dir: Path to the SKOS cache directory.
@@ -1442,27 +1535,17 @@ def cache_stats(cache_dir: Path) -> dict[str, int | str]:
         Dict with ``concept_count``, ``labels_count``, ``not_found_count``,
         and ``cache_dir`` entries.
     """
-    if not cache_dir.exists():
-        return {
-            "concept_count": 0,
-            "labels_count": 0,
-            "not_found_count": 0,
-            "cache_dir": str(cache_dir),
-        }
-
     concept_count = 0
     labels_count = 0
     not_found_count = 0
 
-    not_found_path = _get_not_found_cache_path(cache_dir)
-
-    for cache_file in cache_dir.glob("*.json"):
-        if cache_file == not_found_path:
+    for cache_file in cache_files(cache_dir):
+        if cache_file.name == "_not_found.json":
             # Count not-found entries inside the consolidated file
             try:
                 with open(cache_file, encoding="utf-8") as f:
                     data = json.load(f)
-                not_found_count = len(data.get("entries", {}))
+                not_found_count += len(data.get("entries", {}))
             except (json.JSONDecodeError, OSError):
                 pass
             continue

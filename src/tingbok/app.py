@@ -552,6 +552,7 @@ async def lifespan(app: FastAPI):  # noqa: ARG001
     global _vocab_uri_index  # noqa: PLW0603
     _vocab_uri_index = _build_vocab_uri_index(vocabulary)
     ean_observations = ean_service.load_ean_observations(EAN_OBSERVATIONS_PATH)
+    skos_service.move_lookups(SKOS_CACHE_DIR)
     skos_service.load_agrovoc_background(SKOS_CACHE_DIR)
     global _startup_time  # noqa: PLW0603
     _startup_time = time.time()
@@ -877,12 +878,15 @@ async def health(request: Request):
             "vocabulary": str(VOCABULARY_PATH),
             "ean_db": str(EAN_OBSERVATIONS_PATH),
             "skos_cache": str(SKOS_CACHE_DIR),
+            "lookup_cache": str(skos_service.lookup_cache_dir(SKOS_CACHE_DIR)),
             "ean_cache": str(EAN_CACHE_DIR),
             "module": str(Path(__file__)),
             "executable": sys.executable,
             **({"data_dir": str(_DATA_BASE)} if _DATA_BASE else {}),
         }
-        result.cache_oldest_entry_age_days = _oldest_cache_entry_age_days(SKOS_CACHE_DIR, EAN_CACHE_DIR)
+        result.cache_oldest_entry_age_days = _oldest_cache_entry_age_days(
+            SKOS_CACHE_DIR, SKOS_CACHE_DIR.with_name("lookup"), EAN_CACHE_DIR
+        )
         if skos_service._next_refresh_at is not None:
             result.cache_next_refresh_in_seconds = max(0.0, skos_service._next_refresh_at - time.time())
     return result

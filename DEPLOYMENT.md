@@ -32,9 +32,17 @@ ssh broxbox06.rl-tobias.c.bitbit.net sudo systemctl start tingbok-update
 ```
 /opt/tingbok/repo/   — git clone of github.com/tobixen/tingbok (branch: main)
 /opt/tingbok/venv/   — Python virtualenv, editable install of the repo
-/var/cache/tingbok/  — SKOS cache, EAN lookups, GPT taxonomy cache
+/var/cache/tingbok/  — caches, one directory each:
+    lookup/  — label lookups (label → concept), from every source
+    skos/    — what was fetched per source URI (labels, descriptions), and the AGROVOC dump
+    ean/     — EAN lookups
+    gpt/     — Google Product Taxonomy
 /etc/tingbok/deploy_key  — SSH private key for git push-back (secret, not in Nix store)
 ```
+
+The service moves label lookups from `skos/`, where older versions kept them, to `lookup/` at
+startup.  Before rolling back to such a version, stop the service and move `lookup/*.json`
+back to `skos/`, except `_not_found.json`, or everything moved is fetched again.
 
 ## Git push-back
 
