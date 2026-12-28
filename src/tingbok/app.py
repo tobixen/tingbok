@@ -26,6 +26,7 @@ from fastmcp.server.providers.openapi import MCPType, RouteMap
 
 from tingbok import __version__
 from tingbok.fileutil import dump_yaml_atomically
+from tingbok.lookup_warnings import record_lookup_warning
 from tingbok.models import (
     AncestorsResponse,
     HealthResponse,
@@ -1475,31 +1476,6 @@ def _best_vocabulary_anchored_path(paths: list[str], vocab: dict) -> str:
     return max(paths, key=_score)
 
 
-def _record_lookup_warning(label: str, source_roots: dict[str, str], source_paths: dict[str, list[str]]) -> None:
-    """Write a source-conflict warning for *label* to ``WARNINGS_PATH``.
-
-    Called when two or more sources return hierarchy paths whose top-level root
-    differs (e.g. AGROVOC says ``livestock/bedding`` while DBpedia says
-    ``household/bedding``), which indicates a likely semantic mismatch.
-    """
-    try:
-        data: dict = {}
-        if WARNINGS_PATH.exists():
-            try:
-                data = json.loads(WARNINGS_PATH.read_text(encoding="utf-8"))
-            except Exception:  # noqa: BLE001
-                pass
-        data[label] = {
-            "roots_per_source": source_roots,
-            "paths_per_source": source_paths,
-            "last_seen": time.strftime("%Y-%m-%d"),
-        }
-        WARNINGS_PATH.parent.mkdir(parents=True, exist_ok=True)
-        WARNINGS_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-    except Exception as exc:  # noqa: BLE001
-        logger.warning("Failed to write lookup warning for %r: %s", label, exc)
-
-
 @app.get("/api/sources", response_model=SourcesResponse)
 async def get_sources() -> SourcesResponse:
     """Return every category source tingbok knows about.
@@ -2249,7 +2225,7 @@ async def lookup_concept(
             warn_roots[src] = src_paths[0].split("/")[0]
             warn_paths[src] = src_paths
     if len(set(warn_roots.values())) > 1:
-        _record_lookup_warning(label, warn_roots, warn_paths)
+        await asyncio.to_thread(record_lookup_warning, WARNINGS_PATH, label, lang, warn_roots, warn_paths)
 
     # Paths under an inventory root (or cut at a vocabulary bridge), plus GPT's
     rel_paths, rel_uri_map = _relevant_skos(all_paths, combined_uri_map)

@@ -37,6 +37,8 @@ ssh broxbox06.rl-tobias.c.bitbit.net sudo systemctl start tingbok-update
     skos/    — what was fetched per source URI (labels, descriptions), and the AGROVOC dump
     ean/     — EAN lookups
     gpt/     — Google Product Taxonomy
+    lookup-warnings.json  — labels the sources place under different roots; candidates for
+                            `excluded_sources` in vocabulary.yaml
 /etc/tingbok/deploy_key  — SSH private key for git push-back (secret, not in Nix store)
 ```
 

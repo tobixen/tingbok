@@ -185,12 +185,6 @@ as children.
 * **Rate limiting** should be built in.  niquests ships something usable —
   see `Retry` in `niquests.packages.urllib3.util`.
 
-## Caching and warnings *(from inventory-md)*
-
-* **Translation warnings** — e.g. "bedding" as animal litter vs. household
-  bedding — should be generated at lookup time and written to a separate
-  YAML/JSON file on the server.
-
 ## Google Product Taxonomy: compare against the vocabulary *(from inventory-md)*
 
 GPT is fully implemented — `gpt.py`, the `gpt:{id}` URI scheme,
