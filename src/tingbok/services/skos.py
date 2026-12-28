@@ -1093,6 +1093,22 @@ def _is_in_not_found_cache(cache_dir: Path, key: str, ttl: int = CACHE_TTL_SECON
     return time.time() - entry.get("cached_at", 0) <= effective_ttl
 
 
+def lookup_failed_recently(label: str, lang: str, source: str, cache_dir: Path) -> bool:
+    """Did the last :func:`lookup_concept` for this fail, rather than find nothing?
+
+    True for as long as the failure stands in for an answer
+    (``TRANSIENT_TTL_SECONDS``): until then ``lookup_concept`` returns ``None``
+    without asking *source* again.
+    """
+    key = _concept_cache_key(label, lang, source)
+    entry = _read_json(_get_not_found_cache_path(cache_dir)).get("entries", {}).get(key) or {}
+    return bool(entry.get("transient")) and _is_in_not_found_cache(cache_dir, key)
+
+
+def _concept_cache_key(label: str, lang: str, source: str) -> str:
+    return f"concept:{source}:{lang}:{label.lower()}"
+
+
 def _add_to_not_found_cache(cache_dir: Path, key: str, *, transient: bool = False) -> None:
     """Add *key* to the consolidated not-found cache file.
 
@@ -1156,7 +1172,7 @@ def lookup_concept(label: str, lang: str, source: str, cache_dir: Path) -> dict 
         source:    Taxonomy source: ``"agrovoc"``, ``"dbpedia"``, or ``"wikidata"``.
         cache_dir: Path to the SKOS cache directory.
     """
-    cache_key = f"concept:{source}:{lang}:{label.lower()}"
+    cache_key = _concept_cache_key(label, lang, source)
     cache_path = _get_cache_path(lookup_cache_dir(cache_dir), cache_key)
 
     cached = _load_from_cache(cache_path)

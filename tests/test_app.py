@@ -1670,6 +1670,71 @@ async def test_lookup_not_found_returns_404(client):
 
 
 @pytest.mark.anyio
+@pytest.mark.parametrize("label", ["electrical connectors/no-such-splice", "food/no-such-spice"])
+async def test_lookup_of_a_path_never_leaves_the_vocabulary(client, label):
+    """A category path the vocabulary lacks is a 404, with no source asked about it."""
+    with (
+        patch("tingbok.app.skos_service.lookup_concept") as skos,
+        patch("tingbok.app.gpt_service.lookup_concept") as gpt,
+        patch("tingbok.app.off_service.lookup_concept") as off,
+    ):
+        response = await client.get(f"/api/lookup/{label}")
+    assert response.status_code == 404
+    for source in (skos, gpt, off):
+        source.assert_not_called()
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize(("failing", "status"), [(("agrovoc", "dbpedia", "wikidata"), 503), (("agrovoc",), 404)])
+async def test_lookup_with_every_source_failing_is_not_a_404(client, tmp_path, monkeypatch, failing, status):
+    """Clients cache a 404 as an absence; an outage is none, however often it is asked about."""
+    monkeypatch.setattr("tingbok.app.SKOS_CACHE_DIR", tmp_path / "skos")
+    with (
+        patch(
+            "tingbok.services.skos._upstream_lookup",
+            side_effect=lambda label, lang, source, cache_dir: (None, source in failing),
+        ),
+        patch("tingbok.app.gpt_service.lookup_concept", return_value=None),
+        patch("tingbok.app.off_service.lookup_concept", return_value=None),
+    ):
+        answers = [(await client.get("/api/lookup/xyzzy_nonexistent_label")).status_code for _ in range(2)]
+    assert answers == [status, status]
+
+
+@pytest.mark.anyio
+async def test_lookup_outage_is_not_hidden_by_a_local_agrovoc(client, tmp_path, monkeypatch):
+    """AGROVOC's local dump answers without a network; that says nothing about the others."""
+    monkeypatch.setattr("tingbok.app.SKOS_CACHE_DIR", tmp_path / "skos")
+    with (
+        patch(
+            "tingbok.services.skos._upstream_lookup",
+            side_effect=lambda label, lang, source, cache_dir: (None, source != "agrovoc"),
+        ),
+        patch("tingbok.app.skos_service.get_agrovoc_store", return_value=object()),
+        patch("tingbok.app.gpt_service.lookup_concept", return_value=None),
+        patch("tingbok.app.off_service.lookup_concept", return_value=None),
+    ):
+        response = await client.get("/api/lookup/xyzzy_nonexistent_label")
+    assert response.status_code == 503
+
+
+@pytest.mark.anyio
+async def test_lookup_outage_in_the_fallback_language_is_not_a_404(client, tmp_path, monkeypatch):
+    """Nothing under the Norwegian word, and no answer for the English one."""
+    monkeypatch.setattr("tingbok.app.SKOS_CACHE_DIR", tmp_path / "skos")
+    with (
+        patch(
+            "tingbok.services.skos._upstream_lookup",
+            side_effect=lambda label, lang, source, cache_dir: (None, lang == "en"),
+        ),
+        patch("tingbok.app.gpt_service.lookup_concept", return_value=None),
+        patch("tingbok.app.off_service.lookup_concept", return_value=None),
+    ):
+        response = await client.get("/api/lookup/xyzzy_nonexistent_label", params={"lang": "nb"})
+    assert response.status_code == 503
+
+
+@pytest.mark.anyio
 async def test_lookup_prefers_vocabulary_anchored_path(client):
     """When AGROVOC returns multiple paths, the id is still the slug.
 

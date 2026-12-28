@@ -11,6 +11,7 @@ import subprocess
 import sys
 import threading
 import time
+from collections.abc import Iterable
 from contextlib import asynccontextmanager
 from datetime import datetime
 from pathlib import Path
@@ -2203,6 +2204,19 @@ async def _fetch_one_skos_source(
         return None, [], [], {}
 
 
+def _all_remote_sources_failed(lookup_label: str, lang: str, sources: Iterable[str]) -> bool:
+    """Did every source asked over the network fail, in *lang* or a fallback language?"""
+    local = {"agrovoc"} if skos_service.get_agrovoc_store(SKOS_CACHE_DIR) is not None else set()
+    return all(
+        any(
+            skos_service.lookup_failed_recently(lookup_label, lg, source, SKOS_CACHE_DIR)
+            for lg in [lang, *_fallback_langs(lang)]
+        )
+        for source in sources
+        if source not in local
+    )
+
+
 @app.get("/api/lookup/{label:path}")
 async def lookup_concept(
     label: str,
@@ -2216,8 +2230,14 @@ async def lookup_concept(
        altLabels, descriptions and source URIs from all sources (plus GPT and Open
        Food Facts), and derive the canonical concept ID from the hierarchy path.
        ``broader`` comes from the Open Food Facts taxonomy when its parents lead
-       into the vocabulary, otherwise from the SKOS paths.  Returns 404 only when no
-       source finds the label.
+       into the vocabulary, otherwise from the SKOS paths.  Returns 404 when no
+       source finds the label, and 503 when all the sources asked over the
+       network failed and the local ones do not know it either: a client may
+       cache a 404 as "no such concept".
+
+    A label with a slash in it is taken for a category path, which no external
+    source has: it is answered from the vocabulary only, and is otherwise a 404
+    (as "AC/DC" is, too).
     """
     from fastapi import HTTPException
 
@@ -2225,6 +2245,8 @@ async def lookup_concept(
     vocab_hit = _lookup_in_vocabulary(label, lang)
     if vocab_hit is not None:
         return vocab_hit
+    if "/" in label:
+        raise HTTPException(status_code=404, detail=f"Category path '{label}' not found in the vocabulary")
 
     # 3. Query all SKOS sources in parallel, merge results
     skos_sources = skos_lookup_sources()
@@ -2322,6 +2344,8 @@ async def lookup_concept(
                     existing.append(alt)
 
     if not source_uris and not all_paths:
+        if _all_remote_sources_failed(lookup_label, lang, skos_sources):
+            raise HTTPException(status_code=503, detail=f"No source could be asked about '{label}'; try again later")
         raise HTTPException(status_code=404, detail=f"Concept '{label}' not found in vocabulary or SKOS sources")
 
     # Detect semantic conflicts: if two or more sources found paths but under different
