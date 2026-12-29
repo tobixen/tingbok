@@ -18,6 +18,7 @@ and this project should adhere to [Semantic Versioning](https://semver.org/spec/
 - **The README documents the MCP endpoint** at `/mcp`: how to add it to a client, which endpoints are left out, and that the tool names are not a stable interface.
 
 ### Changed
+- **Python 3.11 or newer is required** — Python 3.10 is end-of-life, and `fastmcp-slim` no longer supports it.
 - **Label lookups are cached in a `lookup/` directory of their own**, beside `skos/` and `ean/`, so they are easier to inspect; `skos/` keeps what is fetched per source URI. The service moves what is already in `skos/` once, at startup, so nothing is fetched again; until then the commands find it in the old place. `prune-cache` and `requeue-cache` cover both directories, and `/health` shows the new path to localhost clients.
 - **Depends on `fastmcp-slim[server]` instead of `fastmcp`** — `fastmcp` is only `fastmcp-slim[client,server]`, and tingbok is not an MCP client, so a clean install now leaves out `fastmcp`, `email-validator` and `dnspython` (71 packages instead of 74, tingbok included). An existing install with `fastmcp` 4.2.10 or later already satisfies the new requirement; an older one gets `fastmcp-slim` upgraded.
 

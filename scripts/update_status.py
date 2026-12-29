@@ -35,9 +35,7 @@ MAX_ERROR_CHARS = 1000
 
 
 def _now() -> str:
-    # .astimezone() rather than datetime.UTC: the offset makes the stamp
-    # unambiguous either way, and UTC needs 3.11 while the project still
-    # claims 3.10.
+    # Local time; .astimezone() adds the offset, which makes it unambiguous.
     return datetime.now().astimezone().isoformat(timespec="seconds")
 
 
