@@ -11,7 +11,7 @@ import subprocess
 import sys
 import threading
 import time
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from contextlib import asynccontextmanager
 from datetime import datetime
 from pathlib import Path
@@ -27,7 +27,7 @@ from fastmcp.server.providers.openapi import MCPType, RouteMap
 
 from tingbok import __version__
 from tingbok.fileutil import dump_yaml_atomically
-from tingbok.lookup_warnings import record_lookup_warning
+from tingbok.lookup_warnings import record_lookup_warnings
 from tingbok.models import (
     AncestorsResponse,
     HealthResponse,
@@ -1956,6 +1956,26 @@ def _collect_with_ancestors(
             result[ancestor_id] = _vocabulary_concept_from_data(ancestor_id, vocabulary[ancestor_id])
 
 
+async def _note_source_conflicts(
+    lang: str, skos_sources: Sequence[str], results_by_label: dict[str, Sequence[tuple]]
+) -> None:
+    """Record a warning for each label the sources place under different top-level roots.
+
+    It tells the operator where the vocabulary may need ``excluded_sources``.
+    The results are those of :func:`_fetch_one_skos_source`, one per source.
+    Labels that are category paths are left out: the sources only have fuzzy
+    hits for those.
+    """
+    conflicts = {}
+    for label, results in results_by_label.items():
+        paths = {src: src_paths for src, (_, src_paths, _, _) in zip(skos_sources, results, strict=False) if src_paths}
+        roots = {src: src_paths[0].split("/")[0] for src, src_paths in paths.items()}
+        if "/" not in label and len(set(roots.values())) > 1:
+            conflicts[label] = (roots, paths)
+    if conflicts:
+        await asyncio.to_thread(record_lookup_warnings, WARNINGS_PATH, lang, conflicts)
+
+
 @app.post("/api/vocabulary/resolve", response_model=VocabularyResolveResponse)
 async def resolve_vocabulary(request: VocabularyResolveRequest) -> VocabularyResolveResponse:
     """Resolve a list of category labels to a tailored vocabulary.
@@ -2001,6 +2021,7 @@ async def resolve_vocabulary(request: VocabularyResolveRequest) -> VocabularyRes
         return label, per_source, uri_map, off_result
 
     skos_fetches = await asyncio.gather(*(_fetch_all_sources(lbl) for lbl in skos_labels))
+    await _note_source_conflicts(lang, skos_sources, {label: per_source for label, per_source, _, _ in skos_fetches})
     # GPT is a local taxonomy file too, so it is consulted offline as well.
     gpt_hits = await asyncio.gather(
         *(asyncio.to_thread(_lookup_gpt_path, lbl.replace("_", " ").replace("-", " "), lang) for lbl in skos_labels)
@@ -2348,16 +2369,7 @@ async def lookup_concept(
             raise HTTPException(status_code=503, detail=f"No source could be asked about '{label}'; try again later")
         raise HTTPException(status_code=404, detail=f"Concept '{label}' not found in vocabulary or SKOS sources")
 
-    # Detect semantic conflicts: if two or more sources found paths but under different
-    # top-level roots, record a warning so the operator can add excluded_sources entries.
-    warn_roots: dict[str, str] = {}
-    warn_paths: dict[str, list[str]] = {}
-    for src, (_, src_paths, _, _) in zip(skos_sources, results, strict=False):
-        if src_paths:
-            warn_roots[src] = src_paths[0].split("/")[0]
-            warn_paths[src] = src_paths
-    if len(set(warn_roots.values())) > 1:
-        await asyncio.to_thread(record_lookup_warning, WARNINGS_PATH, label, lang, warn_roots, warn_paths)
+    await _note_source_conflicts(lang, skos_sources, {label: results})
 
     # Paths under an inventory root (or cut at a vocabulary bridge), plus GPT's
     rel_paths, rel_uri_map = _relevant_skos(all_paths, combined_uri_map)

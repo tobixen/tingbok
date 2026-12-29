@@ -43,32 +43,39 @@ def _load(path: Path) -> dict[str, dict]:
     return {label: entry for label, entry in data.items() if isinstance(entry, dict)}
 
 
-def record_lookup_warning(
-    path: Path, label: str, lang: str, source_roots: dict[str, str], source_paths: dict[str, list[str]]
+def record_lookup_warnings(
+    path: Path, lang: str, conflicts: dict[str, tuple[dict[str, str], dict[str, list[str]]]]
 ) -> None:
-    """Note in the JSON file *path* that the sources disagree about *label*.
+    """Note in the JSON file *path* that the sources disagree about some labels.
 
-    There is one entry per label, the latest.  Never raises: a lookup must not
-    fail over this.  Blocks on disk, so call it in a thread from async code.
+    *conflicts* gives the root and the hierarchy paths per source for each
+    label.  The file has one entry per label, the latest, and is written once
+    for all of them.  Never raises: a lookup must not fail over this.  Blocks
+    on disk, so call it in a thread from async code.
     """
-    entry = {
-        "lang": lang,
-        "roots_per_source": source_roots,
-        "paths_per_source": {source: paths[:MAX_PATHS_PER_SOURCE] for source, paths in source_paths.items()},
-        "last_seen": time.strftime("%Y-%m-%d"),
+    entries = {
+        label: {
+            "lang": lang,
+            "roots_per_source": roots,
+            "paths_per_source": {source: found[:MAX_PATHS_PER_SOURCE] for source, found in paths.items()},
+            "last_seen": time.strftime("%Y-%m-%d"),
+        }
+        for label, (roots, paths) in conflicts.items()
     }
     try:
         with _lock:
             data = _load(path)
-            if data.get(label) == entry:
+            changed = {label: entry for label, entry in entries.items() if data.get(label) != entry}
+            if not changed:
                 return
-            # Last in the file, so that entries from the same day stay in order
-            data.pop(label, None)
-            data[label] = entry
+            for label, entry in changed.items():
+                # Last in the file, so that entries from the same day stay in order
+                data.pop(label, None)
+                data[label] = entry
             if len(data) > MAX_WARNINGS:
                 by_age = sorted(data.items(), key=lambda item: str(item[1].get("last_seen", "")))
                 data = dict(by_age[-MAX_WARNINGS:])
             path.parent.mkdir(parents=True, exist_ok=True)
             write_atomically(path, json.dumps(data, ensure_ascii=False, indent=2), durable=False)
     except Exception as exc:  # noqa: BLE001
-        logger.warning("Failed to write lookup warning for %r: %s", label, exc)
+        logger.warning("Failed to write lookup warnings for %s: %s", ", ".join(map(repr, conflicts)), exc)

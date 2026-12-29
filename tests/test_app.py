@@ -1892,6 +1892,49 @@ async def test_lookup_records_warning_on_source_root_conflict(client, tmp_path):
 
 
 @pytest.mark.anyio
+@pytest.mark.parametrize("agree", [False, True])
+async def test_resolve_writes_warning_on_semantic_conflict(client, tmp_path, agree):
+    """Clients mostly use resolve, so a conflict seen there must be noted too."""
+    import json
+    from unittest.mock import patch
+
+    import tingbok.app as _app
+    from tingbok.fileutil import write_atomically
+
+    warnings_path = tmp_path / "lookup-warnings.json"
+    roots = {"agrovoc": "livestock", "dbpedia": "livestock" if agree else "household"}
+
+    def fake_lookup(label, lang, source, cache_dir):
+        return {"uri": f"http://example.com/{source}/{label}", "prefLabel": "Bedding", "source": "test"}
+
+    def fake_paths(label, lang, source, cache_dir):
+        return ([f"{roots[source]}/pool_blanket_xyzzy"], True, {}) if source in roots else ([], False, {})
+
+    with (
+        patch("tingbok.app.skos_service.lookup_concept", side_effect=fake_lookup),
+        patch("tingbok.app.skos_service.build_hierarchy_paths", side_effect=fake_paths),
+        patch("tingbok.app.skos_service.get_labels", return_value={}),
+        patch("tingbok.app.skos_service.get_alt_labels", return_value={}),
+        patch("tingbok.app.skos_service.get_description", return_value=None),
+        patch.object(_app, "WARNINGS_PATH", warnings_path),
+    ):
+        with patch("tingbok.lookup_warnings.write_atomically", wraps=write_atomically) as write:
+            labels = ["pool_blanket_xyzzy", "mare_blanket_xyzzy", "bedding/pool_blanket_xyzzy", "food"]
+            response = await client.post("/api/vocabulary/resolve", json={"labels": labels, "lang": "en"})
+
+    assert response.status_code == 200
+    # One write for the whole batch, which may be a complete inventory
+    assert write.call_count == (0 if agree else 1)
+    if agree:
+        assert not warnings_path.exists()
+    else:
+        data = json.loads(warnings_path.read_text())
+        # Not the path: the sources' fuzzy hits on one say little
+        assert list(data) == ["pool_blanket_xyzzy", "mare_blanket_xyzzy"]
+        assert data["pool_blanket_xyzzy"]["roots_per_source"] == roots
+
+
+@pytest.mark.anyio
 async def test_lookup_no_warning_when_sources_agree(client, tmp_path):
     """When all sources return paths under the same root, no warning is written."""
     from unittest.mock import patch

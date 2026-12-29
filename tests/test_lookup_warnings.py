@@ -9,7 +9,7 @@ import pytest
 
 import tingbok.app as app_module
 from tingbok import lookup_warnings
-from tingbok.lookup_warnings import record_lookup_warning
+from tingbok.lookup_warnings import record_lookup_warnings
 
 ROOTS = {"agrovoc": "livestock", "dbpedia": "household"}
 PATHS = {"agrovoc": ["livestock/bedding"], "dbpedia": ["household/bedding"]}
@@ -17,6 +17,10 @@ PATHS = {"agrovoc": ["livestock/bedding"], "dbpedia": ["household/bedding"]}
 
 def _read(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def record_lookup_warning(path, label, lang, roots, paths):
+    record_lookup_warnings(path, lang, {label: (roots, paths)})
 
 
 def test_repeated_warning_is_one_entry_and_one_write(tmp_path):
