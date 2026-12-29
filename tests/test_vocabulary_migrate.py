@@ -555,6 +555,9 @@ def test_a_failing_git_status_is_logged(
         (git_data_dir / ".git" / "index").write_text("junk, and long enough to be read as an index")
     elif trouble == "other owner":
         monkeypatch.setenv("GIT_TEST_ASSUME_DIFFERENT_OWNER", "1")
+        # GitHub's runners trust every directory (safe.directory = *).
+        monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+        monkeypatch.setenv("GIT_CONFIG_GLOBAL", os.devnull)
     else:
         (git_data_dir / ".git" / "HEAD").unlink()
 
