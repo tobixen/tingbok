@@ -892,7 +892,7 @@
   },
   "3800085106942": {
     "categories": [
-      "tool-scissors"
+      "scissors"
     ],
     "name": "JIP office scissors 25.5 cm",
     "prices": [
@@ -1062,7 +1062,7 @@
   },
   "3800112205044": {
     "categories": [
-      "powdered_sugar"
+      "powdered-sugar"
     ],
     "name": "Пудра захар",
     "quantity": "500 г"
@@ -1235,7 +1235,7 @@
   },
   "3800162533609": {
     "categories": [
-      "mosquito_coil"
+      "mosquito-coil"
     ],
     "name": "Спирали против комари Агива Про",
     "prices": [
@@ -1351,7 +1351,7 @@
   },
   "3800206372485": {
     "categories": [
-      "olive_oil"
+      "olive-oil"
     ],
     "name": "Зехтин Peristera Extra Virgin 1л (бутилирано от Булмед 2002)",
     "prices": [
@@ -2354,13 +2354,13 @@
   },
   "4004764390564": {
     "categories": [
-      "permanent_marker"
+      "permanent-marker"
     ],
     "name": "edding permanent marker (black, 1.5-3mm,"
   },
   "4004764390571": {
     "categories": [
-      "permanent_marker"
+      "permanent-marker"
     ],
     "name": "edding 300 permanent marker (red, 1.5-3mm, refillable,"
   },
@@ -2408,7 +2408,7 @@
   },
   "4006825618341": {
     "categories": [
-      "power-tool"
+      "tools/power"
     ],
     "name": "Einhell Te-rs 18 Li Solo Power X-change Cordless Random Orbital Sander, 18 V,",
     "prices": [
@@ -2444,7 +2444,7 @@
   },
   "4006825627244": {
     "categories": [
-      "air_compressor"
+      "compressor"
     ],
     "name": "Einhell PRESSITO hybrid compressor 18V/230V (хибриден компресор)",
     "prices": [
@@ -2497,7 +2497,7 @@
   },
   "4008033481595": {
     "categories": [
-      "tool-scissors"
+      "scissors"
     ],
     "name": "НОЖИЦА С ОМЕКОТЕНА ДРЪЖКА scissors with soft grip, Nirosta steel",
     "prices": [
@@ -2900,7 +2900,7 @@
   },
   "4052916846988": {
     "categories": [
-      "resistance_band"
+      "resistance-band"
     ],
     "name": "Ластици за тренировка / resistance bands set (Crivit, Lidl)",
     "prices": [
@@ -3757,7 +3757,7 @@
   },
   "4056489473251": {
     "categories": [
-      "ljutenica"
+      "lyutenitsa"
     ],
     "name": "Едросмляна лютеница",
     "prices": [
@@ -6123,7 +6123,7 @@
   "5201314587552": {
     "brand": "SANITAS",
     "categories": [
-      "clingfilm"
+      "cling-film"
     ],
     "name": "SANITAS cling film 30m (Greek, ΜΕΜΒΡΑΝΗ ΕΛΑΣΤΙΚΟΤΗΤΑΣ & ΑΝΤΟΧΗΣ)",
     "quantity": "30m",
@@ -7339,7 +7339,7 @@
   },
   "7023060321109": {
     "categories": [
-      "book"
+      "books"
     ],
     "name": "\"LEGO DC Super Heroes: Superman og Lex Luthor!\" activity book (Cappelen Damm, AMEET)"
   },
@@ -7472,7 +7472,7 @@
   },
   "7070788005248": {
     "categories": [
-      "book"
+      "books"
     ],
     "name": "\"Aktivitetsbok: Hest er best\" activity book"
   },
@@ -7496,7 +7496,7 @@
   },
   "7090007553817": {
     "categories": [
-      "fermented_sausage"
+      "cured-sausage"
     ],
     "name": "Mydland Rein Spekesnack 25g / reindeer snack sausage",
     "quantity": "25 g"
@@ -8037,7 +8037,7 @@
   },
   "8033137035135": {
     "categories": [
-      "boat_hook"
+      "boat-hook"
     ],
     "name": "Osculati telescopic boat hook, blue/gold (34.458.81)",
     "prices": [
@@ -8151,8 +8151,7 @@
   },
   "8595720698696": {
     "categories": [
-      "oven_glove",
-      "pot_holder"
+      "oven-glove"
     ],
     "name": "Oven mitt + pot-holder set, beige",
     "prices": [
@@ -8175,7 +8174,7 @@
   },
   "8680041405983": {
     "categories": [
-      "diving_mask"
+      "diving-mask"
     ],
     "name": "Hypnos Maske & Triton Şnorkel Set Temp. Lens M6000+SN002",
     "prices": [
@@ -8484,7 +8483,7 @@
   },
   "9002539214888": {
     "categories": [
-      "paint_roller"
+      "paint-roller"
     ],
     "name": "Telescoping handle for paint roller, Schuller Eh'klar Art.Nr. 214888"
   },
@@ -8536,7 +8535,7 @@
   },
   "9002588435206": {
     "categories": [
-      "measuring-tool"
+      "tools/measuring"
     ],
     "name": "Schuller Eh'klar combination angle square with 3 edges",
     "prices": [
@@ -9442,7 +9441,7 @@
   },
   "lidl-20163822": {
     "categories": [
-      "instant-mashed-potato"
+      "instant-mashed-potatoes"
     ],
     "name": "КАРТОФЕНО ПЮРЕ instant mashed potato (12×200g portions)",
     "prices": [
