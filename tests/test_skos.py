@@ -8,6 +8,8 @@ from unittest.mock import patch
 import pytest
 
 from tingbok.services.skos import (
+    _HIERARCHY_DEAD_ENDS,
+    AGROVOC_ROOT_MAPPING,
     UpstreamError,
     _add_to_not_found_cache,
     _find_oldest_cache_entry,
@@ -696,6 +698,42 @@ def test_hierarchy_dead_end_broader_discards_branch(tmp_path: Path) -> None:
         "biological material",
         "organic matter",
         "biodegradable material",
+        # Wikidata upper-ontology classes that surfaced once the ones above them were cut
+        "corporate body",
+        "organization",
+        "governing body",
+        "endurant (dolce)",
+        "physical endurant",
+        "integral entity",
+        "unitary integral entity",
+        "physical object with unity",
+        "non agentive physical object",
+        "inanimate object",
+        "geological body",
+        "geological structure",
+        "stratigraphic unit",
+        "lithostratigraphic unit",
+        "group",
+        "group of physical objects",
+        "group of living things",
+        "group of persons",
+        "group of humans",
+        "group of beings",
+        "group or class of living things",
+        "group or class of people",
+        "group or class of humans",
+        "persistent entity",
+        "narrative scope",
+        "physical entity",
+        "system",
+        "social system",
+        "complex system",
+        "work",
+        "intellectual work",
+        "creative work",
+        "recreative work",
+        "collection",
+        "object aggregate",
     ],
 )
 def test_hierarchy_dead_end_abstract_wikidata_terms(tmp_path: Path, dead_end_label: str) -> None:
@@ -719,6 +757,11 @@ def test_hierarchy_dead_end_abstract_wikidata_terms(tmp_path: Path, dead_end_lab
     assert not any(dead_end_label.replace(" ", "_") in p for p in paths), (
         f"Dead-end label '{dead_end_label}' leaked into broader paths: {paths}"
     )
+
+
+def test_no_dead_end_hides_an_agrovoc_root_mapping() -> None:
+    """A dead end is cut before the walk gets to the mapping, which could then never apply."""
+    assert not set(AGROVOC_ROOT_MAPPING) & _HIERARCHY_DEAD_ENDS
 
 
 def test_hierarchy_continuant_phone_linguistic_unit_chain_blocked(tmp_path: Path) -> None:

@@ -138,3 +138,26 @@ def test_thyme_is_a_herb_and_a_spice() -> None:
     concepts = _load_vocabulary(Path(str(files("tingbok").joinpath("data/vocabulary.yaml"))))
     assert "food/spices/thyme" in concepts["food/spices/herb"]["narrower"]
     assert "food/spices/thyme" in concepts["food/spices"]["narrower"]
+
+
+def test_concepts_with_a_misleading_wikidata_match_exclude_it() -> None:
+    """Looked up by name, these are a sovereign, a rock band and a song."""
+    concepts = _concepts()
+    for cid in ("ruler", "spoon", "wetsuit"):
+        assert "wikidata" in concepts[cid].get("excluded_sources", []), cid
+
+
+def test_everyday_goods_have_a_parent() -> None:
+    """A real inventory got each of these back as a top-level category, or below an abstract class."""
+    concepts = _concepts()
+    parents = {
+        "ruler": "tools/measuring",
+        "tape-measure": "tools/measuring",
+        "spoon": "kitchen-utensil",
+        "wetsuit": "swimwear",
+        "shuttlecock": "sports/ball-sports",
+        "inflatable-toy": "games",
+        "swim-ring": "sports/water-sports",
+        "luggage-strap": "strap",
+    }
+    assert {cid: (concepts.get(cid) or {}).get("broader") for cid in parents} == parents

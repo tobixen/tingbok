@@ -4445,3 +4445,52 @@ concepts:
     altLabel:
       en: ["air compressor", "air_compressor"]
     broader: tools/power
+  ruler:
+    prefLabel: "Ruler"
+    broader: tools/measuring
+    # Matches the sovereign
+    excluded_sources:
+    - wikidata
+  tape-measure:
+    prefLabel: "Tape measure"
+    altLabel:
+      en: ["tape_measure", "measuring tape"]
+      nb: ["målebånd"]
+    broader: tools/measuring
+  spoon:
+    prefLabel: "Spoon"
+    altLabel:
+      nb: ["skje"]
+    broader: kitchen-utensil
+    # Matches a rock band
+    excluded_sources:
+    - wikidata
+  wetsuit:
+    prefLabel: "Wetsuit"
+    altLabel:
+      nb: ["våtdrakt"]
+    broader: swimwear
+    # Matches a song
+    excluded_sources:
+    - wikidata
+  shuttlecock:
+    prefLabel: "Shuttlecock"
+    altLabel:
+      nb: ["badmintonball"]
+    broader: sports/ball-sports
+  inflatable-toy:
+    prefLabel: "Inflatable toy"
+    altLabel:
+      en: ["inflatable_toy"]
+    broader: games
+  swim-ring:
+    prefLabel: "Swim ring"
+    altLabel:
+      en: ["swim_ring", "swimming ring"]
+      nb: ["badering"]
+    broader: sports/water-sports
+  luggage-strap:
+    prefLabel: "Luggage strap"
+    altLabel:
+      en: ["luggage_strap"]
+    broader: strap
